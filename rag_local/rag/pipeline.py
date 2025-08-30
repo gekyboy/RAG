@@ -79,14 +79,11 @@ class RAGPipeline:
         self.retriever.build_bm25(texts, ids)
         print("✓ Indicizzazione completata.")
 
+        # Libera memoria non necessaria dopo l'indicizzazione
+        import gc
+        gc.collect()
+
     # -------- FASE 2: Query --------
-    def answer(self, question: str) -> Dict:
-        cand = self.retriever.search(question)
-        reranked = self.reranker.rerank(question, cand, top_k=self.cfg.reranker["top_k"])
-        answer = self.generator.generate(question, reranked)
-        return {"answer": answer, "contexts": reranked}
-
-
     def answer(self, question: str) -> Dict:
         cand = self.retriever.search(question)
         reranked = self.reranker.rerank(question, cand, top_k=self.cfg.reranker["top_k"])
@@ -97,3 +94,45 @@ class RAGPipeline:
         cand = self.retriever.search(question)
         reranked = self.reranker.rerank(question, cand, top_k=self.cfg.reranker["top_k"])
         return self.generator.generate_stream(question, reranked, chat_history=chat_history or [])
+
+    # -------- Gestione memoria --------
+    def clear_caches(self):
+        """Svuota tutte le cache per liberare memoria."""
+        if hasattr(self.embedder, 'clear_cache'):
+            self.embedder.clear_cache()
+        if hasattr(self.retriever, 'clear_cache'):
+            self.retriever.clear_cache()
+        if hasattr(self.reranker, 'clear_cache'):
+            self.reranker.clear_cache()
+        if hasattr(self.generator, 'clear_cache'):
+            self.generator.clear_cache()
+        print("✓ Cache svuotate.")
+
+    def get_memory_stats(self) -> Dict:
+        """Restituisce statistiche sull'uso della memoria."""
+        stats = {
+            "embedder_cache": self.embedder.get_cache_stats() if hasattr(self.embedder, 'get_cache_stats') else None,
+            "retriever_cache": self.retriever.get_stats() if hasattr(self.retriever, 'get_stats') else None,
+            "reranker_cache": self.reranker.get_cache_stats() if hasattr(self.reranker, 'get_cache_stats') else None,
+            "generator_cache": self.generator.get_cache_stats() if hasattr(self.generator, 'get_cache_stats') else None,
+        }
+        return stats
+
+    def optimize_memory(self):
+        """Ottimizzazioni di memoria aggressive."""
+        # Svuota cache
+        self.clear_caches()
+
+        # Forza garbage collection
+        import gc
+        gc.collect()
+
+        # Ottimizza numpy se disponibile
+        try:
+            import numpy as np
+            # Forza pulizia array numpy inutilizzati
+            np._cleanup()
+        except:
+            pass
+
+        print("✓ Memoria ottimizzata.")

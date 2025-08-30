@@ -5,7 +5,7 @@ benchmark_configs:
   # Configurazione velocità massima (senza reranker)
   fast_no_rerank:
     description: "Configurazione massima velocità senza reranker"
-    config_file: "config.fast.yaml"
+    config_file: "../rag_local/config.fast.yaml"
     embedding_model: "bge-m3"
     reranker_backend: "off"
     llm_model: "llama3.1:8b-instruct-q4_k_m"
@@ -15,7 +15,7 @@ benchmark_configs:
   # Configurazione qualità massima
   quality_full:
     description: "Configurazione massima qualità con reranker"
-    config_file: "config.quality.yaml"
+    config_file: "../rag_local/config.quality.yaml"
     embedding_model: "bge-m3"
     reranker_backend: "cross-encoder"
     reranker_model: "BAAI/bge-reranker-v2-m3"
@@ -26,7 +26,7 @@ benchmark_configs:
   # Configurazione bilanciata
   balanced:
     description: "Configurazione bilanciata velocità/qualità"
-    config_file: "config.quality.yaml"
+    config_file: "../rag_local/config.quality.yaml"
     embedding_model: "bge-m3"
     reranker_backend: "cross-encoder"
     reranker_model: "jina-reranker"
@@ -37,7 +37,7 @@ benchmark_configs:
   # Test con modello embedding diverso (se disponibile)
   fast_alternative_embedding:
     description: "Test con modello embedding alternativo"
-    config_file: "config.fast.yaml"
+    config_file: "../rag_local/config.fast.yaml"
     embedding_model: "nomic-embed-text"  # se disponibile in Ollama
     reranker_backend: "off"
     llm_model: "llama3.1:8b-instruct-q4_k_m"
@@ -47,10 +47,20 @@ benchmark_configs:
   # Test con LLM diverso (se disponibile)
   quality_alternative_llm:
     description: "Test con modello LLM alternativo"
-    config_file: "config.quality.yaml"
+    config_file: "../rag_local/config.quality.yaml"
     embedding_model: "bge-m3"
     reranker_backend: "cross-encoder"
     reranker_model: "BAAI/bge-reranker-v2-m3"
     llm_model: "mistral:7b-instruct-q4_0"  # se disponibile
     expected_speed: "medium"
     expected_quality: "high"
+
+  # Configurazione ultra-ottimizzata (nuova)
+  ultra_fast_optimized:
+    description: "Configurazione ultra-ottimizzata con tutte le migliorie implementate"
+    config_file: "../rag_local/config.ultra_fast_optimized.yaml"
+    embedding_model: "bge-m3"
+    reranker_backend: "off"
+    llm_model: "llama3.1:8b-instruct-q4_k_m"
+    expected_speed: "ultra_fast"
+    expected_quality: "medium_high"

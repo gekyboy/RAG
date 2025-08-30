@@ -1,6 +1,6 @@
 # rag/reranker.py
-from typing import List, Dict
-import time
+from typing import List, Dict, Optional, Tuple
+import time, hashlib
 
 try:
     from sentence_transformers import CrossEncoder
@@ -45,6 +45,12 @@ class Reranker:
         self.doc_char_limit  = int(cfg_reranker.get("doc_char_limit", 800))
         self.debug           = bool(cfg_reranker.get("debug", False))
 
+        # ---- Ottimizzazioni ----
+        self._cache_enabled = bool(cfg_reranker.get("cache_enabled", True))
+        self._cache_size    = int(cfg_reranker.get("cache_size", 500))
+        self._rerank_cache  = {}  # Cache per risultati reranking
+        self._cache_lock    = threading.RLock()
+
         # ---- Ollama options (solo se usi 'ollama-generate') ----
         self._ollama_url     = f"{cfg_ollama['host']}:{cfg_ollama['port']}/api/generate"
         self._timeout        = int(cfg_ollama.get("timeout_s", 600))
@@ -68,30 +74,97 @@ class Reranker:
         # ---- Sessione HTTP per Ollama (thread-local) ----
         self._thread_local = threading.local()
 
+    def _get_cache_key(self, query: str, candidates: List[Dict]) -> str:
+        """Genera chiave cache basata su query e candidati."""
+        # Crea firma unica basata sui primi N caratteri di ogni candidato
+        candidate_sigs = []
+        for c in candidates[:10]:  # Limita a primi 10 candidati per chiave ragionevole
+            text = c.get("text", "")[:100]  # Primi 100 caratteri
+            candidate_sigs.append(text)
+
+        content = f"{self.backend}:{self.model_name}:{query}:{'|'.join(candidate_sigs)}"
+        return hashlib.sha256(content.encode('utf-8')).hexdigest()[:16]
+
+    def _get_cached_rerank(self, query: str, candidates: List[Dict], top_k: int) -> Optional[List[Dict]]:
+        """Recupera risultati reranking dalla cache."""
+        if not self._cache_enabled:
+            return None
+
+        key = self._get_cache_key(query, candidates)
+        with self._cache_lock:
+            cached_result = self._rerank_cache.get(key)
+            if cached_result and len(cached_result) >= top_k:
+                return cached_result[:top_k]
+        return None
+
+    def _cache_rerank_result(self, query: str, candidates: List[Dict], result: List[Dict]):
+        """Salva risultati reranking in cache."""
+        if not self._cache_enabled:
+            return
+
+        key = self._get_cache_key(query, candidates)
+        with self._cache_lock:
+            if len(self._rerank_cache) >= self._cache_size:
+                # Rimuovi elemento più vecchio (LRU semplice)
+                oldest_key = next(iter(self._rerank_cache))
+                del self._rerank_cache[oldest_key]
+            self._rerank_cache[key] = result.copy()
+
+    def clear_cache(self):
+        """Svuota la cache dei risultati reranking."""
+        with self._cache_lock:
+            self._rerank_cache.clear()
+
+    def get_cache_stats(self) -> Dict[str, int]:
+        """Restituisce statistiche della cache."""
+        with self._cache_lock:
+            return {
+                "cache_size": len(self._rerank_cache),
+                "max_cache_size": self._cache_size,
+                "cache_enabled": self._cache_enabled
+            }
+
     # ---- API principale ----
     def rerank(self, query: str, candidates: List[Dict], top_k: int = None) -> List[Dict]:
         k = top_k or self.top_k
         if not candidates:
             return []
 
+        # Controlla cache prima di procedere
+        cached = self._get_cached_rerank(query, candidates, k)
+        if cached:
+            if self.debug:
+                print(f"[RERANK] Cache hit! Restituisco {len(cached)} risultati dalla cache")
+            return cached
+
         t0 = time.time()
+
+        # Limita candidati per ridurre latenza (max 20 candidati per reranking)
+        candidates_limited = candidates[:min(len(candidates), 20)]
+        actual_k = min(k, len(candidates_limited))
+
         if self.backend == "off":
-            out = candidates[:k]
+            out = candidates_limited[:actual_k]
             elapsed = (time.time() - t0) * 1000
             if self.debug:
-                print(f"[RERANK] backend=off | top_k={k} | elapsed={elapsed:.1f} ms")
+                print(f"[RERANK] backend=off | top_k={actual_k} | elapsed={elapsed:.1f} ms")
             return out
 
         if self.backend == "cross-encoder":
-            out = self._rerank_cross_encoder(query, candidates, k)
+            out = self._rerank_cross_encoder(query, candidates_limited, actual_k)
             elapsed = (time.time() - t0) * 1000
             if self.debug:
-                print(f"[RERANK] backend=cross-encoder | model={self.model_name} | top_k={k} | elapsed={elapsed:.1f} ms")
+                print(f"[RERANK] backend=cross-encoder | model={self.model_name} | top_k={actual_k} | elapsed={elapsed:.1f} ms")
+
+            # Salva in cache
+            self._cache_rerank_result(query, candidates_limited, out)
             return out
 
         if self.backend == "ollama-generate":
             try:
-                out = self._rerank_ollama_parallel(query, candidates, k)
+                out = self._rerank_ollama_parallel(query, candidates_limited, actual_k)
+                # Salva in cache
+                self._cache_rerank_result(query, candidates_limited, out)
             except requests.HTTPError as e:
                 status = getattr(e.response, "status_code", None)
                 text = getattr(e.response, "text", "")
@@ -100,25 +173,26 @@ class Reranker:
                     print(f"[RERANK] Modello assente. Esegui: ollama pull {self.model_name}")
                 if self._fail_open:
                     print("[RERANK] fail_open=True → procedo senza rerank (fallback).")
-                    out = candidates[:k]
+                    out = candidates_limited[:actual_k]
                 else:
                     raise
             except Exception as e:
                 print(f"[RERANK] Errore Ollama: {e}")
                 if self._fail_open:
                     print("[RERANK] fail_open=True → procedo senza rerank (fallback).")
-                    out = candidates[:k]
+                    out = candidates_limited[:actual_k]
                 else:
                     raise
             elapsed = (time.time() - t0) * 1000
             if self.debug:
-                print(f"[RERANK] backend=ollama | model={self.model_name} | top_k={k} | elapsed={elapsed:.1f} ms")
+                print(f"[RERANK] backend=ollama | model={self.model_name} | top_k={actual_k} | elapsed={elapsed:.1f} ms")
             return out
 
         # Fallback
         if self.debug:
             print(f"[RERANK] backend sconosciuto '{self.backend}', nessun rerank.")
-        return candidates[:k]
+        out = candidates_limited[:actual_k]
+        return out
 
     # ---- Implementazione Cross-Encoder ----
     def _rerank_cross_encoder(self, query: str, candidates: List[Dict], k: int) -> List[Dict]:

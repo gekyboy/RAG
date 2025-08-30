@@ -22,6 +22,8 @@ embedding:
   concurrency: 6
   retries: 3
   retry_base_sleep_s: 0.4
+  cache_size: 10000
+  cache_enabled: true
 
 index:
   vector_store: "chroma"
@@ -41,6 +43,8 @@ reranker:
   backend: "off"            # disattivo per ridurre la latenza al minimo
   top_k: 8
   doc_char_limit: 700
+  cache_enabled: true
+  cache_size: 500
 
 generator:
   backend: "ollama"
@@ -48,6 +52,9 @@ generator:
   max_tokens: 256
   temperature: 0.2
   stream: true
+  fast_mode: true
+  cache_enabled: true
+  cache_size: 200
   system_prompt: |
     Sei un assistente in italiano. Rispondi citando le fonti come (Titolo, p.X).
     Se incerto, chiedi chiarimenti e non inventare dati.

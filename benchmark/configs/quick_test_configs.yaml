@@ -1,0 +1,22 @@
+# Configurazioni per test rapidi (solo 2 domande)
+# Utile per verificare rapidamente il funzionamento
+
+benchmark_configs:
+  fast_test:
+    description: "Test velocità massima con poche domande"
+    config_file: "config.fast.yaml"
+    embedding_model: "bge-m3"
+    reranker_backend: "off"
+    llm_model: "llama3.1:8b-instruct-q4_k_m"
+    expected_speed: "fast"
+    expected_quality: "medium"
+
+  quality_test:
+    description: "Test qualità massima con poche domande"
+    config_file: "config.quality.yaml"
+    embedding_model: "bge-m3"
+    reranker_backend: "cross-encoder"
+    reranker_model: "BAAI/bge-reranker-v2-m3"
+    llm_model: "llama3.1:8b-instruct-q4_k_m"
+    expected_speed: "slow"
+    expected_quality: "high"

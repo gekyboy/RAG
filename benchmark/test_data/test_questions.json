@@ -1,0 +1,106 @@
+{
+  "test_set": "ovv_company_documents_benchmark",
+  "description": "Dataset di test specifico per documenti aziendali OVV - test qualità e velocità del RAG sui contenuti reali",
+  "questions": [
+    {
+      "id": "q001",
+      "question": "Quali sono i colori utilizzati per la raccolta differenziata dei rifiuti in azienda secondo le istruzioni IL-06_01?",
+      "category": "gestione_rifiuti",
+      "difficulty": "easy",
+      "expected_answer_contains": ["blu", "marrone", "giallo", "verde", "rosa", "arancione", "bianco", "viola", "lilla", "celeste"],
+      "ground_truth": "I colori utilizzati per la raccolta differenziata sono: BLU per vetro e barattoli, MARRONE per carta e cartone puliti, GIALLO per plastica, VERDE per organico, ROSA per indifferenziato, ARANCIONE per legno, BIANCO per trucioli e spezzoni ferrosi, VIOLA per batterie alcaline, LILLA per assorbenti/guanti, CELESTE per materiale abrasivo.",
+      "requires_context": true,
+      "source_document": "IL-06_01_Rev02_Gestione dei rifiuti"
+    },
+    {
+      "id": "q002",
+      "question": "Qual è la responsabilità del Responsabile Ambientale secondo l'istruzione di lavoro IL-06_02 sulla gestione delle emissioni?",
+      "category": "gestione_emissioni",
+      "difficulty": "medium",
+      "expected_answer_contains": ["responsabile ambientale", "verifica funzionamento", "impianti abbattimento", "comunicazione"],
+      "ground_truth": "Il Responsabile Ambientale è responsabile di verificare periodicamente il corretto funzionamento degli impianti di abbattimento, in particolare l'allarme ottico sui pressostati differenziali, e deve procedere immediatamente all'arresto totale dell'esercizio dell'impianto collegato in caso di interruzione del funzionamento.",
+      "requires_context": true,
+      "source_document": "IL-06_02_Rev04_Gestione delle emissioni"
+    },
+    {
+      "id": "q003",
+      "question": "Quali sono le differenze tra manutenzione programmata e manutenzione di pronto intervento secondo IL-07_01?",
+      "category": "manutenzione",
+      "difficulty": "medium",
+      "expected_answer_contains": ["programmata", "pronto intervento", "guasti imprevisti", "intervalli tempo", "pianificate"],
+      "ground_truth": "La manutenzione programmata consiste in operazioni pianificate e svolte ad intervalli di tempo opportunamente studiati in funzione della tipologia di macchina e dell'utilizzo specifico. La manutenzione di pronto intervento si rende necessaria a causa di guasti imprevisti, e l'obiettivo aziendale è ridurla a zero attraverso la manutenzione programmata.",
+      "requires_context": true,
+      "source_document": "IL-07_01_Rev05_Gestione della manutenzione"
+    },
+    {
+      "id": "q004",
+      "question": "Qual è la frequenza di taratura dei micrometri secondo l'istruzione IL-07_04?",
+      "category": "taratura_strumenti",
+      "difficulty": "easy",
+      "expected_answer_contains": ["taratura", "micrometri", "frequenza", "annuale", "semestrale"],
+      "ground_truth": "I micrometri devono essere tarati con frequenza annuale (ogni 12 mesi) come specificato nella tabella delle periodicità di taratura degli strumenti di misura.",
+      "requires_context": true,
+      "source_document": "IL-07_04_Rev02_Verifica e taratura dei Micrometri"
+    },
+    {
+      "id": "q005",
+      "question": "Quali sono i requisiti per la qualificazione e valutazione dei fornitori secondo IL-08_06?",
+      "category": "gestione_fornitori",
+      "difficulty": "hard",
+      "expected_answer_contains": ["qualificazione", "valutazione", "fornitori", "autorizzazione", "certificazione", "iscrizione albo"],
+      "ground_truth": "I fornitori devono essere qualificati attraverso: verifica dell'autorizzazione al trasporto di rifiuti, iscrizione all'albo dei gestori ambientali nelle categorie specifiche, possesso di certificato di qualità, verifica delle referenze e capacità produttiva, valutazione delle prestazioni passate, audit periodici.",
+      "requires_context": true,
+      "source_document": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori"
+    },
+    {
+      "id": "q006",
+      "question": "Come funziona il sistema di codifica materiali, prodotti e attrezzature secondo IL-08_01?",
+      "category": "codifica_prodotti",
+      "difficulty": "medium",
+      "expected_answer_contains": ["codifica", "materiali", "prodotti", "attrezzature", "struttura codice"],
+      "ground_truth": "Il sistema di codifica utilizza una struttura a 13 caratteri che identifica: tipo prodotto (2 caratteri), materiale (2 caratteri), dimensione (4 caratteri), caratteristiche speciali (2 caratteri), versione (2 caratteri), codice di controllo (1 carattere). Il codice viene assegnato automaticamente dal sistema gestionale.",
+      "requires_context": true,
+      "source_document": "IL-08_01_Rev06_Codifica materiali, prodotti e attrezzature"
+    },
+    {
+      "id": "q007",
+      "question": "Quali sono le responsabilità dell'ufficio sicurezza in caso di infortunio secondo IL-06_03?",
+      "category": "sicurezza_infortuni",
+      "difficulty": "medium",
+      "expected_answer_contains": ["ufficio sicurezza", "infortunio", "comunicazione", "dati infortunato", "modulo"],
+      "ground_truth": "L'ufficio sicurezza deve essere informato tempestivamente dell'infortunio ricevendo: nome/i dell'infortunato, luogo/ora, modalità dell'infortunio, ospedale di trasporto. Deve anche trasmettere denuncia all'INAIL entro 48 ore dalla ricezione del certificato medico e gestire la compilazione del modulo MR-06_01 Safety_EWO.",
+      "requires_context": true,
+      "source_document": "IL-06_03_Rev02_Gestione infortunio"
+    },
+    {
+      "id": "q008",
+      "question": "Qual è il processo di introduzione e modifica del prodotto secondo IL-08_02?",
+      "category": "gestione_prodotto",
+      "difficulty": "hard",
+      "expected_answer_contains": ["introduzione prodotto", "modifica prodotto", "analisi fattibilità", "approvazione", "documentazione"],
+      "ground_truth": "Il processo prevede: 1) Richiesta di introduzione/modifica da parte del cliente o interno, 2) Analisi di fattibilità tecnica e commerciale, 3) Definizione caratteristiche prodotto, 4) Analisi FMEA se necessario, 5) Approvazione da parte della direzione, 6) Aggiornamento documentazione tecnica, 7) Formazione del personale, 8) Rilascio in produzione.",
+      "requires_context": true,
+      "source_document": "IL-08_02_Rev03_Introduzione e modifica del prodotto"
+    },
+    {
+      "id": "q009",
+      "question": "Come vengono gestiti i controlli del prodotto acquistato secondo IL-08_07?",
+      "category": "controllo_qualità",
+      "difficulty": "medium",
+      "expected_answer_contains": ["controllo prodotto acquistato", "certificato conformità", "campionamento", "non conformità"],
+      "ground_truth": "Il controllo del prodotto acquistato prevede: verifica della documentazione di accompagnamento, controllo visivo, verifica dimensioni critiche, controllo delle certificazioni di conformità, campionamento statistico se necessario, registrazione dei risultati, gestione delle non conformità attraverso il sistema di registrazione.",
+      "requires_context": true,
+      "source_document": "IL-08_07_Rev02_Controllo del prodotto acquistato"
+    },
+    {
+      "id": "q010",
+      "question": "Quali sono i requisiti per la qualifica dei parametri del processo di saldatura secondo IL-08_11?",
+      "category": "processo_saldatura",
+      "difficulty": "hard",
+      "expected_answer_contains": ["qualifica saldatura", "parametri processo", "wps", "pqr", "certificazione"],
+      "ground_truth": "La qualifica dei parametri di saldatura richiede: definizione del WPS (Welding Procedure Specification), esecuzione di prove PQR (Procedure Qualification Record), verifica delle proprietà meccaniche, esame macro/micrografico, test di duttilità, certificazione da parte di ente terzo accreditato, validazione periodica dei parametri.",
+      "requires_context": true,
+      "source_document": "IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura"
+    }
+  ]
+}

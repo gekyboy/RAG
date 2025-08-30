@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""
+Sistema di Benchmark per RAG
+Valuta velocità e qualità di diverse configurazioni RAG
+"""
+
+import os
+import sys
+import json
+import time
+import yaml
+import argparse
+from pathlib import Path
+from typing import Dict, List, Any
+import numpy as np
+from datetime import datetime
+
+# Aggiungi il percorso del progetto
+sys.path.append(str(Path(__file__).parent.parent.parent / "rag_local"))
+
+from rag.config import load_config
+from rag.pipeline import RAGPipeline
+
+
+class RAGBenchmark:
+    """Classe principale per eseguire benchmark delle configurazioni RAG"""
+
+    def __init__(self, configs_path: str, test_data_path: str, results_dir: str):
+        self.configs_path = Path(configs_path)
+        self.test_data_path = Path(test_data_path)
+        self.results_dir = Path(results_dir)
+        self.results_dir.mkdir(exist_ok=True)
+
+        # Carica configurazioni e dati di test
+        with open(self.configs_path) as f:
+            self.benchmark_configs = yaml.safe_load(f)['benchmark_configs']
+
+        with open(self.test_data_path) as f:
+            self.test_data = json.load(f)
+
+    def run_speed_test(self, config_name: str, num_runs: int = 3) -> Dict[str, Any]:
+        """Esegue test di velocità per una configurazione"""
+        print(f"\n🚀 Test velocità per configurazione: {config_name}")
+
+        config_info = self.benchmark_configs[config_name]
+        config_file = Path(__file__).parent.parent.parent / "rag_local" / config_info['config_file']
+
+        if not config_file.exists():
+            print(f"❌ File di configurazione non trovato: {config_file}")
+            return {}
+
+        # Carica configurazione
+        cfg = load_config(str(config_file))
+
+        # Modifica configurazione se necessario
+        if 'reranker_backend' in config_info:
+            cfg.reranker['backend'] = config_info['reranker_backend']
+        if 'reranker_model' in config_info:
+            cfg.reranker['model_name'] = config_info['reranker_model']
+        if 'embedding_model' in config_info:
+            cfg.embedding['model_name'] = config_info['embedding_model']
+        if 'llm_model' in config_info:
+            cfg.generator['model'] = config_info['llm_model']
+
+        # Inizializza pipeline
+        pipe = RAGPipeline(cfg)
+
+        # Test domande
+        questions = [q['question'] for q in self.test_data['questions']]
+        times = []
+
+        for i, question in enumerate(questions):
+            print(f"  Domanda {i+1}/{len(questions)}: {question[:50]}...")
+
+            run_times = []
+            for run in range(num_runs):
+                start_time = time.time()
+                try:
+                    result = pipe.answer(question)
+                    elapsed = time.time() - start_time
+                    run_times.append(elapsed)
+                    print(f"    ✅ Run {run+1}: {elapsed:.3f}s")
+                except Exception as e:
+                    print(f"    ❌ Errore run {run+1}: {e}")
+                    run_times.append(float('inf'))
+
+            avg_time = np.mean([t for t in run_times if t != float('inf')])
+            times.append(avg_time)
+
+        return {
+            'config_name': config_name,
+            'avg_response_time': np.mean(times),
+            'median_response_time': np.median(times),
+            'std_response_time': np.std(times),
+            'min_response_time': np.min(times),
+            'max_response_time': np.max(times),
+            'questions_tested': len(questions),
+            'failed_runs': sum(1 for t in times if t == float('inf'))
+        }
+
+    def run_quality_test(self, config_name: str) -> Dict[str, Any]:
+        """Esegue test di qualità per una configurazione"""
+        print(f"\n📊 Test qualità per configurazione: {config_name}")
+
+        config_info = self.benchmark_configs[config_name]
+        config_file = Path(__file__).parent.parent.parent / "rag_local" / config_info['config_file']
+
+        if not config_file.exists():
+            print(f"❌ File di configurazione non trovato: {config_file}")
+            return {}
+
+        # Carica configurazione
+        cfg = load_config(str(config_file))
+
+        # Modifica configurazione se necessario
+        if 'reranker_backend' in config_info:
+            cfg.reranker['backend'] = config_info['reranker_backend']
+        if 'reranker_model' in config_info:
+            cfg.reranker['model_name'] = config_info['reranker_model']
+        if 'embedding_model' in config_info:
+            cfg.embedding['model_name'] = config_info['embedding_model']
+        if 'llm_model' in config_info:
+            cfg.generator['model'] = config_info['llm_model']
+
+        # Inizializza pipeline
+        pipe = RAGPipeline(cfg)
+
+        results = []
+        total_questions = len(self.test_data['questions'])
+
+        for i, question_data in enumerate(self.test_data['questions']):
+            question = question_data['question']
+            expected_keywords = question_data.get('expected_answer_contains', [])
+
+            print(f"  Domanda {i+1}/{total_questions}: {question[:50]}...")
+
+            try:
+                start_time = time.time()
+                result = pipe.answer(question)
+                response_time = time.time() - start_time
+
+                answer = result.get('answer', '').lower()
+
+                # Calcola punteggio qualità basato su keywords
+                keyword_score = 0
+                found_keywords = []
+
+                for keyword in expected_keywords:
+                    if keyword.lower() in answer:
+                        keyword_score += 1
+                        found_keywords.append(keyword)
+
+                quality_score = keyword_score / len(expected_keywords) if expected_keywords else 0
+
+                results.append({
+                    'question_id': question_data['id'],
+                    'question': question,
+                    'answer': result.get('answer', ''),
+                    'response_time': response_time,
+                    'quality_score': quality_score,
+                    'keywords_found': found_keywords,
+                    'total_keywords': len(expected_keywords),
+                    'contexts_used': len(result.get('contexts', []))
+                })
+
+                print(f"  ✅ Domanda {i+1}/{total_questions}: {response_time:.3f}s - Score: {quality_score:.2f}")
+            except Exception as e:
+                print(f"    ❌ Errore: {e}")
+                results.append({
+                    'question_id': question_data['id'],
+                    'question': question,
+                    'error': str(e),
+                    'quality_score': 0,
+                    'response_time': float('inf')
+                })
+
+        # Calcola metriche aggregate
+        valid_results = [r for r in results if 'error' not in r]
+        avg_quality = np.mean([r['quality_score'] for r in valid_results]) if valid_results else 0
+        avg_time = np.mean([r['response_time'] for r in valid_results if r['response_time'] != float('inf')]) if valid_results else 0
+
+        return {
+            'config_name': config_name,
+            'avg_quality_score': avg_quality,
+            'avg_response_time': avg_time,
+            'questions_tested': len(valid_results),
+            'failed_questions': len(results) - len(valid_results),
+            'detailed_results': results
+        }
+
+    def run_full_benchmark(self, configs_to_test: List[str] = None, num_speed_runs: int = 3) -> Dict[str, Any]:
+        """Esegue benchmark completo per tutte le configurazioni"""
+        if configs_to_test is None:
+            configs_to_test = list(self.benchmark_configs.keys())
+
+        print(f"🏁 Avvio benchmark completo con {len(configs_to_test)} configurazioni")
+        print(f"📝 Dataset di test: {len(self.test_data['questions'])} domande")
+
+        results = {
+            'benchmark_info': {
+                'timestamp': datetime.now().isoformat(),
+                'configs_tested': configs_to_test,
+                'num_questions': len(self.test_data['questions']),
+                'speed_runs_per_question': num_speed_runs
+            },
+            'speed_results': {},
+            'quality_results': {},
+            'comparison': {}
+        }
+
+        # Test velocità
+        print("\n" + "="*60)
+        print("⚡ FASE 1: TEST VELOCITÀ")
+        print("="*60)
+
+        for config_name in configs_to_test:
+            try:
+                speed_result = self.run_speed_test(config_name, num_speed_runs)
+                if speed_result:
+                    results['speed_results'][config_name] = speed_result
+            except Exception as e:
+                print(f"❌ Errore test velocità {config_name}: {e}")
+                results['speed_results'][config_name] = {'error': str(e)}
+
+        # Test qualità
+        print("\n" + "="*60)
+        print("🎯 FASE 2: TEST QUALITÀ")
+        print("="*60)
+
+        for config_name in configs_to_test:
+            try:
+                quality_result = self.run_quality_test(config_name)
+                if quality_result:
+                    results['quality_results'][config_name] = quality_result
+            except Exception as e:
+                print(f"❌ Errore test qualità {config_name}: {e}")
+                results['quality_results'][config_name] = {'error': str(e)}
+
+        # Genera confronto
+        results['comparison'] = self._generate_comparison(results)
+
+        return results
+
+    def _generate_comparison(self, results: Dict[str, Any]) -> Dict[str, Any]:
+        """Genera confronto tra le configurazioni"""
+        comparison = {
+            'speed_ranking': [],
+            'quality_ranking': [],
+            'overall_ranking': []
+        }
+
+        # Ranking velocità
+        speed_configs = []
+        for config_name, speed_data in results['speed_results'].items():
+            if 'error' not in speed_data:
+                speed_configs.append({
+                    'config': config_name,
+                    'avg_time': speed_data['avg_response_time']
+                })
+
+        speed_configs.sort(key=lambda x: x['avg_time'])
+        comparison['speed_ranking'] = speed_configs
+
+        # Ranking qualità
+        quality_configs = []
+        for config_name, quality_data in results['quality_results'].items():
+            if 'error' not in quality_data:
+                quality_configs.append({
+                    'config': config_name,
+                    'quality_score': quality_data['avg_quality_score']
+                })
+
+        quality_configs.sort(key=lambda x: x['quality_score'], reverse=True)
+        comparison['quality_ranking'] = quality_configs
+
+        # Ranking complessivo (bilanciato)
+        overall_configs = []
+        for config_name in results['speed_results'].keys():
+            if config_name in results['quality_results']:
+                speed_data = results['speed_results'][config_name]
+                quality_data = results['quality_results'][config_name]
+
+                if 'error' not in speed_data and 'error' not in quality_data:
+                    # Normalizza punteggi (0-1)
+                    speed_score = 1 - (speed_data['avg_response_time'] / max(c['avg_time'] for c in speed_configs))
+                    quality_score = quality_data['avg_quality_score']
+
+                    overall_score = (speed_score + quality_score) / 2
+
+                    overall_configs.append({
+                        'config': config_name,
+                        'overall_score': overall_score,
+                        'speed_score': speed_score,
+                        'quality_score': quality_score
+                    })
+
+        overall_configs.sort(key=lambda x: x['overall_score'], reverse=True)
+        comparison['overall_ranking'] = overall_configs
+
+        return comparison
+
+    def save_results(self, results: Dict[str, Any], output_file: str = None):
+        """Salva i risultati del benchmark"""
+        if output_file is None:
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            output_file = f"benchmark_results_{timestamp}.json"
+
+        output_path = self.results_dir / output_file
+
+        with open(output_path, 'w', encoding='utf-8') as f:
+            json.dump(results, f, indent=2, ensure_ascii=False)
+
+        print(f"\n💾 Risultati salvati in: {output_path}")
+        return output_path
+
+    def print_summary(self, results: Dict[str, Any]):
+        """Stampa un riassunto dei risultati"""
+        print("\n" + "="*80)
+        print("📊 RIASSUNTO BENCHMARK RAG")
+        print("="*80)
+
+        if results['comparison']['speed_ranking']:
+            print("\n🏃‍♂️ CLASSIFICA VELOCITÀ:")
+            for i, config in enumerate(results['comparison']['speed_ranking'][:5], 1):
+                print(f"{i}. {config['config']}: {config['avg_time']:.3f}s")
+        if results['comparison']['quality_ranking']:
+            print("\n🎯 CLASSIFICA QUALITÀ:")
+            for i, config in enumerate(results['comparison']['quality_ranking'][:5], 1):
+                print(f"{i}. {config['config']}: {config['quality_score']:.3f}")
+        if results['comparison']['overall_ranking']:
+            print("\n🏆 CLASSIFICA COMPLESSIVA (VELOCITÀ + QUALITÀ):")
+            for i, config in enumerate(results['comparison']['overall_ranking'][:5], 1):
+                print(".3f")
+        print("\n" + "="*80)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Benchmark RAG System")
+    parser.add_argument("--configs", nargs="*", help="Configurazioni da testare (default: tutte)")
+    parser.add_argument("--speed-runs", type=int, default=3, help="Numero di run per test velocità")
+    parser.add_argument("--output", help="File di output per i risultati")
+    parser.add_argument("--skip-quality", action="store_true", help="Salta test qualità")
+
+    args = parser.parse_args()
+
+    # Percorsi
+    benchmark_dir = Path(__file__).parent.parent
+    configs_path = benchmark_dir / "configs" / "benchmark_configs.yaml"
+    test_data_path = benchmark_dir / "test_data" / "test_questions.json"
+    results_dir = benchmark_dir / "results"
+
+    # Inizializza benchmark
+    benchmark = RAGBenchmark(configs_path, test_data_path, results_dir)
+
+    # Esegui benchmark
+    configs_to_test = args.configs if args.configs else None
+    results = benchmark.run_full_benchmark(configs_to_test, args.speed_runs)
+
+    # Salva risultati
+    output_file = benchmark.save_results(results, args.output)
+
+    # Stampa riassunto
+    benchmark.print_summary(results)
+
+    print(f"\n✅ Benchmark completato! Risultati dettagliati in: {output_file}")
+
+
+if __name__ == "__main__":
+    main()

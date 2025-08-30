@@ -1,0 +1,24 @@
+{
+  "test_set": "rag_quick_test",
+  "description": "Dataset ridotto per test rapidi del sistema RAG",
+  "questions": [
+    {
+      "id": "q001",
+      "question": "Qual è la capitale dell'Italia?",
+      "category": "fatto_generale",
+      "difficulty": "easy",
+      "expected_answer_contains": ["roma"],
+      "ground_truth": "La capitale dell'Italia è Roma.",
+      "requires_context": false
+    },
+    {
+      "id": "q002",
+      "question": "Spiega cos'è il machine learning",
+      "category": "spiegazione_tecnica",
+      "difficulty": "medium",
+      "expected_answer_contains": ["machine learning", "apprendimento", "algoritmi"],
+      "ground_truth": "Il machine learning è una branca dell'intelligenza artificiale che permette ai sistemi di apprendere automaticamente dai dati senza essere esplicitamente programmati.",
+      "requires_context": false
+    }
+  ]
+}

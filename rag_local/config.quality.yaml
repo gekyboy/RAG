@@ -42,7 +42,7 @@ reranker:
   model_name: "BAAI/bge-reranker-v2-m3"
   top_k: 10
   doc_char_limit: 800
-  debug: false          # <— LOG espliciti
+  debug: true          # <— LOG espliciti
 
 
 generator:

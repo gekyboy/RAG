@@ -1,0 +1,59 @@
+# Config RAG - QUALITY (Windows + RTX 3060) - alta precisione
+paths:
+  pdf_dir: 'C:\eu\ragprojectovv\data\pdfs'
+  persist_dir: 'C:\eu\ragprojectovv\data\chroma'
+  corpus_jsonl: 'C:\eu\ragprojectovv\data\corpus.jsonl'
+
+ingest:
+  chunk_size: 1200
+  chunk_overlap: 200
+  ocr_scanned_pdfs: false
+
+ollama:
+  host: "http://localhost"
+  port: 11434
+  timeout_s: 600
+
+embedding:
+  backend: "ollama"        # usa /api/embeddings di Ollama
+  model_name: "bge-m3"
+  prefix_query: "query: "
+  prefix_passage: "passage: "
+  concurrency: 6
+  retries: 3
+  retry_base_sleep_s: 0.4
+
+index:
+  vector_store: "chroma"
+  distance: "cosine"
+  batch_size: 96
+
+retrieval:
+  top_k_dense: 50
+  top_k_bm25: 40
+  fuse_top_k: 10           # meno candidati = rerank più veloce
+  bm25_min_df: 1
+  fusion_weights:
+    dense: 0.6
+    bm25: 0.4
+
+reranker:
+  backend: "cross-encoder"
+  model_name: "BAAI/bge-reranker-v2-m3"
+  top_k: 10
+  doc_char_limit: 800
+  debug: false          # <— LOG espliciti
+
+
+generator:
+  backend: "ollama"
+  model: "llama3.1:8b-instruct-q4_k_m"
+  max_tokens: 30000
+  temperature: 0.2
+  stream: true
+  system_prompt: |
+    Sei un assistente in italiano. Rispondi citando le fonti come (Titolo, p.X).
+    Se incerto, chiedi chiarimenti e non inventare dati.
+    Devi essere conciso e diretto e rispondere unicamente con le informazioni contenute nei documenti
+logging:
+  level: "INFO"

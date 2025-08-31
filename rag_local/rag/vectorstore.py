@@ -2,6 +2,20 @@ from typing import List, Dict
 import os
 import chromadb
 from chromadb.config import Settings
+import sys, io, contextlib
+
+
+@contextlib.contextmanager
+def _silence_console():
+    """Sopprime temporaneamente stdout/stderr (per evitare spam di warning dai backend)."""
+    _out, _err = sys.stdout, sys.stderr
+    try:
+        sys.stdout = io.StringIO()
+        sys.stderr = io.StringIO()
+        yield
+    finally:
+        sys.stdout = _out
+        sys.stderr = _err
 
 
 class VectorStore:
@@ -19,7 +33,93 @@ class VectorStore:
         if not ids:
             return
         vecs = embeddings.tolist() if hasattr(embeddings, "tolist") else embeddings
-        self.col.add(ids=ids, documents=texts, metadatas=metadatas, embeddings=vecs)
+
+        # 1) Determina quali ID esistono già per evitare "Add of existing embedding ID"
+        existing: set = set()
+        try:
+            resp = self.col.get(ids=ids)  # Chroma 0.5.x
+            ids_field = resp.get("ids", [])
+            if ids_field:
+                if isinstance(ids_field[0], list):
+                    existing = set(ids_field[0])
+                else:
+                    existing = set(ids_field)
+        except Exception:
+            existing = set()
+
+        idx_existing = [i for i, _id in enumerate(ids) if _id in existing]
+        idx_new = [i for i, _id in enumerate(ids) if _id not in existing]
+
+        # 2) Se possibile, usa update() per gli ID esistenti (no add → niente warning)
+        if idx_existing and hasattr(self.col, "update"):
+            CHUNK = 512
+            for i in range(0, len(idx_existing), CHUNK):
+                chunk = idx_existing[i:i + CHUNK]
+                try:
+                    with _silence_console():
+                        self.col.update(
+                            ids=[ids[k] for k in chunk],
+                            documents=[texts[k] for k in chunk],
+                            metadatas=[metadatas[k] for k in chunk],
+                            embeddings=[vecs[k] for k in chunk] if isinstance(vecs, list) else [vecs[k] for k in chunk]
+                        )
+                except Exception:
+                    # Fallback per-item update
+                    for k in chunk:
+                        try:
+                            with _silence_console():
+                                self.col.update(
+                                    ids=[ids[k]],
+                                    documents=[texts[k]],
+                                    metadatas=[metadatas[k]],
+                                    embeddings=[vecs[k]] if isinstance(vecs, list) else [vecs[k]]
+                                )
+                        except Exception:
+                            continue
+
+        # 3) Aggiungi solo i nuovi ID con add(); se disponibile upsert, preferisci upsert per i nuovi
+        if idx_new:
+            CHUNK = 512
+            if hasattr(self.col, "upsert"):
+                for i in range(0, len(idx_new), CHUNK):
+                    chunk = idx_new[i:i + CHUNK]
+                    try:
+                        with _silence_console():
+                            self.col.upsert(
+                                ids=[ids[k] for k in chunk],
+                                documents=[texts[k] for k in chunk],
+                                metadatas=[metadatas[k] for k in chunk],
+                                embeddings=[vecs[k] for k in chunk] if isinstance(vecs, list) else [vecs[k] for k in chunk]
+                            )
+                    except Exception:
+                        # Fallback per-item
+                        for k in chunk:
+                            try:
+                                with _silence_console():
+                                    self.col.upsert(
+                                        ids=[ids[k]],
+                                        documents=[texts[k]],
+                                        metadatas=[metadatas[k]],
+                                        embeddings=[vecs[k]] if isinstance(vecs, list) else [vecs[k]]
+                                    )
+                            except Exception:
+                                continue
+            else:
+                # Nessun upsert: usa add() solo per i nuovi
+                ids_new = [ids[k] for k in idx_new]
+                texts_new = [texts[k] for k in idx_new]
+                metas_new = [metadatas[k] for k in idx_new]
+                vecs_new = [vecs[k] for k in idx_new] if isinstance(vecs, list) else [vecs[k] for k in idx_new]
+                try:
+                    with _silence_console():
+                        self.col.add(ids=ids_new, documents=texts_new, metadatas=metas_new, embeddings=vecs_new)
+                except Exception:
+                    for i in range(len(ids_new)):
+                        try:
+                            with _silence_console():
+                                self.col.add(ids=[ids_new[i]], documents=[texts_new[i]], metadatas=[metas_new[i]], embeddings=[vecs_new[i]])
+                        except Exception:
+                            continue
 
     def query_by_vector(self, query_vec, top_k: int):
         res = self.col.query(query_embeddings=[query_vec.tolist()], n_results=top_k)

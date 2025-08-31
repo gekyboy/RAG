@@ -190,7 +190,7 @@ def performance_comparison():
     print("🔧 OTTIMIZZAZIONI IMPLEMENTATE:")
     print("-" * 80)
     for name, desc, impact in optimizations:
-        print("25")
+        print(f"- {name:22} | impatto atteso: {impact:>8} | {desc}")
     print()
 
     print("🎯 RISULTATO ATTESO:")
@@ -219,7 +219,7 @@ def main():
     print("✅ TUTTI I TEST COMPLETATI!")
     print()
     print("💡 RACCOMANDAZIONI:")
-    print("  1. Usa config.ultra_fast_optimized.yaml per massima velocità")
+    print("  1. Usa config.fast.yaml per massima velocità")
     print("  2. Monitora le statistiche cache con get_memory_stats()")
     print("  3. Svuota periodicamente le cache con optimize_memory()")
     print("  4. Per produzione, considera aumentare cache_size")

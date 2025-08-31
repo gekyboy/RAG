@@ -17,7 +17,7 @@
       "question": "Qual è la responsabilità del Responsabile Ambientale secondo l'istruzione di lavoro IL-06_02 sulla gestione delle emissioni?",
       "category": "gestione_emissioni",
       "difficulty": "medium",
-      "expected_answer_contains": ["responsabile ambientale", "verifica funzionamento", "impianti abbattimento", "comunicazione"],
+      "expected_answer_contains": ["responsabile ambientale", "verifica funzionamento", "impianti di abbattimento", "allarme ottico", "pressostati differenziali", "arresto totale"],
       "ground_truth": "Il Responsabile Ambientale è responsabile di verificare periodicamente il corretto funzionamento degli impianti di abbattimento, in particolare l'allarme ottico sui pressostati differenziali, e deve procedere immediatamente all'arresto totale dell'esercizio dell'impianto collegato in caso di interruzione del funzionamento.",
       "requires_context": true,
       "source_document": "IL-06_02_Rev04_Gestione delle emissioni"
@@ -27,7 +27,7 @@
       "question": "Quali sono le differenze tra manutenzione programmata e manutenzione di pronto intervento secondo IL-07_01?",
       "category": "manutenzione",
       "difficulty": "medium",
-      "expected_answer_contains": ["programmata", "pronto intervento", "guasti imprevisti", "intervalli tempo", "pianificate"],
+      "expected_answer_contains": ["programmata", "pronto intervento", "guasti imprevisti", "intervalli di tempo", "pianificate"],
       "ground_truth": "La manutenzione programmata consiste in operazioni pianificate e svolte ad intervalli di tempo opportunamente studiati in funzione della tipologia di macchina e dell'utilizzo specifico. La manutenzione di pronto intervento si rende necessaria a causa di guasti imprevisti, e l'obiettivo aziendale è ridurla a zero attraverso la manutenzione programmata.",
       "requires_context": true,
       "source_document": "IL-07_01_Rev05_Gestione della manutenzione"
@@ -37,7 +37,7 @@
       "question": "Qual è la frequenza di taratura dei micrometri secondo l'istruzione IL-07_04?",
       "category": "taratura_strumenti",
       "difficulty": "easy",
-      "expected_answer_contains": ["taratura", "micrometri", "frequenza", "annuale", "semestrale"],
+      "expected_answer_contains": ["taratura", "micrometri", "frequenza", "annuale"],
       "ground_truth": "I micrometri devono essere tarati con frequenza annuale (ogni 12 mesi) come specificato nella tabella delle periodicità di taratura degli strumenti di misura.",
       "requires_context": true,
       "source_document": "IL-07_04_Rev02_Verifica e taratura dei Micrometri"
@@ -57,7 +57,7 @@
       "question": "Come funziona il sistema di codifica materiali, prodotti e attrezzature secondo IL-08_01?",
       "category": "codifica_prodotti",
       "difficulty": "medium",
-      "expected_answer_contains": ["codifica", "materiali", "prodotti", "attrezzature", "struttura codice"],
+      "expected_answer_contains": ["codifica", "materiali", "prodotti", "attrezzature", "struttura", "13 caratteri"],
       "ground_truth": "Il sistema di codifica utilizza una struttura a 13 caratteri che identifica: tipo prodotto (2 caratteri), materiale (2 caratteri), dimensione (4 caratteri), caratteristiche speciali (2 caratteri), versione (2 caratteri), codice di controllo (1 carattere). Il codice viene assegnato automaticamente dal sistema gestionale.",
       "requires_context": true,
       "source_document": "IL-08_01_Rev06_Codifica materiali, prodotti e attrezzature"
@@ -67,7 +67,7 @@
       "question": "Quali sono le responsabilità dell'ufficio sicurezza in caso di infortunio secondo IL-06_03?",
       "category": "sicurezza_infortuni",
       "difficulty": "medium",
-      "expected_answer_contains": ["ufficio sicurezza", "infortunio", "comunicazione", "dati infortunato", "modulo"],
+      "expected_answer_contains": ["ufficio sicurezza", "infortunio", "comunicazione", "dati infortunato", "denuncia inail", "modulo"],
       "ground_truth": "L'ufficio sicurezza deve essere informato tempestivamente dell'infortunio ricevendo: nome/i dell'infortunato, luogo/ora, modalità dell'infortunio, ospedale di trasporto. Deve anche trasmettere denuncia all'INAIL entro 48 ore dalla ricezione del certificato medico e gestire la compilazione del modulo MR-06_01 Safety_EWO.",
       "requires_context": true,
       "source_document": "IL-06_03_Rev02_Gestione infortunio"
@@ -77,7 +77,7 @@
       "question": "Qual è il processo di introduzione e modifica del prodotto secondo IL-08_02?",
       "category": "gestione_prodotto",
       "difficulty": "hard",
-      "expected_answer_contains": ["introduzione prodotto", "modifica prodotto", "analisi fattibilità", "approvazione", "documentazione"],
+      "expected_answer_contains": ["introduzione prodotto", "modifica prodotto", "analisi di fattibilità", "approvazione", "documentazione"],
       "ground_truth": "Il processo prevede: 1) Richiesta di introduzione/modifica da parte del cliente o interno, 2) Analisi di fattibilità tecnica e commerciale, 3) Definizione caratteristiche prodotto, 4) Analisi FMEA se necessario, 5) Approvazione da parte della direzione, 6) Aggiornamento documentazione tecnica, 7) Formazione del personale, 8) Rilascio in produzione.",
       "requires_context": true,
       "source_document": "IL-08_02_Rev03_Introduzione e modifica del prodotto"
@@ -87,7 +87,7 @@
       "question": "Come vengono gestiti i controlli del prodotto acquistato secondo IL-08_07?",
       "category": "controllo_qualità",
       "difficulty": "medium",
-      "expected_answer_contains": ["controllo prodotto acquistato", "certificato conformità", "campionamento", "non conformità"],
+      "expected_answer_contains": ["controllo prodotto acquistato", "certificato di conformità", "campionamento", "non conformità"],
       "ground_truth": "Il controllo del prodotto acquistato prevede: verifica della documentazione di accompagnamento, controllo visivo, verifica dimensioni critiche, controllo delle certificazioni di conformità, campionamento statistico se necessario, registrazione dei risultati, gestione delle non conformità attraverso il sistema di registrazione.",
       "requires_context": true,
       "source_document": "IL-08_07_Rev02_Controllo del prodotto acquistato"
@@ -97,10 +97,90 @@
       "question": "Quali sono i requisiti per la qualifica dei parametri del processo di saldatura secondo IL-08_11?",
       "category": "processo_saldatura",
       "difficulty": "hard",
-      "expected_answer_contains": ["qualifica saldatura", "parametri processo", "wps", "pqr", "certificazione"],
+      "expected_answer_contains": ["qualifica saldatura", "parametri di processo", "wps", "pqr", "certificazione"],
       "ground_truth": "La qualifica dei parametri di saldatura richiede: definizione del WPS (Welding Procedure Specification), esecuzione di prove PQR (Procedure Qualification Record), verifica delle proprietà meccaniche, esame macro/micrografico, test di duttilità, certificazione da parte di ente terzo accreditato, validazione periodica dei parametri.",
       "requires_context": true,
       "source_document": "IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura"
+    },
+    {
+      "id": "q011",
+      "question": "Qual è lo scopo dell'Analisi FMEA secondo l'istruzione IL-08_04 e quali elementi principali considera?",
+      "category": "analisi_fmea",
+      "difficulty": "medium",
+      "expected_answer_contains": ["fmea", "modalità di guasto", "effetti", "priorità", "rpn"],
+      "ground_truth": "L'Analisi FMEA mira a identificare le modalità di guasto e i loro effetti, assegnando priorità attraverso indicatori come l'RPN, per prevenire o mitigare rischi di processo/prodotto.",
+      "requires_context": true,
+      "source_document": "IL-08_04_Rev02_Analisi FMEA"
+    },
+    {
+      "id": "q012",
+      "question": "Come viene garantita la rintracciabilità del prodotto secondo l'istruzione IL-08_13?",
+      "category": "rintracciabilità",
+      "difficulty": "medium",
+      "expected_answer_contains": ["rintracciabilità", "lotto", "codice", "registro", "tracciare"],
+      "ground_truth": "La rintracciabilità è garantita mediante codifica del lotto/prodotto, registrazioni sui registri/sistemi e procedure che consentono di tracciare a ritroso le fasi del processo.",
+      "requires_context": true,
+      "source_document": "IL-08_13_Rev03_Rintracciabilità del prodotto"
+    },
+    {
+      "id": "q013",
+      "question": "Come viene gestita la documentazione di origine esterna secondo IL-07_11?",
+      "category": "gestione_documenti",
+      "difficulty": "medium",
+      "expected_answer_contains": ["documenti di origine esterna", "revisione", "aggiornamento", "distribuzione", "archiviazione"],
+      "ground_truth": "La documentazione di origine esterna è soggetta a controllo di revisione, aggiornamento e distribuzione; viene archiviata secondo regole definite e monitorata per garantire che le versioni correnti siano disponibili.",
+      "requires_context": true,
+      "source_document": "IL-07_11_Rev02_Gestione documentazione di origine esterna"
+    },
+    {
+      "id": "q014",
+      "question": "Quali sono le fasi principali del controllo con liquidi penetranti secondo IL-08-22?",
+      "category": "controlli_non_distruttivi",
+      "difficulty": "medium",
+      "expected_answer_contains": ["liquidi penetranti", "preparazione", "applicazione", "rimozione", "ispezione", "criteri di accettazione"],
+      "ground_truth": "Il controllo con liquidi penetranti prevede: preparazione della superficie, applicazione del penetrante, rimozione dell'eccesso, applicazione del rivelatore, ispezione e valutazione secondo criteri di accettazione.",
+      "requires_context": true,
+      "source_document": "IL-08-22_Rev01_Controlli liquidi penetranti"
+    },
+    {
+      "id": "q015",
+      "question": "Quali aspetti vengono verificati nel controllo visivo delle saldature secondo IL-08-21?",
+      "category": "ispezioni_saldatura",
+      "difficulty": "medium",
+      "expected_answer_contains": ["controllo visivo", "saldature", "imperfezioni", "criteri", "accettazione"],
+      "ground_truth": "Il controllo visivo delle saldature verifica la presenza di imperfezioni secondo criteri di accettazione definiti, quali dimensioni, forma, difetti superficiali e conformità al disegno.",
+      "requires_context": true,
+      "source_document": "IL-08-21_Rev01_Controllo visivo delle saldature"
+    },
+    {
+      "id": "q016",
+      "question": "Come vengono gestiti gli output non conformi secondo la procedura PS-08_08?",
+      "category": "non_conformità",
+      "difficulty": "medium",
+      "expected_answer_contains": ["non conformità", "segnalazione", "segregazione", "registrazione", "azioni correttive"],
+      "ground_truth": "Gli output non conformi devono essere segnalati, identificati e segregati; le non conformità vengono registrate e si attivano azioni correttive e/o preventive secondo la procedura.",
+      "requires_context": true,
+      "source_document": "PS-08_08_Rev02_Controllo degli output non conformi"
+    },
+    {
+      "id": "q017",
+      "question": "Quali sono gli elementi chiave delle verifiche ispettive interne secondo PS-09_02?",
+      "category": "audit_interni",
+      "difficulty": "medium",
+      "expected_answer_contains": ["audit interno", "piano di audit", "checklist", "rapporti", "azioni correttive"],
+      "ground_truth": "Le verifiche ispettive interne prevedono un piano di audit, l'uso di checklist, l'emissione di rapporti di audit e la gestione di azioni correttive/ preventive per le non conformità rilevate.",
+      "requires_context": true,
+      "source_document": "PS-09_02_Rev02_Verifiche ispettive interne"
+    },
+    {
+      "id": "q018",
+      "question": "Quali misure sono previste per la gestione dei dati e delle registrazioni informatiche secondo IL-07_12?",
+      "category": "gestione_dati",
+      "difficulty": "medium",
+      "expected_answer_contains": ["backup", "frequenza", "integrità", "sicurezza", "ripristino"],
+      "ground_truth": "La gestione dei dati e delle registrazioni informatiche prevede misure per garantire backup periodici, integrità e sicurezza dei dati, e procedure di ripristino in caso di perdita.",
+      "requires_context": true,
+      "source_document": "IL-07_12_Rev02_Gestione dei dati e delle registrazioni informatiche"
     }
   ]
 }

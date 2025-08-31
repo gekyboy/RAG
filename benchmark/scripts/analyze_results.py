@@ -7,7 +7,10 @@ import json
 import argparse
 from pathlib import Path
 from typing import Dict, List, Any
-import matplotlib.pyplot as plt
+try:
+    import matplotlib.pyplot as plt
+except Exception:
+    plt = None
 import numpy as np
 from datetime import datetime
 
@@ -32,10 +35,10 @@ class BenchmarkAnalyzer:
         self._generate_text_report(output_dir)
 
         # Report grafico (se matplotlib disponibile)
-        try:
-            self._generate_plots(output_dir)
-        except ImportError:
+        if plt is None:
             print("⚠️  Matplotlib non disponibile, salto generazione grafici")
+        else:
+            self._generate_plots(output_dir)
 
         print(f"📊 Report generato in: {output_dir}")
 
@@ -72,15 +75,13 @@ class BenchmarkAnalyzer:
                 speed_data.sort(key=lambda x: x['avg_time'])
 
                 for i, config in enumerate(speed_data, 1):
-                    f.write("2d")
-                    f.write("+.3f")
-                    f.write("+.3f")
+                    f.write(f"{i:2d}. {config['config']:<30} avg={config['avg_time']:.3f}s  std={config['std_time']:.3f}s")
 
                     # Aggiungi info configurazione
                     if config['config'] in self.results.get('quality_results', {}):
                         quality_data = self.results['quality_results'][config['config']]
                         if 'error' not in quality_data:
-                            f.write(".3f")
+                            f.write(f"  quality={quality_data['avg_quality_score']:.3f}")
                     f.write("\n")
 
                 f.write("\n")
@@ -102,10 +103,7 @@ class BenchmarkAnalyzer:
                 quality_data.sort(key=lambda x: x['quality_score'], reverse=True)
 
                 for i, config in enumerate(quality_data, 1):
-                    f.write("2d")
-                    f.write("+.3f")
-                    f.write("+.3f")
-                    f.write("\n")
+                    f.write(f"{i:2d}. {config['config']:<30} quality={config['quality_score']:.3f}  avg_time={config['avg_time']:.3f}s\n")
 
                 f.write("\n")
 
@@ -115,11 +113,7 @@ class BenchmarkAnalyzer:
                 f.write("-"*50 + "\n")
 
                 for i, config in enumerate(self.results['comparison']['overall_ranking'], 1):
-                    f.write("2d")
-                    f.write("+.3f")
-                    f.write("+.3f")
-                    f.write("+.3f")
-                    f.write("\n")
+                    f.write(f"{i:2d}. {config['config']:<30} overall={config['overall_score']:.3f}  speed={config['speed_score']:.3f}  quality={config['quality_score']:.3f}\n")
 
                 f.write("\n")
 
@@ -216,7 +210,7 @@ class BenchmarkAnalyzer:
 
             for bar, time in zip(bars1, speed_times):
                 ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height(),
-                        '.2f', ha='center', va='bottom')
+                        f"{time:.2f}", ha='center', va='bottom')
 
         # Qualità
         if quality_scores:
@@ -229,7 +223,7 @@ class BenchmarkAnalyzer:
 
             for bar, score in zip(bars2, quality_scores):
                 ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height(),
-                        '.2f', ha='center', va='bottom')
+                        f"{score:.2f}", ha='center', va='bottom')
 
         # Punteggio complessivo
         bars3 = ax3.bar(range(len(configs)), overall_scores, color='gold')
@@ -241,7 +235,7 @@ class BenchmarkAnalyzer:
 
         for bar, score in zip(bars3, overall_scores):
             ax3.text(bar.get_x() + bar.get_width()/2, bar.get_height(),
-                    '.2f', ha='center', va='bottom')
+                    f"{score:.2f}", ha='center', va='bottom')
 
         plt.tight_layout()
         plot_file = output_dir / "benchmark_comparison.png"

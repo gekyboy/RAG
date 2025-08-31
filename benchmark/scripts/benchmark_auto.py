@@ -40,10 +40,7 @@ def main():
     # Configurazioni da testare (tutte quelle disponibili)
     configs_to_test = [
         'fast_no_rerank',
-        'quality_full',
-        'balanced',
-        'fast_alternative_embedding',
-        'quality_alternative_llm'
+        'quality_full'
     ]
 
     print(f"\n🎯 Configurazioni ({len(configs_to_test)}): {', '.join(configs_to_test)}")

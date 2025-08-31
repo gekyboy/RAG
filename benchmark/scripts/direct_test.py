@@ -1,74 +1,60 @@
 #!/usr/bin/env python3
 """
-Test diretto semplice per verificare il RAG con documenti aziendali
+Test diretto semplice per verificare end-to-end il RAG con la config QUALITY.
+Esegue:
+  - Caricamento config QUALITY
+  - Inizializzazione pipeline
+  - Una query sui documenti OVV
+Stampa una sintesi di risposta e contesti.
 """
 
 import sys
-import os
 from pathlib import Path
+import traceback
 
-# Aggiungi percorso
-sys.path.append(str(Path(__file__).parent.parent.parent / "rag_local"))
+# Aggiungi percorso al pacchetto rag_local
+sys.path.insert(0, str(Path(__file__).parent.parent.parent / "rag_local"))
+import rag.early_env  # disattiva telemetria prima di importare altri moduli rag
 
-try:
-    from rag.config import load_config
-    from rag.pipeline import RAGPipeline
+def main():
+    try:
+        print("🔧 Caricamento configurazione QUALITY...")
+        from rag.config import load_config
+        cfg = load_config("quality")
 
-    print("🔧 Caricamento configurazione...")
-    cfg = load_config('config.fast.yaml')
+        print("🔧 Inizializzazione pipeline...")
+        from rag.pipeline import RAGPipeline
+        pipe = RAGPipeline(cfg)
 
-    print("🔧 Inizializzazione pipeline...")
-    pipe = RAGPipeline(cfg)
+        question = "Qual è lo scopo della procedura PS-08_08?"
+        print(f"❓ Domanda: {question}")
 
-    print("❓ Test domanda specifica sui documenti aziendali...")
+        print("🔍 Eseguo answer() ...")
+        result = pipe.answer(question)
 
-    # Domanda sulla raccolta differenziata dei rifiuti
-    question = "Quali sono i colori utilizzati per la raccolta differenziata dei rifiuti in azienda secondo le istruzioni IL-06_01?"
+        answer = result.get("answer", "").strip()
+        contexts = result.get("contexts", []) or []
 
-    print(f"Domanda: {question}")
+        print("\n" + "=" * 80)
+        print("📋 RISULTATI TEST")
+        print("=" * 80)
+        print("❓ DOMANDA:")
+        print(question)
+        print("\n💬 RISPOSTA DEL SISTEMA:")
+        print(answer if answer else "(nessuna risposta)")
+        print("\n📊 STATISTICHE:")
+        print(f"- Contesti recuperati: {len(contexts)}")
+        if contexts:
+            first = contexts[0]
+            print(f"- Primo contesto: score_rerank={first.get('score_rerank', 'N/A')} | doc={first.get('metadata', {}).get('title', 'N/A')}")
 
-    print("🔍 Eseguendo ricerca nei documenti aziendali...")
-    result = pipe.answer(question)
+        print("\n✅ Test completato.")
+        print("=" * 80)
+        return 0
+    except Exception as e:
+        print("❌ Errore durante il test:", e)
+        traceback.print_exc()
+        return 1
 
-    print("✅ Ricerca completata!")
-
-    print("\n" + "="*80)
-    print("📋 RISULTATI TEST")
-    print("="*80)
-
-    print("
-❓ DOMANDA:"    print(f"{question}")
-
-    print("
-💬 RISPOSTA DEL SISTEMA:"    print(f"{result.get('answer', 'Nessuna risposta')}")
-
-    print("
-📊 STATISTICHE:"    contexts = result.get('contexts', [])
-    print(f"- Contesti recuperati: {len(contexts)}")
-    if contexts:
-        print(f"- Primo contesto score: {contexts[0].get('score_rerank', 'N/A')}")
-        print(f"- Documento di riferimento: {contexts[0].get('metadata', {}).get('title', 'N/A')}")
-
-    print("
-🎯 VALUTAZIONE QUALITÀ:"    # Verifica se la risposta contiene informazioni sui colori
-    answer_lower = result.get('answer', '').lower()
-    colors_found = []
-    expected_colors = ['blu', 'marrone', 'giallo', 'verde', 'rosa', 'arancione', 'bianco', 'viola', 'lilla', 'celeste']
-
-    for color in expected_colors:
-        if color in answer_lower:
-            colors_found.append(color)
-
-    print(f"- Colori menzionati nella risposta: {len(colors_found)}/{len(expected_colors)}")
-    if colors_found:
-        print(f"- Colori trovati: {', '.join(colors_found)}")
-
-    quality_score = len(colors_found) / len(expected_colors)
-    print(".2%")
-
-    print("\n" + "="*80)
-
-except Exception as e:
-    print(f"❌ Errore: {e}")
-    import traceback
-    traceback.print_exc()
+if __name__ == "__main__":
+    raise SystemExit(main())

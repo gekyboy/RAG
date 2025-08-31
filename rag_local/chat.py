@@ -7,7 +7,7 @@ from rag.pipeline import RAGPipeline
 
 def main():
     ap = argparse.ArgumentParser("Chat RAG (streaming)")
-    ap.add_argument("--config", default="config.fast.yaml", help="Percorso file di config (es: config.fast.yaml | config.quality.yaml)")
+    ap.add_argument("--config", default="fast", help="Config alias o path (fast | quality | default | path YAML)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)

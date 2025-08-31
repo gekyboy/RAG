@@ -16,10 +16,10 @@ from benchmark_runner import RAGBenchmark
 def main():
     print("🚀 Avvio benchmark rapido con dataset ridotto...")
 
-    # Percorsi per dataset ridotto
+    # Percorsi per dataset ridotto (quick_test_questions.json)
     benchmark_dir = Path(__file__).parent.parent
     configs_path = benchmark_dir / "configs" / "quick_test_configs.yaml"
-    test_data_path = benchmark_dir / "test_data" / "test_questions.json"
+    test_data_path = benchmark_dir / "test_data" / "quick_test_questions.json"
     results_dir = benchmark_dir / "results"
 
     print(f"📁 Directory: {benchmark_dir}")
@@ -29,8 +29,8 @@ def main():
     # Inizializza benchmark
     benchmark = RAGBenchmark(str(configs_path), str(test_data_path), str(results_dir))
 
-    # Lancia benchmark con dataset specifico documenti aziendali
-    print("\n🏁 Avvio test con 2 configurazioni e 10 domande sui documenti aziendali...")
+    # Lancia benchmark rapido su dataset ridotto (2-4 domande OVV)
+    print("\n🏁 Avvio test rapido con 2 configurazioni e dataset ridotto (OVV)...")
     results = benchmark.run_full_benchmark(['fast_test', 'quality_test'], 1)
 
     # Salva risultati

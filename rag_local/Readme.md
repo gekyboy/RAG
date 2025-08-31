@@ -6,80 +6,58 @@ Sono inclusi due profili pronti: FAST (chat reattiva) e QUALITY (massima precisi
 
 Indice
 
-Caratteristiche
-
-Requisiti
-
-Struttura del progetto
-
-Installazione
-
-Modelli Ollama
-
-Configurazioni pronte (FAST / QUALITY)
-
-Indicizzazione
-
-Modalità Query (one-shot)
-
-Modalità Chat (streaming)
-
-Come funziona (architettura)
-
-Tuning prestazioni
-
-Verifica reranker in QUALITY
-
-Rimozione rumore di telemetria Chroma
-
-Troubleshooting
-
-Comandi utili
-
-FAQ
-
-.gitignore consigliato
-
-Licenza
+- Caratteristiche
+- Requisiti
+- Struttura del progetto
+- Installazione
+- Modelli Ollama
+- Configurazioni pronte (FAST / QUALITY)
+- Indicizzazione
+- Modalità Query (one-shot)
+- Modalità Chat (streaming)
+- Smoke test rapidi
+- Come funziona (architettura)
+- Tuning prestazioni
+- Verifica reranker in QUALITY
+- Novità e opzioni avanzate per la qualità (config YAML)
+- Stabilità e telemetria (aggiornato)
+- Troubleshooting
+- Comandi utili
+- FAQ
+- .gitignore consigliato
+- Licenza
+- Suggerimenti prompt (esempi)
 
 Caratteristiche
 
-✅ 100% locale: file, indice e modelli restano sul PC
-
-⚡ FAST-CHAT: latenza minima con streaming token-per-token
-
-🎯 QUALITY: reranker cross-encoder per citazioni più pertinenti
-
-🧩 Modulare: parser, embedder, vector store, retriever, reranker, generator
-
-🧪 Log chiari e fallback robusti; profili commutabili via --config
+- 100% locale: file, indice e modelli restano sul PC
+- FAST-CHAT: latenza minima con streaming token-per-token
+- QUALITY: reranker cross-encoder per citazioni più pertinenti
+- Modulare: parser, embedder, vector store, retriever, reranker, generator
+- Log chiari e fallback robusti; profili commutabili via --config
 
 Requisiti
 
-Windows 10/11
-
-Python 3.10–3.11
-
-Ollama in esecuzione su http://localhost:11434
-
-Driver NVIDIA aggiornati
-
-(Opz.) Tesseract OCR se indicizzi PDF scannerizzati
+- Windows 10/11
+- Python 3.10–3.11
+- Ollama in esecuzione su http://localhost:11434
+- Driver NVIDIA aggiornati
+- (Opz.) Tesseract OCR se indicizzi PDF scannerizzati
 
 Struttura del progetto
 rag_local/
-├─ README.md
+├─ Readme.md
 ├─ main.py                  # CLI index/query
 ├─ chat.py                  # chat streaming con history
 ├─ config.fast.yaml         # profilo chat veloce (reranker OFF)
 ├─ config.quality.yaml      # profilo qualità (reranker ON)
 └─ rag/
-   ├─ early_env.py          # disattiva telemetria PRIMA di importare chroma
-   ├─ config.py             # loader YAML → AppConfig
+   ├─ early_env.py          # disattiva telemetria e forza UTF-8 PRIMA di importare chroma
+   ├─ config.py             # loader YAML → AppConfig (alias “fast”/“quality”)
    ├─ pdf_ingest.py         # estrazione testo + chunking (+OCR opz.)
    ├─ embedder.py           # Ollama /api/embeddings con concorrenza + retry
    ├─ vectorstore.py        # Chroma persistente (telemetria OFF)
-   ├─ retriever.py          # denso+BM25 con fusione pesata
+   ├─ retriever.py          # denso+BM25 con fusioni e MMR
    ├─ reranker.py           # off | ollama-generate | cross-encoder
    ├─ generator.py          # LLM via Ollama (supporto streaming)
    └─ pipeline.py           # orchestrazione ingest/index/query/chat
@@ -92,16 +70,15 @@ python -m venv .venv
 # 2) Dipendenze principali
 pip install --upgrade pip
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-pip install chromadb==0.5.5 sentence-transformers==3.0.1 rank-bm25==0.2.2 `
-            pydantic==2.8.2 pyyaml==6.0.2 pymupdf==1.24.9 tqdm==4.66.5 `
+pip install chromadb==0.5.5 sentence-transformers==3.0.1 rank-bm25==0.2.2 ^
+            pydantic==2.8.2 pyyaml==6.0.2 pymupdf==1.24.9 tqdm==4.66.5 ^
             requests==2.32.3 numpy==1.26.4 pillow
 
 # 3) (Opz.) OCR per PDF scannerizzati
 # pip install pytesseract
 # Installare Tesseract per Windows e aggiungere 'tesseract.exe' al PATH
 
-
-Nota: se vedi rumore di telemetria Chroma, vedi sezione più avanti “Rimozione rumore di telemetria”.
+Nota: percorsi relativi. Esegui i comandi dalla root del repo salvo diversa indicazione.
 
 Modelli Ollama
 # Embedding
@@ -112,150 +89,124 @@ ollama pull qwen2.5:7b-instruct
 # alternativa: ollama pull llama3.1:8b-instruct
 
 Configurazioni pronte (FAST / QUALITY)
+
 config.fast.yaml — chat reattiva (reranker OFF)
-
-Retrieval snello, streaming ON, max_tokens contenuto → bassa latenza.
-
-Consigliato per conversazione fluida.
+- Retrieval snello, streaming ON, max_tokens contenuto → bassa latenza.
+- Consigliato per conversazione fluida.
 
 config.quality.yaml — massima precisione (reranker ON)
+- Retrieval più ampio, reranker cross-encoder via sentence-transformers → citazioni più pertinenti.
+- Consigliato per Q&A puntuali, report, documenti ampi/eterogenei.
 
-Retrieval più ampio, reranker cross-encoder via sentence-transformers su GPU → citazioni più pertinenti.
-
-Consigliato per Q&A puntuali, report, documenti ampi/eterogenei.
-
-Entrambi i file sono già inclusi nel repo. Modifica eventuali path se necessario.
+Alias CWD-agnostici supportati ovunque:
+- --config fast
+- --config quality
 
 Indicizzazione
 
 Metti i PDF in:
-
-C:\eu\ragprojectovv\data\pdfs
-
+data/pdfs
 
 Indicizza (vale per entrambi i profili, l’indice è lo stesso):
-
-python main.py --mode index --config config.fast.yaml
+python rag_local\main.py --mode index --config fast
 # oppure:
-python main.py --mode index --config config.quality.yaml
-
-
-Output atteso (esempio):
-
-Parsing PDF: 55/55 ...
-[INGEST] PDF: 55 | pagine utili: 347 | chunk: 943
-[INDEX] Corpus nuovo: 943 chunk
-Indicizzazione: 100%|██████████| 943/943
-[BM25] Indicizzati 943 chunk.
-✓ Indicizzazione completata.
-
-
-Se i PDF sono scannerizzati, imposta ingest.ocr_scanned_pdfs: true nel file di config e installa Tesseract.
+python rag_local\main.py --mode index --config quality
 
 Modalità Query (one-shot)
 # FAST (chatty, rapido)
-python main.py --mode query --config config.fast.yaml --question "Quali sono gli obblighi del fornitore previsti nel capitolato?"
+python rag_local\main.py --mode query --config fast --question "Quali sono gli obblighi del fornitore previsti nel capitolato?"
 
 # QUALITY (più preciso)
-python main.py --mode query --config config.quality.yaml --question "Quali sono gli obblighi del fornitore previsti nel capitolato?"
+python rag_local\main.py --mode query --config quality --question "Quali sono gli obblighi del fornitore previsti nel capitolato?"
 
 Modalità Chat (streaming)
-
 Assicurati che Ollama sia avviato (ollama serve), poi:
 
 # Chat veloce
-python chat.py --config config.fast.yaml
+python rag_local\chat.py --config fast
 
 # Chat precisa (reranker attivo)
-python chat.py --config config.quality.yaml
-
+python rag_local\chat.py --config quality
 
 In chat:
+- digita la domanda e premi Invio
+- /reset azzera la conversazione
+- exit / quit per uscire
 
-digita la domanda e premi Invio
+Smoke test rapidi
 
-/reset azzera la conversazione
+Esegui controlli minimi end-to-end (streaming e non-interattivo). Tutti i percorsi sono relativi alla root del repo.
 
-exit / quit per uscire
+Prerequisiti:
+- Ollama in esecuzione: ollama serve
+- Indice creato: python rag_local\main.py --mode index --config fast
+
+Comandi singoli:
+- Chat streaming (QUALITY - default):
+  python benchmark\scripts\smoke_chat.py
+- Chat streaming (FAST):
+  python benchmark\scripts\smoke_chat.py --config fast
+- Test diretto non-interattivo (QUALITY):
+  python benchmark\scripts\direct_test.py
+- Chat a due turni (rileva bug “risposta ripetuta”):
+  python benchmark\scripts\smoke_chat_two_turns.py --config quality
+
+Esecuzione wrapper (tutti gli smoke + check telemetria):
+- python benchmark\scripts\run_smokes_and_report.py
+  Report: benchmark\results\smokes_report.txt
+Codici di uscita: 0 = OK, 1 = errore.
 
 Come funziona (architettura)
 
 Parsing & chunking (pdf_ingest.py)
-
-Estrae testo con PyMuPDF; se abilitato, usa Tesseract OCR come fallback per pagine senza testo.
-
-Segmenta in chunk con overlap per preservare il contesto (configurabile via YAML).
+- Estrae testo con PyMuPDF; se abilitato, usa Tesseract OCR come fallback.
+- Segmenta in chunk con overlap (configurabile via YAML).
 
 Embeddings (embedder.py)
-
-Usa Ollama /api/embeddings con concorrenza (ThreadPool) e retry.
-
-Normalizza i vettori L2 (compatibile con distanza coseno).
+- Ollama /api/embeddings con concorrenza e retry.
+- Normalizza i vettori L2 (cosine).
 
 Vector store (vectorstore.py)
-
-Chroma persistente su disco, spazio cosine, telemetria disattivabile.
-
-Scrittura in lotti durante l’indicizzazione; query ANN per ricerca densa.
+- Chroma persistente su disco, spazio cosine, telemetria disattivabile.
+- Scrittura in lotti durante l’indicizzazione; query ANN per denso.
+- Scrittura idempotente per evitare spam di “Add of existing embedding ID”.
 
 Retrieval ibrido (retriever.py)
-
-Combina denso (Chroma) + BM25 (rank-bm25).
-
-Fusione pesata (configurabile) → recall robusto a sinonimi/keyword.
+- Combina denso (Chroma) + BM25 (rank-bm25).
+- Fusioni supportate: weighted, sum_norm, zscore; supporto MMR.
 
 Reranker (reranker.py)
-
-FAST: backend: off (massima velocità).
-
-QUALITY: backend: cross-encoder (es. BAAI/bge-reranker-v2-m3) via sentence-transformers su GPU → score di rilevanza query↔chunk, ordinamento migliore.
+- FAST: backend: off (massima velocità).
+- QUALITY: backend: cross-encoder (es. BAAI/bge-reranker-v2-m3) via sentence-transformers (fallback CPU se CUDA assente).
 
 Generator (generator.py)
-
-LLM via Ollama /api/generate, con streaming token-per-token per esperienza chat.
-
-Prompt in IT con istruzioni a citare le fonti come (Titolo, p.X).
+- LLM via Ollama /api/generate, con streaming token-per-token.
+- Prompt in IT con citazioni stile configurabile.
 
 Pipeline (pipeline.py)
-
-index(): costruisce/aggiorna corpus, calcola embeddings, scrive su Chroma, prepara BM25.
-
-answer()/answer_stream(): retrieval → (opz.) rerank → generazione → output.
+- index(): costruisce/aggiorna corpus, calcola embeddings, scrive su Chroma, prepara BM25.
+- answer()/answer_stream(): retrieval → (opz.) rerank → generazione → output.
 
 Tuning prestazioni
 
 Profilo FAST (latency-first):
-
-retrieval.top_k_dense/bm25/fuse_top_k bassi (es. 12/8/12)
-
-reranker.backend: off
-
-generator.max_tokens: 256–384, stream: true
+- retrieval.top_k_dense/bm25/fuse_top_k bassi (es. 12/8/12)
+- reranker.backend: off
+- generator.max_tokens: 256–384, stream: true
 
 Profilo QUALITY (precision-first):
-
-retrieval.top_k_* alti, fuse_top_k ~ 30
-
-reranker.top_k ~ 8–12, doc_char_limit ~ 600–800
-
-generator.max_tokens: 512–800, stream: true
+- retrieval.top_k_* alti, fuse_top_k ~ 30
+- reranker.top_k ~ 8–12, doc_char_limit ~ 600–800
+- generator.max_tokens: 512–1024, stream: true
 
 Indicizzazione:
-
-embedding.concurrency: 6–8 (sfrutta CPU/GPU)
-
-index.batch_size: 96–192
-
-ingest.chunk_size: 1200–1600 se sezioni lunghe → meno richieste embedding
-
-Monitor GPU:
-
-nvidia-smi -l 1
+- embedding.concurrency: 6–8
+- index.batch_size: 96–192
+- ingest.chunk_size: 1200–1600 per sezioni lunghe
 
 Verifica reranker in QUALITY
 
-Nel file config.quality.yaml è possibile abilitare log espliciti:
-
+Estratto suggerito (config.quality.yaml):
 reranker:
   backend: "cross-encoder"
   model_name: "BAAI/bge-reranker-v2-m3"
@@ -263,69 +214,65 @@ reranker:
   doc_char_limit: 800
   debug: true
 
-
 Eseguendo una query QUALITY vedrai righe tipo:
-
 [RERANK] Init CrossEncoder: BAAI/bge-reranker-v2-m3
-[RERANK] backend=cross-encoder | model=BAAI/bge-reranker-v2-m3 | top_k=10 | elapsed=XYZ ms
+[RERANK] backend=cross-encoder | ... | elapsed=XYZ ms
 
+Novità e opzioni avanzate per la qualità (config YAML)
 
-Se compaiono, il reranker è attivo.
+Sono stati aggiunti controlli per migliorare la qualità senza reindicizzare:
+- retrieval.score_fusion_mode: weighted | sum_norm | zscore
+- retrieval.mmr: { enabled: bool, lambda: 0..1, k: int }
+- reranker.mix_with_retrieval: { enabled: bool, alpha: 0..1 }
+- context: { min_relevance_threshold: 0..1, deduplicate: bool, max_contexts: int }
+- generator.citation_style: title_page | short_id | none
 
-Rimozione rumore di telemetria Chroma
+Esempio QUALITY:
+retrieval:
+  score_fusion_mode: "zscore"
+  mmr: { enabled: true, lambda: 0.7, k: 10 }
+reranker:
+  backend: "cross-encoder"
+  mix_with_retrieval: { enabled: true, alpha: 0.3 }
+context:
+  min_relevance_threshold: 0.10
+  deduplicate: true
+  max_contexts: 12
+generator:
+  citation_style: "title_page"
 
-Per sopprimere definitivamente messaggi tipo
-Failed to send telemetry event ClientStartEvent ...:
+Stabilità e telemetria (aggiornato)
 
-rag/early_env.py (importato prima di tutto in main.py e chat.py):
+- rag_local/rag/early_env.py è importato come PRIMA riga in main.py e chat.py e:
+  - Disattiva telemetria via variabili d’ambiente (CHROMA_* / POSTHOG_* / OTEL_*).
+  - Forza I/O UTF-8 (PYTHONIOENCODING, PYTHONUTF8, reconfigure stream) per evitare UnicodeDecodeError su Windows.
+  - Applica filtri logging/warnings/stream per sopprimere rumori (es. “Failed to send telemetry event …”).
+  - Aggiunge solo se necessario alcuni simboli minimi in chromadb.telemetry.opentelemetry (trace_method/trace_function e OpenTelemetryGranularity.OPERATION/ALL) per compatibilità con build diverse. Non modifica la logica di Chroma.
 
-# rag/early_env.py
-import os, logging
-os.environ["CHROMA_TELEMETRY_ENABLED"] = "false"
-os.environ["CHROMA_ANONYMIZED_TELEMETRY"] = "false"
-os.environ["ANONYMIZED_TELEMETRY"] = "false"
-os.environ["POSTHOG_DISABLED"] = "true"
-
-try:
-    import chromadb.telemetry.telemetry as tele
-    def _noop_capture(*args, **kwargs): return None
-    if hasattr(tele, "capture"): tele.capture = _noop_capture
-    if hasattr(tele, "_telemetry_impl"):
-        class _NoopImpl: 
-            def capture(self, *a, **k): return None
-        tele._telemetry_impl = _NoopImpl()
-    for name in ("chromadb.telemetry","chromadb.telemetry.posthog","chromadb.telemetry.utils"):
-        lg = logging.getLogger(name); lg.propagate=False; lg.disabled=True; lg.setLevel(logging.CRITICAL)
-except Exception:
-    pass
-
-
-In cima a main.py e chat.py:
-
-import rag.early_env  # deve essere la PRIMA riga
-
-
-In vectorstore.py usa:
-
-from chromadb.config import Settings
-settings = Settings(anonymized_telemetry=False)
-
-
-In alternativa, pin di versione: pip install "chromadb==0.5.0".
+- Non sono più necessari monkeypatch/import-hook intrusivi.
 
 Troubleshooting
 
-Telemetria Chroma rumorosa → vedi sezione sopra (early_env + Settings).
+Ricostruzione indice (duplicati o anomalie)
+- Chiudi tutte le istanze Python attive (chat/benchmark).
+- Elimina l’indice locale e (opzionale) il corpus JSONL:
+  rmdir /s /q data\chroma
+  del /q data\corpus.jsonl
+- Indicizza di nuovo:
+  python rag_local\main.py --mode index --config fast
 
-404 su /api/generate → il modello non è pullato in Ollama (ollama pull <modello>).
+Telemetria Chroma rumorosa
+- Verifica che rag.early_env sia importato prima di altri moduli.
+- Usa gli smoke: python benchmark\scripts\check_telemetry_noise.py (esito in benchmark\results\telemetry_check.txt)
 
-ZeroDivisionError in BM25 → corpus vuoto: controlla i PDF, abilita OCR se scanner.
+UnicodeDecodeError in Windows (cp1252)
+- Garantito da early_env: forzato UTF-8 sugli stream e sugli script runner. Esegui gli smoke wrapper per confermare.
 
-Lentezza → usa FAST, riduci top_k_*, max_tokens, disattiva reranker.
+Modelli assenti in Ollama
+- ollama list e ollama pull <modello> per embeddings e LLM.
 
-Reranker lento via Ollama → usa QUALITY (cross-encoder) o riduci fuse_top_k / reranker.top_k.
-
-Timeout GPU/VRAM → usa LLM più piccolo o max_tokens più basso.
+Lentezza / memoria
+- Usa FAST, riduci i top_k, max_tokens; disattiva reranker; prova LLM più piccolo.
 
 Comandi utili
 # Avvio Ollama
@@ -335,26 +282,26 @@ ollama serve
 ollama list
 
 # Test embeddings
-curl -s http://localhost:11434/api/embeddings -d `
+curl -s http://localhost:11434/api/embeddings -d ^
 "{\"model\":\"bge-m3\",\"prompt\":\"Testo di prova in italiano\"}"
 
 # Test generate
-curl -s http://localhost:11434/api/generate -d `
+curl -s http://localhost:11434/api/generate -d ^
 "{\"model\":\"qwen2.5:7b-instruct\",\"prompt\":\"Di' ciao in italiano.\"}"
 
 FAQ
 
 A cosa serve il reranker?
-Riordina i passaggi recuperati mettendo in cima quelli più pertinenti alla query. Aumenta la precisione e riduce rumore/allucinazioni. È attivo in QUALITY (cross-encoder).
+- Riordina i passaggi recuperati mettendo in cima quelli più pertinenti alla query. È attivo in QUALITY (cross-encoder).
 
 Posso cambiare LLM?
-Sì: modifica generator.model (es. llama3.1:8b-instruct) e fai ollama pull.
+- Sì: modifica generator.model (es. llama3.1:8b-instruct) e fai ollama pull.
 
 Devo re-indicizzare se cambio profilo FAST/QUALITY?
-No, a meno che tu non cambi chunking o modello di embedding.
+- No, a meno che tu non cambi chunking o modello di embedding.
 
 Posso usare solo Ollama (anche per rerank)?
-Sì, ma è più lento: backend: "ollama-generate" con un modello “reranker” community e fuse_top_k basso.
+- Sì, ma è più lento: backend: "ollama-generate" con un modello “reranker” community e fuse_top_k basso.
 
 .gitignore consigliato
 # Python
@@ -362,9 +309,9 @@ Sì, ma è più lento: backend: "ollama-generate" con un modello “reranker” 
 __pycache__/
 *.pyc
 
-# Dati locali (se usi path assoluti, adattali)
-C:/eu/ragprojectovv/data/chroma/
-C:/eu/ragprojectovv/data/corpus.jsonl
+# Dati locali (percorsi relativi)
+data/chroma/
+data/corpus.jsonl
 
 # Log e cache
 *.log
@@ -378,9 +325,7 @@ Prototipo interno. Aggiungi la licenza che preferisci (es. MIT/Apache-2.0).
 Suggerimenti prompt (esempi)
 
 “Elenca in punti gli obblighi del fornitore previsti nel capitolato, con riferimenti (Titolo, p.X).”
-
 “Riassumi in 120 parole la sezione Sicurezza, citando le pagine.”
-
 “Confronta procedura X e procedura Y (differenze chiave, riferimenti).”
 
 Buon lavoro! 🚀

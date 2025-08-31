@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Benchmark completo delle prestazioni generali RAG
-Testa tutte le 5 configurazioni con statistiche robuste (3 run per domanda)
+Testa le 2 configurazioni supportate (fast_no_rerank, quality_full) con statistiche robuste (3 run per domanda)
 """
 
 import sys
@@ -16,9 +16,10 @@ sys.path.append(str(Path(__file__).parent.parent))
 
 from benchmark_runner import RAGBenchmark
 
+
 def main():
     print("🚀 BENCHMARK COMPLETO PRESTAZIONI GENERALI RAG")
-    print("="*60)
+    print("=" * 60)
 
     # Percorsi
     benchmark_dir = Path(__file__).parent.parent
@@ -41,7 +42,7 @@ def main():
         return
 
     print("\n📋 DETTAGLI BENCHMARK:")
-    print("- Configurazioni: Tutte e 5 disponibili")
+    print("- Configurazioni: fast_no_rerank, quality_full")
     print("- Domande: 10 sui documenti aziendali OVV")
     print("- Run per domanda: 3 (per statistiche robuste)")
     print("- Metriche: Velocità + Qualità")
@@ -49,11 +50,8 @@ def main():
 
     # Lista delle configurazioni da testare
     configs_to_test = [
-        'fast_no_rerank',
-        'quality_full',
-        'balanced',
-        'fast_alternative_embedding',
-        'quality_alternative_llm'
+        "fast_no_rerank",
+        "quality_full",
     ]
 
     print(f"\n🎯 Configurazioni da testare ({len(configs_to_test)}):")
@@ -67,7 +65,7 @@ def main():
 
     # Chiedi conferma
     response = input("\n▶️  Vuoi procedere con il benchmark completo? (y/N): ").lower().strip()
-    if response not in ['y', 'yes', 's', 'si']:
+    if response not in ["y", "yes", "s", "si"]:
         print("❌ Benchmark annullato dall'utente")
         return
 
@@ -84,40 +82,52 @@ def main():
         # Salva risultati
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_file = f"benchmark_complete_{timestamp}.json"
-        benchmark.save_results(results, output_file)
+        saved_path = benchmark.save_results(results, output_file)
 
         # Calcola tempo totale
         total_time = time.time() - start_time
-        print(".1f"
-        # Mostra riassunto rapido
-        print("\n" + "="*60)
-        print("📊 RIASSUNTO RAPIDO RISULTATI")
-        print("="*60)
 
-        if 'comparison' in results and 'overall_ranking' in results['comparison']:
-            print("\n🏆 CLASSIFICA COMPLESSIVA:")
-            for i, config in enumerate(results['comparison']['overall_ranking'][:3], 1):
-                print("2d"
+        # Mostra riassunto rapido
+        print("\n" + "=" * 60)
+        print("📊 RIASSUNTO RAPIDO RISULTATI")
+        print("=" * 60)
+
+        if results and "comparison" in results:
+            comp = results["comparison"]
+            if "overall_ranking" in comp:
+                print("\n🏆 CLASSIFICA COMPLESSIVA:")
+                for i, cfg in enumerate(comp["overall_ranking"][: len(configs_to_test)], 1):
+                    print(f"{i:2d}. {cfg['config']:<20} score={cfg['overall_score']:.3f}")
+            if "speed_ranking" in comp and comp["speed_ranking"]:
+                fastest = comp["speed_ranking"][0]
+                print(f"\n🏃‍♂️ Più veloce: {fastest['config']} (avg={fastest['avg_time']:.2f}s)")
+            if "quality_ranking" in comp and comp["quality_ranking"]:
+                bestq = comp["quality_ranking"][0]
+                print(f"🎯 Miglior qualità: {bestq['config']} (score={bestq['quality_score']:.3f})")
+
         # Successo
-        print("\n" + "="*60)
+        print("\n" + "=" * 60)
         print("✅ BENCHMARK COMPLETATO CON SUCCESSO!")
-        print("="*60)
-        print(f"📁 Risultati salvati in: benchmark/results/{output_file}")
+        print("=" * 60)
+        print(f"📁 Risultati salvati in: {saved_path}")
         print(f"⏱️  Tempo totale: {total_time:.1f} secondi")
         print(f"📊 Configurazioni testate: {len(configs_to_test)}")
         print(f"❓ Domande totali: {len(configs_to_test) * 10}")
         print(f"🔄 Run totali: {len(configs_to_test) * 10 * 3}")
 
-        print("
-🎯 PROSSIMI PASSI:"        print(f"  1. python analyze_results.py ../results/{output_file}")
-        print("  2. Confronta con risultati precedenti"
+        print("\n🎯 PROSSIMI PASSI:")
+        print(f"  1. python analyze_results.py ../results/{output_file}")
+        print("  2. Confronta con risultati precedenti se disponibili")
+
         return results
 
     except Exception as e:
         print(f"\n❌ ERRORE durante il benchmark: {e}")
         import traceback
+
         traceback.print_exc()
         return None
+
 
 if __name__ == "__main__":
     results = main()

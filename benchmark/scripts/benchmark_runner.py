@@ -14,9 +14,10 @@ from pathlib import Path
 from typing import Dict, List, Any
 import numpy as np
 from datetime import datetime
+import traceback
 
-# Aggiungi il percorso del progetto
-sys.path.append(str(Path(__file__).parent.parent.parent / "rag_local"))
+# Aggiungi il percorso del progetto (prepend to avoid conflicts with any installed 'rag' packages)
+sys.path.insert(0, str(Path(__file__).parent.parent.parent / "rag_local"))
 
 from rag.config import load_config
 from rag.pipeline import RAGPipeline
@@ -30,6 +31,13 @@ class RAGBenchmark:
         self.test_data_path = Path(test_data_path)
         self.results_dir = Path(results_dir)
         self.results_dir.mkdir(exist_ok=True)
+        # Simple file logger
+        self._log_path = self.results_dir / "runner_log.txt"
+        try:
+            with open(self._log_path, 'a', encoding='utf-8') as lf:
+                lf.write(f"[START] Init benchmark at {datetime.now().isoformat()}\n")
+        except Exception:
+            pass
 
         # Carica configurazioni e dati di test
         with open(self.configs_path) as f:
@@ -37,6 +45,13 @@ class RAGBenchmark:
 
         with open(self.test_data_path) as f:
             self.test_data = json.load(f)
+
+    def _log(self, msg: str):
+        try:
+            with open(self._log_path, 'a', encoding='utf-8') as lf:
+                lf.write(msg.rstrip() + "\n")
+        except Exception:
+            pass
 
     def run_speed_test(self, config_name: str, num_runs: int = 3) -> Dict[str, Any]:
         """Esegue test di velocità per una configurazione"""
@@ -166,6 +181,15 @@ class RAGBenchmark:
                 print(f"  ✅ Domanda {i+1}/{total_questions}: {response_time:.3f}s - Score: {quality_score:.2f}")
             except Exception as e:
                 print(f"    ❌ Errore: {e}")
+                # Log detailed traceback for debugging this failure
+                try:
+                    err_path = self.results_dir / "last_error.txt"
+                    with open(err_path, 'a', encoding='utf-8') as ef:
+                        ef.write(f"[QUALITY] {config_name} Q{i+1}\n")
+                        ef.write(f"Question: {question}\n")
+                        ef.write(traceback.format_exc() + "\n")
+                except Exception:
+                    pass
                 results.append({
                     'question_id': question_data['id'],
                     'question': question,
@@ -193,6 +217,7 @@ class RAGBenchmark:
         if configs_to_test is None:
             configs_to_test = list(self.benchmark_configs.keys())
 
+        self._log(f"[RUN] configs={configs_to_test} questions={len(self.test_data['questions'])} speed_runs={num_speed_runs}")
         print(f"🏁 Avvio benchmark completo con {len(configs_to_test)} configurazioni")
         print(f"📝 Dataset di test: {len(self.test_data['questions'])} domande")
 
@@ -309,6 +334,10 @@ class RAGBenchmark:
 
         with open(output_path, 'w', encoding='utf-8') as f:
             json.dump(results, f, indent=2, ensure_ascii=False)
+        try:
+            self._log(f"[SAVE] {output_path}")
+        except Exception:
+            pass
 
         print(f"\n💾 Risultati salvati in: {output_path}")
         return output_path
@@ -330,7 +359,7 @@ class RAGBenchmark:
         if results['comparison']['overall_ranking']:
             print("\n🏆 CLASSIFICA COMPLESSIVA (VELOCITÀ + QUALITÀ):")
             for i, config in enumerate(results['comparison']['overall_ranking'][:5], 1):
-                print(".3f")
+                print(f"{i}. {config['config']}: overall={config['overall_score']:.3f} | speed={config['speed_score']:.3f} | quality={config['quality_score']:.3f}")
         print("\n" + "="*80)
 
 
@@ -340,13 +369,14 @@ def main():
     parser.add_argument("--speed-runs", type=int, default=3, help="Numero di run per test velocità")
     parser.add_argument("--output", help="File di output per i risultati")
     parser.add_argument("--skip-quality", action="store_true", help="Salta test qualità")
+    parser.add_argument("--quick", action="store_true", help="Usa dataset ridotto (quick_test_questions.json) per esecuzione rapida")
 
     args = parser.parse_args()
 
     # Percorsi
     benchmark_dir = Path(__file__).parent.parent
     configs_path = benchmark_dir / "configs" / "benchmark_configs.yaml"
-    test_data_path = benchmark_dir / "test_data" / "test_questions.json"
+    test_data_path = benchmark_dir / "test_data" / ("quick_test_questions.json" if args.quick else "test_questions.json")
     results_dir = benchmark_dir / "results"
 
     # Inizializza benchmark
@@ -354,7 +384,31 @@ def main():
 
     # Esegui benchmark
     configs_to_test = args.configs if args.configs else None
-    results = benchmark.run_full_benchmark(configs_to_test, args.speed_runs)
+    try:
+        results = benchmark.run_full_benchmark(configs_to_test, args.speed_runs)
+    except Exception as e:
+        print(f"❌ Errore benchmark: {e}")
+        # Log traceback and produce a minimal results JSON to ensure --output is written
+        tb = traceback.format_exc()
+        try:
+            err_path = results_dir / "last_error.txt"
+            with open(err_path, 'a', encoding='utf-8') as ef:
+                ef.write(tb + "\n")
+        except Exception:
+            pass
+        results = {
+            'benchmark_info': {
+                'timestamp': datetime.now().isoformat(),
+                'configs_tested': configs_to_test or list(benchmark.benchmark_configs.keys()),
+                'num_questions': 0,
+                'speed_runs_per_question': args.speed_runs
+            },
+            'speed_results': {},
+            'quality_results': {},
+            'comparison': {},
+            'error': str(e),
+            'traceback': tb
+        }
 
     # Salva risultati
     output_file = benchmark.save_results(results, args.output)

@@ -1,24 +1,46 @@
 {
-  "test_set": "rag_quick_test",
-  "description": "Dataset ridotto per test rapidi del sistema RAG",
+  "test_set": "ovv_quick_test",
+  "description": "Dataset ridotto e specifico per documenti aziendali OVV (verifica qualità rapida su 4 domande)",
   "questions": [
     {
-      "id": "q001",
-      "question": "Qual è la capitale dell'Italia?",
-      "category": "fatto_generale",
+      "id": "qq01",
+      "question": "Qual è la frequenza di taratura dei micrometri secondo l'istruzione IL-07_04?",
+      "category": "taratura_strumenti",
       "difficulty": "easy",
-      "expected_answer_contains": ["roma"],
-      "ground_truth": "La capitale dell'Italia è Roma.",
-      "requires_context": false
+      "expected_answer_contains": ["taratura", "micrometri", "annuale"],
+      "ground_truth": "I micrometri devono essere tarati con frequenza annuale (ogni 12 mesi) secondo la tabella delle periodicità.",
+      "requires_context": true,
+      "source_document": "IL-07_04_Rev02_Verifica e taratura dei Micrometri"
     },
     {
-      "id": "q002",
-      "question": "Spiega cos'è il machine learning",
-      "category": "spiegazione_tecnica",
+      "id": "qq02",
+      "question": "Quali sono le responsabilità dell'ufficio sicurezza in caso di infortunio secondo IL-06_03?",
+      "category": "sicurezza_infortuni",
       "difficulty": "medium",
-      "expected_answer_contains": ["machine learning", "apprendimento", "algoritmi"],
-      "ground_truth": "Il machine learning è una branca dell'intelligenza artificiale che permette ai sistemi di apprendere automaticamente dai dati senza essere esplicitamente programmati.",
-      "requires_context": false
+      "expected_answer_contains": ["infortunio", "inail", "48 ore", "comunicazione", "modulo"],
+      "ground_truth": "L'ufficio sicurezza riceve la segnalazione dell'infortunio (dati infortunato, luogo/ora, modalità, ospedale) e invia la denuncia all'INAIL entro 48 ore, gestendo la compilazione del modulo previsto.",
+      "requires_context": true,
+      "source_document": "IL-06_03_Rev02_Gestione infortunio"
+    },
+    {
+      "id": "qq03",
+      "question": "Come viene garantita la rintracciabilità del prodotto secondo IL-08_13?",
+      "category": "rintracciabilità",
+      "difficulty": "medium",
+      "expected_answer_contains": ["rintracciabilità", "lotto", "codice", "registrazioni", "tracciare"],
+      "ground_truth": "La rintracciabilità è assicurata tramite codifica lotto/prodotto, registrazioni sui sistemi/registri e procedure che permettono di risalire alle fasi del processo.",
+      "requires_context": true,
+      "source_document": "IL-08_13_Rev03_Rintracciabilità del prodotto"
+    },
+    {
+      "id": "qq04",
+      "question": "Come devono essere gestiti gli output non conformi secondo la procedura PS-08_08?",
+      "category": "non_conformità",
+      "difficulty": "medium",
+      "expected_answer_contains": ["non conformità", "segnalazione", "identificazione", "segregazione", "registrazione", "azioni correttive"],
+      "ground_truth": "Gli output non conformi devono essere segnalati, identificati e segregati; le non conformità registrate e trattate con azioni correttive/preventive secondo procedura.",
+      "requires_context": true,
+      "source_document": "PS-08_08_Rev02_Controllo degli output non conformi"
     }
   ]
 }

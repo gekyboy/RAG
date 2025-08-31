@@ -1,4 +1,4 @@
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from rank_bm25 import BM25Okapi
 from collections import defaultdict
 import math, re, time
@@ -8,7 +8,7 @@ def _tokenize(t: str) -> List[str]:
     return re.findall(r"\w+", (t or "").lower(), re.UNICODE)
 
 class HybridRetriever:
-    def __init__(self, vectorstore, embedder, top_k_dense: int = 40, top_k_bm25: int = 40, fuse_top_k: int = 60):
+    def __init__(self, vectorstore, embedder, top_k_dense: int = 40, top_k_bm25: int = 40, fuse_top_k: int = 60, fusion_weights: Optional[Dict[str, float]] = None, mmr: Optional[Dict[str, Any]] = None, score_fusion_mode: str = "weighted"):
         self.vs = vectorstore
         self.embedder = embedder
         self.top_k_dense = top_k_dense
@@ -16,6 +16,24 @@ class HybridRetriever:
         self.fuse_top_k = fuse_top_k
         self._bm25 = None
         self._bm25_docs = {"ids": [], "texts": []}
+
+        # Configurable fusion weights and optional MMR
+        self.fusion_weights = {"dense": 0.6, "bm25": 0.4}
+        if fusion_weights:
+            try:
+                self.fusion_weights.update({k: float(v) for k, v in fusion_weights.items() if k in ("dense", "bm25")})
+            except Exception:
+                pass
+        mmr = mmr or {}
+        self._mmr_enabled = bool(mmr.get("enabled", False))
+        self._mmr_lambda = float(mmr.get("lambda", 0.7))
+        self._mmr_k = int(mmr.get("k", fuse_top_k))
+
+        # Modalità di fusione dei punteggi
+        mode = (score_fusion_mode or "weighted").lower()
+        if mode not in ("weighted", "sum_norm", "zscore"):
+            mode = "weighted"
+        self._fusion_mode = mode
 
         # Cache per risultati query recenti
         self._query_cache = {}
@@ -88,68 +106,161 @@ class HybridRetriever:
         return fused_results
 
     def _fuse_results(self, dense: List[Dict], bm25: List[Dict], query: str) -> List[Dict]:
-        """Fusione intelligente dei risultati con normalizzazione adattiva."""
-        by_id = defaultdict(lambda: {"score_dense": 0.0, "score_bm25": 0.0})
+        """Fusione risultati con modalità: 'weighted' | 'sum_norm' | 'zscore' + MMR opzionale."""
+        by_id: Dict[str, Dict[str, Any]] = defaultdict(lambda: {"score_dense": 0.0, "score_bm25_raw": 0.0})
 
         # Inserisci risultati dense
         for d in dense:
             by_id[d["id"]].update(d)
-            # Aggiorna statistiche dense
-            score = d.get("score", 0.0)
-            if score > 0:
-                self._dense_stats["min"] = min(self._dense_stats["min"], score)
-                self._dense_stats["max"] = max(self._dense_stats["max"], score)
+            # Aggiorna statistiche dense (grezze)
+            s = d.get("score_dense", 0.0)
+            if s > 0:
+                self._dense_stats["min"] = min(self._dense_stats["min"], s)
+                self._dense_stats["max"] = max(self._dense_stats["max"], s)
 
-        # Inserisci risultati BM25 con normalizzazione
-        if bm25:
-            bm25_scores = [x["score_bm25"] for x in bm25]
-            if bm25_scores:
-                bm25_max = max(bm25_scores)
-                bm25_min = min(bm25_scores)
+        # Inserisci risultati BM25 (mantieni raw; normalizza a seconda della modalità)
+        bm25_raw_scores = []
+        for b in bm25 or []:
+            bid = b["id"]
+            # Mantieni i campi principali
+            if bid not in by_id:
+                by_id[bid].update(b)
+            # Registra lo score raw BM25
+            raw = float(b.get("score_bm25", 0.0))
+            by_id[bid]["score_bm25_raw"] = raw
+            bm25_raw_scores.append(raw)
 
-                for b in bm25:
-                    bid = b["id"]
-                    if bid not in by_id:
-                        by_id[bid] = b
+        # Prepara vettori per normalizzazione
+        dense_vals = [v.get("score_dense", 0.0) for v in by_id.values() if v.get("score_dense", 0.0) is not None]
+        bm25_vals = [v.get("score_bm25_raw", 0.0) for v in by_id.values() if v.get("score_bm25_raw", 0.0) is not None]
 
-                    # Normalizzazione min-max per BM25
-                    raw_score = b["score_bm25"]
-                    if bm25_max > bm25_min:
-                        normalized_score = (raw_score - bm25_min) / (bm25_max - bm25_min)
-                    else:
-                        normalized_score = 1.0 if raw_score > 0 else 0.0
+        def _minmax(vals):
+            if not vals:
+                return (0.0, 1.0)
+            return (min(vals), max(vals))
 
-                    by_id[bid]["score_bm25"] = normalized_score
+        def _norm_minmax(x, vmin, vmax):
+            if vmax > vmin:
+                return (x - vmin) / (vmax - vmin)
+            return 1.0 if x > 0 else 0.0
 
-                    # Aggiorna statistiche BM25
-                    if raw_score > 0:
-                        self._bm25_stats["min"] = min(self._bm25_stats["min"], normalized_score)
-                        self._bm25_stats["max"] = max(self._bm25_stats["max"], normalized_score)
+        def _zscore_params(vals):
+            if not vals:
+                return (0.0, 1.0)
+            arr = np.array(vals, dtype=float)
+            mu = float(np.mean(arr))
+            sigma = float(np.std(arr))
+            if sigma <= 1e-9:
+                sigma = 1.0
+            return (mu, sigma)
 
-        # Calcola punteggio finale con pesi adattivi
+        mode = self._fusion_mode
+
+        # Parametri normalizzazione
+        dmin, dmax = _minmax(dense_vals)
+        bmin, bmax = _minmax(bm25_vals)
+        dmu, dsig = _zscore_params(dense_vals)
+        bmu, bsig = _zscore_params(bm25_vals)
+
         results = []
+        # Calcola punteggi finali secondo modalità
+        tmp_linear_scores = []  # per zscore -> minmax finale
         for k_, v in by_id.items():
-            dense_score = v.get("score_dense", 0.0)
-            bm25_score = v.get("score_bm25", 0.0)
+            d = float(v.get("score_dense", 0.0) or 0.0)
+            b_raw = float(v.get("score_bm25_raw", 0.0) or 0.0)
 
-            # Pesi adattivi basati sulla disponibilità dei punteggi
-            if dense_score > 0 and bm25_score > 0:
-                # Entrambi disponibili: fusione bilanciata
-                final_score = 0.6 * dense_score + 0.4 * bm25_score
-            elif dense_score > 0:
-                # Solo dense disponibile
-                final_score = dense_score
-            elif bm25_score > 0:
-                # Solo BM25 disponibile
-                final_score = bm25_score
+            if mode == "weighted":
+                # Dense già in [0,1]; BM25 min-max su segnali BM25
+                b = _norm_minmax(b_raw, bmin, bmax) if bm25_vals else 0.0
+                w_d = float(self.fusion_weights.get("dense", 0.6))
+                w_b = float(self.fusion_weights.get("bm25", 0.4))
+                if (w_d + w_b) <= 0:
+                    w_d, w_b = 0.5, 0.5
+                s = (w_d * d) + (w_b * b) if (d > 0 and b > 0) else (d if d > 0 else b)
+                v["score_bm25"] = b
+
+            elif mode == "sum_norm":
+                # Min-max per entrambe i segnali poi somma (pesi uguali)
+                d_n = _norm_minmax(d, dmin, dmax) if dense_vals else 0.0
+                b_n = _norm_minmax(b_raw, bmin, bmax) if bm25_vals else 0.0
+                s = 0.5 * d_n + 0.5 * b_n if (d_n > 0 and b_n > 0) else (d_n if d_n > 0 else b_n)
+                v["score_bm25"] = b_n
+                v["score_dense_norm"] = d_n
+
+            elif mode == "zscore":
+                # Z-score per ciascun segnale (media 0, std 1) e somma
+                d_z = (d - dmu) / dsig if dense_vals else 0.0
+                b_z = (b_raw - bmu) / bsig if bm25_vals else 0.0
+                s = d_z + b_z if (d_z != 0.0 or b_z != 0.0) else 0.0
+                v["score_dense_z"] = d_z
+                v["score_bm25_z"] = b_z
+                tmp_linear_scores.append(s)
+
             else:
-                final_score = 0.0
+                # Fallback sicuro
+                s = d if d > 0 else (_norm_minmax(b_raw, bmin, bmax) if bm25_vals else 0.0)
 
-            v["score"] = final_score
+            v["score_linear"] = s
             results.append(v)
 
-        results.sort(key=lambda x: x["score"], reverse=True)
-        return results[:self.fuse_top_k]
+        # Se zscore, rimappa i punteggi lineari a [0,1] per coerenza con soglie downstream
+        if mode == "zscore":
+            vals = [r.get("score_linear", 0.0) for r in results]
+            vmin, vmax = _minmax(vals)
+            for r in results:
+                r["score"] = _norm_minmax(r.get("score_linear", 0.0), vmin, vmax)
+        else:
+            for r in results:
+                r["score"] = r.get("score_linear", 0.0)
+
+        # Ordina e applica MMR
+        results.sort(key=lambda x: x.get("score", 0.0), reverse=True)
+        top = results[: self.fuse_top_k]
+        if self._mmr_enabled and len(top) > 1:
+            top = self._mmr_diversify(query, top, self._mmr_k, self._mmr_lambda)
+        return top
+
+    def _mmr_diversify(self, query: str, candidates: List[Dict], k: int, lambda_param: float) -> List[Dict]:
+        """Diversificazione MMR semplice basata su similarità Jaccard dei token."""
+        selected: List[Dict] = []
+        selected_ids = set()
+        remaining = candidates.copy()
+
+        # Precompute token sets
+        token_map = {c.get("id", ""): set(_tokenize(c.get("text", ""))) for c in remaining}
+
+        # Normalizza punteggi di rilevanza a [0,1]
+        scores = [c.get("score", 0.0) for c in remaining]
+        s_max = max(scores) if scores else 1.0
+        s_min = min(scores) if scores else 0.0
+
+        def rel(c: Dict) -> float:
+            s = c.get("score", 0.0)
+            return (s - s_min) / (s_max - s_min) if s_max > s_min else s
+
+        def sim(c1: Dict, c2: Dict) -> float:
+            a = token_map.get(c1.get("id", ""), set())
+            b = token_map.get(c2.get("id", ""), set())
+            if not a or not b:
+                return 0.0
+            inter = len(a & b)
+            uni = len(a | b)
+            return (inter / uni) if uni > 0 else 0.0
+
+        while remaining and len(selected) < k:
+            best = None
+            best_score = -1e9
+            for c in remaining:
+                redundancy = max((sim(c, s) for s in selected), default=0.0)
+                mmr_score = (lambda_param * rel(c)) - ((1.0 - lambda_param) * redundancy)
+                if mmr_score > best_score:
+                    best_score = mmr_score
+                    best = c
+            selected.append(best)
+            selected_ids.add(best.get("id"))
+            remaining = [c for c in remaining if c.get("id") not in selected_ids]
+
+        return selected
 
     def _update_stats(self, dense: List[Dict], bm25: List[Dict]):
         """Aggiorna statistiche per normalizzazione futura."""

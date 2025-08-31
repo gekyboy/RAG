@@ -1,7 +1,16 @@
 from typing import List, Dict
 import os, json, hashlib
+from pathlib import Path
 import fitz  # PyMuPDF
 from tqdm import tqdm
+
+# Percorso root del repository per stampa percorsi relativa
+REPO_ROOT = Path(__file__).resolve().parents[2]
+def _disp_path(p: str) -> str:
+    try:
+        return os.path.relpath(p, str(REPO_ROOT))
+    except Exception:
+        return p
 
 # OCR opzionale
 _ENABLE_OCR = True
@@ -54,14 +63,14 @@ def build_corpus(pdf_dir: str, corpus_jsonl: str, chunk_size: int, chunk_overlap
     total_pages, nonempty_pages = 0, 0
 
     if not os.path.isdir(pdf_dir):
-        raise FileNotFoundError(f"Cartella PDF non trovata: {pdf_dir}")
+        raise FileNotFoundError(f"Cartella PDF non trovata: { _disp_path(pdf_dir) }")
 
     pdfs = []
     for root, _, files in os.walk(pdf_dir):
         pdfs.extend([os.path.join(root, f) for f in files if f.lower().endswith(".pdf")])
 
     if not pdfs:
-        print(f"[INGEST] Nessun PDF trovato in {pdf_dir}")
+        print(f"[INGEST] Nessun PDF trovato in { _disp_path(pdf_dir) }")
         return []
 
     for path in tqdm(pdfs, desc="Parsing PDF"):
@@ -71,7 +80,7 @@ def build_corpus(pdf_dir: str, corpus_jsonl: str, chunk_size: int, chunk_overlap
         for p in pages:
             nonempty_pages += 1
             for chunk in chunk_text(p["text"], chunk_size, chunk_overlap):
-                meta = {"source": path, "title": title, "page": p["page"]}
+                meta = {"source": _disp_path(path), "title": title, "page": p["page"]}
                 cid = _stable_id(chunk, meta)
                 corpus.append({"id": cid, "text": chunk, "metadata": meta})
 

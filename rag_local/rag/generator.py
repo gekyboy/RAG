@@ -3,13 +3,25 @@ import requests, json, hashlib, time
 from typing import List, Dict, Generator, Optional
 import threading
 
-def format_context(chunks: List[Dict]) -> str:
+def _format_citation(meta: Dict, style: str) -> str:
+    title = meta.get("title") or meta.get("source") or meta.get("file") or "sorgente"
+    page = meta.get("page", "?")
+    doc_id = meta.get("id") or meta.get("doc_id") or meta.get("source_id") or ""
+    if style == "none":
+        return ""
+    if style == "short_id":
+        short = str(doc_id or title).split("/")[-1]
+        return f"({short}:{page})"
+    # default: title_page
+    return f"({title}, p.{page})"
+
+def format_context(chunks: List[Dict], style: str = "title_page") -> str:
     lines = []
     for i, c in enumerate(chunks, 1):
-        m = c.get("metadata", {})
-        src = m.get("title", "sorgente")
-        pg = m.get("page", "?")
-        lines.append(f"[{i}] ({src}, p.{pg})\n{c.get('text','')}\n")
+        m = c.get("metadata", {}) or {}
+        cit = _format_citation(m, style)
+        prefix = f"[{i}] {cit}\n" if cit else f"[{i}]\n"
+        lines.append(f"{prefix}{c.get('text','')}\n")
     return "\n---\n".join(lines)
 
 def format_history(history: List[Dict]) -> str:
@@ -34,6 +46,10 @@ class LLMGenerator:
         self.temperature = float(cfg_generator.get("temperature", 0.2))
         self.system_prompt = (cfg_generator.get("system_prompt", "") or "").strip()
         self.stream = bool(cfg_generator.get("stream", True))
+        # Citation style
+        self.citation_style = (cfg_generator.get("citation_style", "title_page") or "title_page")
+        if self.citation_style not in ("title_page", "short_id", "none"):
+            self.citation_style = "title_page"
 
         self.ollama_url = f"{cfg_ollama['host']}:{cfg_ollama['port']}/api/generate"
         self.timeout = int(cfg_ollama.get("timeout_s", 600))
@@ -54,9 +70,10 @@ class LLMGenerator:
             self.max_tokens = min(self.max_tokens, 150)
 
     def _get_cache_key(self, prompt: str) -> str:
-        """Genera chiave cache basata su prompt e parametri."""
-        content = f"{self.model}:{self.temperature}:{self.max_tokens}:{prompt[:500]}"  # Primi 500 caratteri
-        return hashlib.sha256(content.encode('utf-8')).hexdigest()[:16]
+        """Genera chiave cache basata su prompt e parametri (hash su prompt completo per evitare collisioni)."""
+        base = f"{self.model}:{self.temperature}:{self.max_tokens}"
+        ph = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+        return hashlib.sha256(f"{base}:{ph}".encode("utf-8")).hexdigest()[:16]
 
     def _get_cached_response(self, prompt: str) -> Optional[str]:
         """Recupera risposta dalla cache se disponibile."""
@@ -106,7 +123,7 @@ class LLMGenerator:
         }
 
     def _build_prompt(self, question: str, context_chunks: List[Dict], history: List[Dict] | None) -> str:
-        ctx = format_context(context_chunks)
+        ctx = format_context(context_chunks, self.citation_style)
         hist = format_history(history or [])
         return f"""<s>[system]
 {self.system_prompt}
@@ -115,7 +132,7 @@ class LLMGenerator:
 [utente]
 Domanda: {question}
 
-Contesto (cita con indice e (Titolo, p.X) dove utile):
+Contesto (usa citazioni stile: {self.citation_style}; indica l'indice [i] delle fonti pertinenti):
 {ctx}
 [/utente]
 [assistente]

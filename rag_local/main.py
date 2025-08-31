@@ -8,7 +8,7 @@ def cli():
     p = argparse.ArgumentParser("RAG Locale (IT)")
     p.add_argument("--mode", choices=["index", "query"], required=True)
     p.add_argument("--question", type=str, help="Domanda utente (mode=query)")
-    p.add_argument("--config", type=str, default="config.yaml")
+    p.add_argument("--config", type=str, default="fast", help="Config alias o path (fast | quality | default | path YAML)")
     args = p.parse_args()
 
     cfg = load_config(args.config)

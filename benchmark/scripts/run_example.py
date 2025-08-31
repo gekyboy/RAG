@@ -86,10 +86,10 @@ def main():
 
     print("\n🏃‍♂️ Risultati velocità attesi:")
     for config, data in expected_results['speed_results'].items():
-        print(".2f"
+        print(f"- {config}: avg={{data['avg_response_time']:.2f}}s, med={{data['median_response_time']:.2f}}s, std={{data['std_response_time']:.2f}}s")
     print("\n🎯 Risultati qualità attesi:")
     for config, data in expected_results['quality_results'].items():
-        print(".2f"
+        print(f"- {config}: quality={{data['avg_quality_score']:.2f}}, time={{data['avg_response_time']:.2f}}s")
     print("\n💡 Interpretazione:")
     print("- fast_no_rerank: Più veloce ma qualità leggermente inferiore")
     print("- quality_full: Più lento ma qualità superiore")
@@ -106,7 +106,7 @@ def main():
     print("python scripts/benchmark_runner.py --skip-quality")
     print()
     print("# Test configurazioni specifiche")
-    print("python scripts/benchmark_runner.py --configs fast_no_rerank balanced")
+    print("python scripts/benchmark_runner.py --configs fast_no_rerank quality_full")
     print()
     print("# Analizza risultati")
     print("python scripts/analyze_results.py results/benchmark_results.json")

@@ -1,162 +1,100 @@
 # Implementation Plan
 
 [Overview]
-Eseguire tutti gli smoke test, i sanity test e il benchmark completo (fast_no_rerank e quality_full), analizzare i risultati e produrre un resoconto consolidato sullo stato attuale, applicando le policy di regressione prestazionale.
+Pulizia selettiva e sicura di artefatti di benchmark e directory vuote, mantenendo intatte le funzionalità e gli script di test/benchmark.
 
-Il sistema include una pipeline RAG locale (Ollama + Chroma) con due profili ufficiali: FAST (fast_no_rerank) e QUALITY (quality_full). Il benchmark misura velocità e qualità tramite script dedicati in benchmark/scripts. Questo piano definisce come avviare ed osservare i test, raccogliere gli artefatti in benchmark/results, generare report riassuntivi e verificare eventuali regressioni rispetto ai risultati precedenti. La policy globale richiede smoke test e benchmark ad ogni modifica e impone revert se la regressione di velocità è ≥ 20%.
+Questo intervento esegue una revisione dei file di output dei benchmark e rimuove solo quelli obsoleti in base alla policy scelta (Moderata). Verranno eliminati esclusivamente gli artefatti legati a configurazioni non più supportate o alle esecuzioni “experimental/quick”. Saranno inoltre rimosse directory vuote residue (es. rag_local/benchmark e sottodirectory results/ se presenti e inutilizzate). Non verranno toccati i dati di indice (benchmark/data/chroma, data/chroma), i modelli locali, né gli script *.bat. Al termine si prevedono smoke test per garantire assenza di regressioni funzionali e prestazionali.
 
 [Types]  
-Definire strutture dati logiche per interpretare i risultati prodotti dagli script.
+Nessuna modifica al type system o agli schemi YAML.
 
-- BenchmarkInfo
-  - timestamp: string (ISO 8601)
-  - configs_tested: List[string]
-  - num_questions: int
-  - speed_runs_per_question: int
-
-- SpeedResult
-  - config_name: string
-  - avg_response_time: float (seconds)
-  - median_response_time: float
-  - std_response_time: float
-  - min_response_time: float
-  - max_response_time: float
-  - questions_tested: int
-  - failed_runs: int
-
-- QualityResult
-  - config_name: string
-  - avg_quality_score: float (0..1)
-  - avg_response_time: float (seconds)
-  - questions_tested: int
-  - failed_questions: int
-  - detailed_results: List[{
-      question_id: string|int,
-      question: string,
-      answer?: string,
-      response_time: float,
-      quality_score: float,
-      keywords_found: List[string],
-      total_keywords: int,
-      contexts_used?: int,
-      error?: string
-    }]
-
-- Comparison
-  - speed_ranking: List[{ config: string, avg_time: float }]
-  - quality_ranking: List[{ config: string, quality_score: float }]
-  - overall_ranking: List[{
-      config: string,
-      overall_score: float,
-      speed_score: float,
-      quality_score: float
-    }]
-
-- SmokeTestResult
-  - test_name: string
-  - cmd: string
-  - exit_code: int
-  - stdout_excerpt: string
-  - stderr_excerpt: string
-
-- SystemStatus
-  - telemetry_noise_present: bool
-  - chroma_import_ok: bool
-  - otel_stub_ok: bool
-
-- ConsolidatedReport
-  - smokes: List[SmokeTestResult]
-  - status_checks: SystemStatus
-  - speed: Dict[string, SpeedResult]
-  - quality: Dict[string, QualityResult]
-  - comparison: Comparison
-  - notes: string
+Non sono previste nuove strutture dati né cambi ai file di configurazione; i profili attivi e supportati (fast_no_rerank, quality_full) restano invariati.
 
 [Files]
-I test non modificano i sorgenti: producono/aggiornano artefatti nella directory risultati.
+Pulizia di file di output e rimozione directory vuote senza modifiche al codice sorgente.
 
-- Nuovi/aggiornati (output)
-  - benchmark/results/smokes_report.txt (wrapper smoke + check)
-  - benchmark/results/telemetry_check.txt (rumore telemetria)
-  - benchmark/results/opentelemetry_check.txt (stub OTEL richiesto)
-  - benchmark/results/test_chroma_import.txt (import di compatibilità)
-  - benchmark/results/benchmark_results_YYYYMMDD_HHMMSS.json (risultati completi)
-  - benchmark/results/benchmark_report_YYYYMMDD_HHMMSS.txt (report testuale)
-  - benchmark/results/resoconto_stato_attuale.txt (resoconto finale consolidato)
-- Esistenti da consultare (input)
-  - benchmark/configs/benchmark_configs.yaml
-  - benchmark/test_data/test_questions.json
-  - rag_local/config.fast.yaml
-  - rag_local/config.quality.yaml
-- Nessun file da eliminare o spostare
-- Nessun aggiornamento ai file di configurazione applicato dal piano (solo lettura)
+Dettaglio:
+- Nuovi file da creare
+  - Nessuno.
+
+- File esistenti da modificare
+  - Nessuno.
+
+- File da eliminare (policy Moderata confermata)
+  - benchmark/results/experimental_quality_final.json
+  - benchmark/results/experimental_quality_latest.json
+  - benchmark/results/experimental_quality_logged.json
+  - benchmark/results/experimental_quality_quick.json
+  - benchmark/results/experimental_quality.json
+  - benchmark/results/experimental_quality2.json
+  - benchmark/results/experimental_quality3.json
+  - benchmark/results/experimental_quick.json
+  - benchmark/results/experimental_vs_baseline.json
+  - benchmark/results/quick_benchmark_results.json
+  - Nota: si mantengono baseline_*.json, benchmark_auto_*.json, benchmark_report*.txt, benchmark_report.txt, smokes_report.txt, resoconto_stato_attuale.txt, decision_quality.txt, opentelemetry_check.txt, telemetry_check.txt, test_chroma_import.txt, runner_log.txt, debug_log.txt, report_finale_ovv.txt, grafico_risultati.txt, benchmark_results_*.json (non rientrano nel pattern “experimental_* / quick_*”).
+
+- Directory da eliminare o ripulire
+  - rag_local/benchmark/results/ (vuota) → eliminare la sottodirectory se presente e poi rimuovere rag_local/benchmark se diventa vuota.
+  - Importante: NON eliminare benchmark/data/chroma né data/chroma.
+
+- Aggiornamenti file di configurazione
+  - Nessuno.
 
 [Functions]
-Non sono richiesti cambiamenti a funzioni esistenti; si eseguono procedure CLI con parametri controllati.
+Nessuna modifica o aggiunta di funzioni nel codice.
 
-- Procedure/Comandi da eseguire
-  - Smoke wrapper:
-    - python benchmark/scripts/run_smokes_and_report.py
-  - Sanity test (UTF-8):
-    - cmd: chcp 65001 && python -X utf8 benchmark/scripts/test_benchmark.py
-  - Benchmark completo (2 config, 3 run):
-    - python benchmark/scripts/benchmark_auto.py
-    - Alternativa rapida: python benchmark/scripts/quick_benchmark.py
-  - Analisi risultati (evita problemi encoding in console, scrive file report):
-    - cmd: chcp 65001 && python -X utf8 benchmark/scripts/analyze_results.py benchmark/results/<ULTIMO_JSON> --output-dir benchmark/results 1>NUL 2>&1
-  - Confronto baseline vs nuovo per policy regressione (facoltativo ma raccomandato):
-    - python benchmark/scripts/compare_and_decide.py --baseline benchmark/results/<baseline.json> --experimental benchmark/results/<nuovo.json> --min-quality-gain 0.05 --max-time-reg 0.20
+Non è richiesta alcuna variazione a funzioni esistenti nei moduli rag_local/* o benchmark/scripts/*.
 
 [Classes]
-Nessuna modifica/aggiunta/rimozione di classi nel codice sorgente. Gli script esistenti gestiscono la pipeline e la raccolta metriche.
+Nessuna modifica o aggiunta di classi nel codice.
+
+La struttura delle classi (es. RAGPipeline, RAGBenchmark) non viene toccata.
 
 [Dependencies]
-Nessuna nuova dipendenza. Prerequisiti operativi:
-- Python 3.10–3.11
-- Ollama attivo con modelli:
-  - Embedding: bge-m3
-  - LLM: llama3.1:8b-instruct-q4_k_m (o q4_K_M)
-- Librerie già presenti (estratto pip freeze): chromadb, sentence-transformers, rank-bm25, pyyaml, pymupdf, tqdm, requests, numpy, torch+cu121.
-- Indice Chroma esistente in data/chroma (altrimenti indicizzare con: python rag_local/main.py --mode index --config fast)
+Nessun cambiamento alle dipendenze.
+
+Non si installano/rimuovono pacchetti; non si alterano i requirements.
 
 [Testing]
-Eseguire:
-- Smoke e check stabili (stderr pulito/UTF-8/telemetria spenta) con report unico.
-- Sanity test benchmark (import, config, dataset) con forzatura UTF-8 su Windows.
-- Benchmark completo (velocità + qualità) per fast_no_rerank e quality_full.
-- Analisi e generazione report testuale.
-- Validazione policy:
-  - Se qualità aumenta ≥ +0.05 e regressione tempo ≤ +20% → KEEP.
-  - Se regressione velocità ≥ 20% → REVERT alla versione precedente (per .clinerules).
-- Consolidamento in un unico file resoconto_stato_attuale.txt.
+Verifica end-to-end post-pulizia con smoke test e controlli benchmark leggeri.
+
+- Smoke test:
+  - python benchmark/scripts/smoke_chat.py (QUALITY default)
+  - python benchmark/scripts/smoke_chat.py --config fast
+  - python benchmark/scripts/direct_test.py
+  - Oppure wrapper: python benchmark/scripts/run_smokes_and_report.py (genera/aggiorna benchmark/results/smokes_report.txt)
+- Coerenza benchmark:
+  - Esecuzione rapida non intrusiva (opzionale): python benchmark/scripts/quick_benchmark.py (non crea file con prefisso da eliminare oltre “quick_benchmark_results.json”, che potrà essere nuovamente ignorato/eliminato se necessario)
+- Regressione:
+  - La policy globale impone che eventuali modifiche non comportino regressioni; questa pulizia non tocca logica né configurazioni, ma verificare che gli script funzionino regolarmente dopo la rimozione degli artefatti.
 
 [Implementation Order]
-Sequenza di esecuzione per ridurre attriti e garantire artefatti coerenti.
+Esecuzione in due fasi: eliminazione artefatti obsoleti e rimozione directory vuote, poi smoke test di verifica.
 
-1) Verifica prerequisiti
-   - Ollama in esecuzione (ollama serve); modelli presenti (bge-m3, llama3.1:8b-instruct-q4_k_m).
-   - Indice Chroma presente; se assente: python rag_local/main.py --mode index --config fast.
-
-2) Esegui smoke test wrapper
+1. Dry-run (simulazione) dei file candidati all’eliminazione:
+   - Verifica elenco dei file “experimental_*” e “quick_*” in benchmark/results.
+   - Comandi PowerShell (simulazione):
+     - Get-ChildItem -Path benchmark/results -Filter "experimental_*.json"
+     - Get-ChildItem -Path benchmark/results -Filter "quick_*.json"
+     - Get-Item benchmark/results/quick_benchmark_results.json -ErrorAction SilentlyContinue
+2. Eliminazione file obsoleti (policy Moderata):
+   - PowerShell:
+     - Remove-Item benchmark/results/experimental_*.json -Force -ErrorAction SilentlyContinue
+     - Remove-Item benchmark/results/quick_*.json -Force -ErrorAction SilentlyContinue
+     - Remove-Item benchmark/results/quick_benchmark_results.json -Force -ErrorAction SilentlyContinue
+   - Non eliminare baseline_*, benchmark_auto_*, benchmark_results_*, benchmark_report*.txt, benchmark_report.txt, smokes_report.txt, resoconto_stato_attuale.txt, decision_quality.txt, opentelemetry_check.txt, telemetry_check.txt, test_chroma_import.txt, runner_log.txt, debug_log.txt, report_finale_ovv.txt, grafico_risultati.txt.
+3. Rimozione directory vuote:
+   - Se esiste rag_local/benchmark/results (vuota): Remove-Item rag_local/benchmark/results -Force
+   - Se dopo la rimozione la directory rag_local/benchmark è vuota: Remove-Item rag_local/benchmark -Force
+4. Verifica preservazione dati e modelli:
+   - Confermare che benchmark/data/chroma e data/chroma restino invariati.
+   - Non toccare rag_local/models/*.
+5. Smoke test:
    - python benchmark/scripts/run_smokes_and_report.py
-   - Verifica benchmark/results/smokes_report.txt e exit codes.
-
-3) Esegui sanity test benchmark
-   - chcp 65001 && python -X utf8 benchmark/scripts/test_benchmark.py
-   - Risolvi eventuali errori di encoding o import riportati.
-
-4) Esegui benchmark completo
-   - python benchmark/scripts/benchmark_auto.py
-   - Attendi completamento; individua l’ultimo JSON in benchmark/results.
-
-5) Analizza risultati e genera report testuale
-   - chcp 65001 && python -X utf8 benchmark/scripts/analyze_results.py <ultimo_json> --output-dir benchmark/results
-   - Conferma creazione benchmark_report_*.txt.
-
-6) Verifica regressioni vs baseline (opzionale ma raccomandato)
-   - python benchmark/scripts/compare_and_decide.py --baseline <json baseline> --experimental <ultimo_json> --min-quality-gain 0.05 --max-time-reg 0.20
-   - Se regressione ≥ 20% in velocità → REVERT ai settaggi/commit precedenti.
-
-7) Compila resoconto consolidato
-   - Raccogli: smokes_report.txt, benchmark_results_*.json, benchmark_report_*.txt, telemetry/opentelemetry/chroma checks.
-   - Scrivi benchmark/results/resoconto_stato_attuale.txt con sintesi chiara (stato OK/KO, metriche chiave, decisione KEEP/REVERT).
+   - Oppure eseguire i tre script singoli come da README.
+   - Confermare exit code 0 e creare/aggiornare benchmark/results/smokes_report.txt.
+6. (Opzionale) Verifica benchmark rapida:
+   - python benchmark/scripts/quick_benchmark.py
+   - Confermare la corretta esecuzione e la generazione di benchmark/results/quick_benchmark_results.json (se creato e ritenuto non necessario, può essere rimosso in una pulizia successiva seguendo lo stesso criterio “quick_*”).
+7. Report finale:
+   - Aggiornare/controllare benchmark/results/resoconto_stato_attuale.txt se già presente o generato dagli script; assicurare che lo stato sia consistente dopo la pulizia.

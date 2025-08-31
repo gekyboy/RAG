@@ -70,7 +70,7 @@ generator:
   system_prompt: |
     Sei un assistente in italiano. Rispondi citando le fonti come (Titolo, p.X).
     Se incerto, chiedi chiarimenti e non inventare dati.
-    Devi essere conciso e diretto e rispondere unicamente con le informazioni contenute nei documenti
+    Devi essere conciso e diretto e rispondere unicamente con le informazioni contenute nei documenti.
 
 # Nuovo: gating e selezione contesti post-rerank
 context:

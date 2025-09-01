@@ -19,13 +19,13 @@ def _silence_console():
 
 
 class VectorStore:
-    def __init__(self, persist_dir: str):
+    def __init__(self, persist_dir: str, collection_name: str = "docs"):
         os.makedirs(persist_dir, exist_ok=True)
         # Telemetria off (ridondante ma sicuro)
         settings = Settings(anonymized_telemetry=False)
         self.client = chromadb.PersistentClient(path=persist_dir, settings=settings)
         self.col = self.client.get_or_create_collection(
-            name="docs",
+            name=collection_name,
             metadata={"hnsw:space": "cosine"}
         )
 
@@ -136,3 +136,34 @@ class VectorStore:
                 "score_dense": 1.0 - dists[i],
             })
         return hits
+
+    def get_by_where(self, where: dict, limit: int = 128):
+        """Fetch documents by metadata filter (Chroma where=...)."""
+        try:
+            with _silence_console():
+                res = self.col.get(where=where, limit=limit, include=["ids", "metadatas", "documents"])
+        except Exception:
+            return []
+        ids = res.get("ids", [])
+        docs = res.get("documents", [])
+        metas = res.get("metadatas", [])
+        if ids and isinstance(ids[0], list):
+            ids = ids[0]
+        if docs and isinstance(docs[0], list):
+            docs = docs[0]
+        if metas and isinstance(metas[0], list):
+            metas = metas[0]
+        results = []
+        n = min(len(ids), len(docs), len(metas))
+        for i in range(n):
+            results.append({"id": ids[i], "text": docs[i], "metadata": metas[i]})
+        return results
+
+    def fetch_parent_group(self, doc_id: str, parent_group: int, limit: int = 64):
+        """Return all child chunks for a given (doc_id, parent_group), ordered by child_index."""
+        items = self.get_by_where(where={"doc_id": doc_id, "parent_group": parent_group}, limit=limit)
+        try:
+            items.sort(key=lambda x: int(x.get("metadata", {}).get("child_index", 0)))
+        except Exception:
+            pass
+        return items

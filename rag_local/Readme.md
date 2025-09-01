@@ -328,4 +328,83 @@ Suggerimenti prompt (esempi)
 “Riassumi in 120 parole la sezione Sicurezza, citando le pagine.”
 “Confronta procedura X e procedura Y (differenze chiave, riferimenti).”
 
+## Ottimizzazioni legali & come abilitarle (aggiornato)
+
+Questa release introduce miglioramenti mirati per documenti normativi/legali e benchmark A/B integrati. Tutto è abilitabile/disattivabile via YAML senza rompere la compatibilità.
+
+Feature principali
+- Chunking a token con confini semantici
+  - ingest.tokenizer: usa tokenizer locale (tokenizer.json se presente) o fallback euristico (~4 char/token)
+  - Confini semantici per parole chiave: articolo, capo, sezione, allegato, comma
+  - Span per citazioni: start_char / end_char per ogni chunk
+- Parent–Child indexing
+  - Index solo i “figli”; i “parent” vengono ricostruiti dinamicamente in query sul gruppo (doc_id, parent_group)
+  - Cache LRU (512 entry, TTL 10min) per evitare accessi ripetuti
+  - Metadati aggiunti su ogni chunk: doc_id, parent_group, child_index, boundary_label (se presente)
+- Fusion RRF + MMR
+  - retrieval.rrf.use_rrf: ordina i candidati con Reciprocal Rank Fusion (somma dei reciproci dei rank)
+  - MMR (λ=0.2, k=32 su QUALITY) per diversificazione post‑RRF
+- Reranker come ordinatore finale
+  - reranker.final_sort_only: true in QUALITY → ordine 100% sullo score del reranker, senza mix con retrieval
+- Dedup e metriche configurabili
+  - context.dedup_jaccard_threshold: soglia Jaccard per dedup (default 0.85)
+  - metrics.emit_timings: se true, aggiunge nel risultato timings.retrieval_ms e timings.rerank_ms
+
+Come abilitare/disabilitare (per profilo)
+- QUALITY (già abilitato):
+  - ingest.parent_child.enabled: true
+  - ingest.tokenizer: configurato con child_target_tokens=450, overlap~15%, parent_target_tokens=1300
+  - retrieval.rrf.use_rrf: true, rrf.k: 60
+  - retrieval.mmr: {enabled: true, lambda: 0.2, k: 32}
+  - reranker.final_sort_only: true
+  - metrics.emit_timings: true
+- FAST (disattivato per velocità):
+  - ingest.parent_child.enabled: false
+  - retrieval.rrf.use_rrf: false
+  - reranker.backend: off
+  - metrics.emit_timings: false
+
+Suggerimento: puoi provare le ottimizzazioni anche in FAST impostando temporaneamente:
+- ingest.parent_child.enabled: true
+- retrieval.rrf.use_rrf: true
+- reranker.backend: off (resta veloce), final_sort_only irrilevante se backend=off
+
+Runner benchmark e smoke (Windows)
+- 1‑click benchmark + report + decisione:
+  - benchmark\run_benchmarks_and_report.bat
+  - Produce: baseline_*.json, post_*.json, ab_report.md, decision_quality.txt
+- 1‑click smoke tests:
+  - benchmark\run_smokes_and_report.bat
+  - Produce: benchmark\results\smokes_report.txt
+
+Parametri chiave aggiornati (estratto QUALITY)
+- ingest.parent_child.enabled: true
+- ingest.tokenizer:
+  - child_target_tokens: 450
+  - child_overlap_tokens: ~15% (es. 68)
+  - parent_target_tokens: 1300
+  - boundary_pattern: "\\b(articolo|capo|sezione|allegato|comma)\\b"
+- retrieval:
+  - rrf.use_rrf: true, rrf.k: 60
+  - mmr: {enabled: true, lambda: 0.2, k: 32}
+- reranker:
+  - backend: cross-encoder
+  - final_sort_only: true
+  - mix_with_retrieval.enabled: false
+- context:
+  - dedup_jaccard_threshold: 0.85
+  - max_contexts: 10
+- metrics.emit_timings: true
+
+Rollback rapido
+- Usa i profili legacy per tornare al comportamento precedente:
+  - rag_local\config.fast.legacy.yaml
+  - rag_local\config.quality.legacy.yaml
+- Oppure disattiva le singole feature in YAML:
+  - ingest.parent_child.enabled: false
+  - retrieval.rrf.use_rrf: false
+  - reranker.final_sort_only: false (e/o riabilita mix_with_retrieval)
+- I dataset Chroma possono convivere cambiando il nome della collezione:
+  - index.collection_name: "docs" (FAST) / "docs_pc" (QUALITY)
+
 Buon lavoro! 🚀

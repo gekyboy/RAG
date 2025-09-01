@@ -8,6 +8,8 @@ ingest:
   chunk_size: 1000
   chunk_overlap: 200
   ocr_scanned_pdfs: false
+  parent_child:
+    enabled: false
 
 ollama:
   host: "http://localhost"
@@ -29,6 +31,7 @@ index:
   vector_store: "chroma"
   distance: "cosine"
   batch_size: 96
+  collection_name: "docs"
 
 retrieval:
   top_k_dense: 12
@@ -38,6 +41,9 @@ retrieval:
   fusion_weights:
     dense: 0.7
     bm25: 0.3
+  rrf:
+    use_rrf: false
+    k: 60
 
 reranker:
   backend: "off"            # disattivo per ridurre la latenza al minimo
@@ -45,6 +51,7 @@ reranker:
   doc_char_limit: 700
   cache_enabled: true
   cache_size: 500
+  final_sort_only: false
 
 generator:
   backend: "ollama"
@@ -59,5 +66,14 @@ generator:
     Sei un assistente in italiano. Rispondi citando le fonti come (Titolo, p.X).
     Se incerto, chiedi chiarimenti e non inventare dati.
     Devi essere conciso e diretto e rispondere unicamente con le informazioni contenute nei documenti
+context:
+  min_relevance_threshold: 0.0
+  deduplicate: true
+  max_contexts: null
+  dedup_jaccard_threshold: 0.85
+
+metrics:
+  emit_timings: false
+
 logging:
   level: "INFO"

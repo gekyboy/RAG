@@ -177,8 +177,14 @@ export function useChatStream(apiBase: string) {
                     firstTokenAtRef.current = first;
                     ttft = now - startedAtRef.current;
                   }
-                  const elapsed = first ? Math.max(0.001, (now - first) / 1000) : 0.001;
-                  const tps = tokenCount / elapsed;
+                  const elapsedSec = first ? (now - first) / 1000 : 0;
+                  let tps = s.tokensPerSec;
+                  // Avoid unrealistic spikes: only compute TPS after a minimal window and at least 2 tokens
+                  if (elapsedSec >= 0.5 && tokenCount > 1) {
+                    tps = tokenCount / Math.max(elapsedSec, 0.000001);
+                  } else {
+                    tps = 0;
+                  }
                   return {
                     ...s,
                     tokens: s.tokens + parsed.data.text,

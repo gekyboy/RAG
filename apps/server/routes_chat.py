@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
+import os
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
@@ -17,6 +18,7 @@ router = APIRouter()
 
 settings = get_settings()
 API_BASE = settings.api_base
+DEBUG_SSE = os.getenv("DEBUG_SSE_LOG", "0") == "1"
 
 # ---------- Models ----------
 
@@ -74,15 +76,37 @@ def _serialize_sources(selected: List[Dict[str, Any]], limit: int = 5) -> List[D
 
 
 async def _sse_from_pipeline(req: ChatRequest) -> AsyncGenerator[Dict[str, Any], None]:
+    # Emit early token to signal activity (helps TTFT in real mode)
+    if DEBUG_SSE:
+        print("SSE -> token [initializing pipeline...]")
+    yield {"event": "token", "data": json.dumps({"text": "[initializing pipeline...]"})}
+    # Yield control to flush the first SSE chunk before heavy work
+    await asyncio.sleep(0)
+
     # Build config/pipeline by profile
     cfg_alias = _profile_to_alias(req.profile)
-    from rag_local.rag.config import load_config as _load_config  # type: ignore
-    from rag_local.rag.pipeline import RAGPipeline as _RAGPipeline  # type: ignore
-    cfg = _load_config(cfg_alias)
-    pipe = _RAGPipeline(cfg)
+    try:
+        from rag_local.rag.config import load_config as _load_config  # type: ignore
+        from rag_local.rag.pipeline import RAGPipeline as _RAGPipeline  # type: ignore
+        cfg = _load_config(cfg_alias)
+        pipe = _RAGPipeline(cfg)
+    except Exception as e:
+        # Fail fast with a clear message if models/config are missing
+        if DEBUG_SSE:
+            print(f"SSE -> error Pipeline init failed: {str(e)}")
+        yield {"event": "error", "data": json.dumps({"message": f"Pipeline init failed: {str(e)}"})}
+        yield {"event": "done", "data": json.dumps({"ok": False})}
+        return
 
     q = req.message
     history = [{"role": h.role, "content": h.content} for h in (req.history or [])]
+
+    # Indicate retrieval is starting (may involve loading indexes/models on first run)
+    if DEBUG_SSE:
+        print("SSE -> token [retrieving contexts...]")
+    yield {"event": "token", "data": json.dumps({"text": "[retrieving contexts...]"})}
+    # Flush to client before starting retrieval/reranking
+    await asyncio.sleep(0)
 
     # Reproduce selection exactly like pipeline.answer_stream
     cand = pipe.retriever.search(q)
@@ -105,6 +129,11 @@ async def _sse_from_pipeline(req: ChatRequest) -> AsyncGenerator[Dict[str, Any],
 
     # Emit sources event early (TTFT target: first event <= 2s by design)
     sources_payload = json.dumps({"sources": _serialize_sources(selected)})
+    if DEBUG_SSE:
+        try:
+            print(f"SSE -> sources {len(selected)}")
+        except Exception:
+            print("SSE -> sources (count n/a)")
     yield {"event": "sources", "data": sources_payload}
 
     # Stream tokens
@@ -116,14 +145,25 @@ async def _sse_from_pipeline(req: ChatRequest) -> AsyncGenerator[Dict[str, Any],
                 await asyncio.sleep(0)
                 continue
             acc.append(chunk)
+            if DEBUG_SSE:
+                try:
+                    print("SSE -> token", (chunk[:80] + "…") if len(chunk) > 80 else chunk)
+                except Exception:
+                    print("SSE -> token (unprintable chunk)")
             yield {"event": "token", "data": json.dumps({"text": chunk})}
     except Exception as e:
         # Surface error to client
+        if DEBUG_SSE:
+            print(f"SSE -> error {str(e)}")
         yield {"event": "error", "data": json.dumps({"message": str(e)})}
         yield {"event": "done", "data": json.dumps({"ok": False})}
         return
 
     final_text = "".join(acc)
+    if DEBUG_SSE:
+        preview = (final_text[:120] + "…") if len(final_text) > 120 else final_text
+        print("SSE -> final", preview)
+        print("SSE -> done ok=True")
     yield {"event": "final", "data": json.dumps({"text": final_text})}
     yield {"event": "done", "data": json.dumps({"ok": True})}
 
@@ -159,4 +199,8 @@ async def chat_stream(body: ChatRequest, request: Request) -> EventSourceRespons
             # Client terminated connection
             return
 
-    return EventSourceResponse(gen(), ping=None)
+    return EventSourceResponse(
+        gen(),
+        ping=15.0,
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

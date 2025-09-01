@@ -1,0 +1,2 @@
+﻿C:\eu\ragprojectovv\rag_local\rag\config.py:74: # chiavi “note” con default vuoti se mancanti
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:109: "cache_hit_ratio": 0  # TODO: implementare contatori hit/miss

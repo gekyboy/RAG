@@ -1,267 +1,281 @@
 # Implementation Plan
 
 [Overview]
-Ottimizzare la pipeline RAG locale mantenendo due profili (FAST e QUALITY) introducendo chunking token-based con confini semantici e parent-child, fusione RRF nel retriever, re-ranking come ordinatore finale, metadati legali e spans, oltre a benchmark/rollback automatico con criteri di accettazione formali.
+Progettare ed aggiungere una GUI stile ChatGPT per il RAG locale in un monorepo multi-app (FastAPI + Next.js), con streaming SSE, mock end‑to‑end offline-first, drag&drop PDF in staging (placeholder), temi light/dark e telemetria SOLO locale opzionale.
 
-Questo piano introduce miglioramenti mirati e non distruttivi, protetti da feature flag e da una procedura A/B contro baseline con rollback automatico. L’architettura attuale (Windows offline, Ollama, Chroma persistente) resta invariata: si estendono componenti modulari esistenti (pdf_ingest, retriever, reranker, pipeline) e si aggiornano i profili YAML. Il benchmark viene ampliato per misurare metriche retrieval (Recall@50, nDCG@10) e latenza p95 end-to-end e p95 re-rank, generando report comparativo e decisione KEEP/REVERT.
+Questo piano crea una nuova architettura a tre pacchetti: apps/server (FastAPI) che incapsula la pipeline esistente (rag_local/*) ed espone REST+SSE; apps/ui (Next.js 14, App Router, TS, Tailwind, shadcn/ui, Zustand, TanStack Query) per l’interfaccia ChatGPT-like; packages/shared (TypeScript) per tipi generati da OpenAPI, enum eventi SSE e utility condivise. Il sistema resta 100% locale by default, senza chiamate esterne né telemetria remota, con CORS limitati e server bind su 127.0.0.1. Si implementano mock completi governati da DEV_MODE_MOCKS per sviluppo e test offline, predisponendo anche gli adapter LLM (Ollama oggi; OpenAI stub per il futuro). La soluzione rispetta i criteri di accettazione e prepara il terreno a future evolutive (auth, LAN, RBAC, provider multipli, packaging Tauri) senza implementarle ora.
 
 [Types]  
-Definire e documentare i tipi dati/strutture nuove ed aggiornate per coerenza lungo la pipeline.
+Le modifiche tipologiche standardizzano contratti API/SSE e i tipi condivisi UI↔Server.
 
-- Config keys (YAML → AppConfig.extras o sezioni note):
-  - ingest.tokenizer: Dict
-    - type: "hf" | "heuristic"
-    - path: str (path a tokenizer.json HF locale; opzionale)
-    - fallback_chars_per_token: float (es. 4.0)
-  - ingest.parent_child: Dict
-    - enabled: bool (default true)
-    - child_target_tokens: int (QUALITY 450; FAST 350)
-    - child_overlap_pct: float (QUALITY 0.15; FAST 0.10)
-    - parent_target_tokens: int (QUALITY 1200–1400; FAST ~1000)
-  - retrieval.rrf: Dict
-    - use_rrf: bool (default true)
-    - k: int (default 60)
-  - retrieval.mmr: Dict (già esistente)
-    - enabled: bool
-    - lambda: float (QUALITY 0.2)
-    - k: int (QUALITY 32)
-  - reranker.final_sort_only: bool (default true)  // impone ordinamento 100% score_rerank; in caso di pari punteggio tie-break sull’ordine in input (RRF/MMR)
-  - metrics: Dict (opzionale)
-    - emit_timings: bool (default true)
-- Chunk record (corpus_jsonl + vectorstore):
-  - id: str (SHA1 testo+meta, invariato)
-  - text: str
-  - metadata: Dict
-    - source: str (path relativo)
-    - title: str (basename PDF)
-    - page: int
-    - start_char: int
-    - end_char: int
-    - parent_id: str (id gruppo semantico: articolo/capo/sezione/allegato/comma)
-    - child_index: int (posizione del figlio nel parent)
-    - boundary_label: str ("articolo" | "capo" | "sezione" | "allegato" | "comma" | "none")
-    - fonte: str (se disponibile)
-    - tipo_atto: str (DLgs/DPR/Delibera/…)
-    - data_pubblicazione: str (ISO YYYY-MM-DD, se parsabile)
-    - ambito: str (es. rifiuti urbani/speciali) se inferibile
-    - cer_codes: List[str] (codici CER rilevati)
-    - keywords: List[str] (sinonimi/abbreviazioni es.: "MUD","catasto rifiuti","iscrizione Albo")
-- Parent reconstruction cache (LRU):
-  - key: (parent_id, child_index, profile_name)
-  - value: Dict { text: str, children: [chunk], token_count: int, range: (first_idx,last_idx), built_at: ts }
-  - cap: 512 voci; TTL: 10 minuti
-- Metrics exposure:
-  - Reranker._last_elapsed_ms: float
-  - Pipeline last_metrics: Dict { total_ms, rerank_ms, retrieval_ms } (solo se metrics.emit_timings true)
+- Tipi OpenAPI (server → pacchetto TS via generator):
+  - HealthResponse:
+    - status: "ok" | "degraded"
+    - versions: { ui: string; server: string; rag: string }
+  - ConfigResponse:
+    - profiles: ("FAST" | "QUALITY")[]
+    - flags: {
+        ENABLE_SOURCES_PANEL: boolean;
+        ENABLE_CONV_SIDEBAR: boolean;
+        PROFILE_SWITCH: boolean;
+        DEV_MODE_MOCKS: boolean;
+        ENABLE_LOCAL_TELEMETRY: boolean;
+        ENABLE_UPLOADS_PLACEHOLDER: boolean;
+      }
+    - limits: { maxUploadSizeMB: number; maxFilesPerUpload: number }
+    - baseUrl: string
+  - ChatMessage:
+    - role: "user" | "assistant"
+    - content: string
+  - ChatStreamRequest:
+    - message: string
+    - profile: "FAST" | "QUALITY"
+    - history?: ChatMessage[]
+  - UploadStageItem:
+    - id: string
+    - name: string
+    - size: number
+    - mime: "application/pdf"
+    - hash: string
+    - path: string
+    - stagedAt: string (ISO)
+  - UploadStageResponse:
+    - files: UploadStageItem[]
+  - IndexStatusResponse (facoltativo):
+    - size: { docs: number; vectors: number; lastIngestAt?: string }
+
+- Eventi SSE (packages/shared/src/sse.ts):
+  - enum SSEEventType = "token" | "sources" | "final" | "error" | "done"
+  - TokenEvent: { id: string; token: string }
+  - SourcesEvent: { id: string; sources: SourceCard[] }
+  - FinalEvent: { id: string; content: string }
+  - ErrorEvent: { id: string; code?: string; message: string }
+  - DoneEvent: { id: string; metrics?: { ttft_ms?: number; total_ms?: number; retrieval_ms?: number; rerank_ms?: number } }
+  - SourceCard: { title: string; source: string; page?: number; excerpt?: string; doc_id?: string }
+
+- Utilità SSE lato client:
+  - createEventSource(url, options): { es: EventSource; abort(): void }
+    - options: { headers?; onEvent(type,payload); onOpen; onError; backoff: { baseMs: number; maxMs: number; jitter: boolean } }
+
+- Adapter LLM lato server:
+  - interface LLMProvider:
+    - stream(question: string, contexts: any[], history?: ChatMessage[]): AsyncIterator<{ type: "token" | "final"; data: string }>
+    - send(question: string, contexts: any[], history?: ChatMessage[]): Promise<string>
+  - class OllamaProvider implements LLMProvider (oggi)
+  - class OpenAIProvider implements LLMProvider (stub futuro, non chiamato)
 
 [Files]
-Modifiche puntuali e file nuovi per implementare le feature richieste.
+Nuove directory/file per monorepo + integrazione pipeline esistente; nessuna rimozione della CLI attuale.
 
-- Nuovi file:
-  - rag_local/rag/tokenizer.py
-    - Adapter locale per tokenizzazione:
-      - load_tokenizer(cfg) → callable tokenize_count(text) / split_by_tokens(text, target, overlap_tokens)
-      - Supporta HF tokenizer.json se presente; fallback euristico chars_per_token.
-  - benchmark/scripts/ab_report.py
-    - Genera ab_report.md (tabella + grafico) comparando baseline_* vs post_* (usa analyze_results e nuove metriche retrieval/latency).
-- File da modificare:
-  - rag_local/rag/pdf_ingest.py
-    - Passare da chunking per caratteri a token-based via tokenizer adapter.
-    - Aggiungere rilevazione confini semantici (regex): articolo|capo|sezione|allegato|comma.
-    - Implementare parent-child: indicizzare solo i figli; arricchire metadata con parent_id/child_index/boundary_label.
-    - Estrarre metadati legali (fonte, tipo_atto, data_pubblicazione, ambito, cer_codes, keywords) e normalizzazioni ("art."→"articolo", spazi/capoversi).
-    - Salvare start_char/end_char per ogni chunk.
-  - rag_local/rag/retriever.py
-    - Sostituire fusione z-score con RRF: score = Σ 1/(k+rank_i), k=60 (configurabile).
-    - Ordine pipeline: dense + BM25 → RRF → opzionale MMR (λ=0.2) → candidati finali.
-    - Feature flags: retrieval.rrf.use_rrf, retrieval.rrf.k. MMR già supportato: adeguare parametri QUALITY.
-  - rag_local/rag/reranker.py
-    - Imporre final sort by score_rerank 100% (no mixing; tie-break su ordine in input).
-    - QUALITY: re-rank top 32 → passare top 8–10 al generatore (config).
-    - FAST: backend off (opzione attivabile).
-    - Esportare _last_elapsed_ms per benchmark p95 re-rank.
-  - rag_local/rag/pipeline.py
-    - Parent-child expansion a query-time:
-      - Dopo rerank, ogni figlio selezionato produce un “parent” combinando figli confinanti (fino a parent_target_tokens).
-      - Usare tokenizer adapter per calcolo token e trimming.
-      - Dedup Jaccard a 0.85 (già presente; rendere soglia configurabile in context.dedup_jaccard_threshold).
-    - Esportare timings: retrieval_ms (search), rerank_ms (da reranker), total_ms.
-    - Propagare spans/metadati arricchiti al generatore.
-  - rag_local/rag/config.py
-    - Accettare nuove chiavi (ingest.tokenizer, ingest.parent_child, retrieval.rrf, context.dedup_jaccard_threshold, metrics.emit_timings, reranker.final_sort_only).
-    - Defaults robusti e backward compatible.
-  - rag_local/rag/vectorstore.py
-    - Nessun cambio funzionale: assicurare pass-through metadati ampliati e list conversion coerente.
-  - rag_local/config.fast.yaml
-    - Aggiornare a parametri FAST richiesti (child 350 tokens, 10% overlap; dense_top_k=16, bm25_top_k=24; RRF k=60; re-ranker OFF per default; parent_target ≈1000; mmr off).
-    - Aggiungere sezioni tokenizer/parent_child/rrf/context.metrics.
-  - rag_local/config.quality.yaml
-    - Aggiornare a parametri QUALITY richiesti (child 450 tokens, overlap 15%; dense_top_k=50, bm25_top_k=50; RRF k=60; MMR λ=0.2, k=32; rerank top32→top8-10; parent_target 1200–1400).
-    - Disabilitare mixing con retrieval per ordinamento finale puro.
-  - benchmark/scripts/benchmark_runner.py
-    - Misurare Recall@50, nDCG@10 (match by metadata.title vs question.source_document).
-    - Strumentare latenza p95 end-to-end e p95 re-rank (usando pipeline metrics e reranker._last_elapsed_ms).
-    - Salvare baseline_fast.json, baseline_quality.json, post_fast.json, post_quality.json secondo modalità.
-  - benchmark/scripts/compare_and_decide.py
-    - Estendere per usare Recall@50, nDCG@10 e p95 time come criteri di decisione conformi ai requisiti.
-  - benchmark/scripts/analyze_results.py
-    - Abilitare generazione ab_report.md con tabella (Recall@50, nDCG@10, p95) e grafico.
+- Nuove directory principali:
+  - apps/server/
+  - apps/ui/
+  - packages/shared/
+
+- Nuovi file (server FastAPI):
+  - apps/server/main.py — bootstrap FastAPI, CORS (solo http://localhost:3000), mount /api
+  - apps/server/api/routes_health.py — GET /api/health
+  - apps/server/api/routes_config.py — GET /api/config
+  - apps/server/api/routes_chat.py — POST /api/chat/stream (SSE)
+  - apps/server/api/routes_uploads.py — POST /api/uploads/stage (placeholder, salvataggio in ./staging/)
+  - apps/server/api/routes_index.py — GET /api/index/status (facoltativo)
+  - apps/server/services/rag_service.py — wrapper su rag_local.rag.pipeline.RAGPipeline, mapping FAST/QUALITY
+  - apps/server/services/mocks_service.py — generatori di eventi SSE da fixture (DEV_MODE_MOCKS)
+  - apps/server/providers/base.py — interfaccia LLMProvider
+  - apps/server/providers/ollama.py — implementazione reale (adatta rag_local.rag.generator.generate_stream)
+  - apps/server/providers/openai_stub.py — stub futuro (GPT‑5 API placeholder)
+  - apps/server/sse.py — helper EventSourceResponse e serializzazione eventi
+  - apps/server/telemetry.py — logger con rotazione (RotatingFileHandler) condizionato da ENABLE_LOCAL_TELEMETRY
+  - apps/server/logging_config.py — configurazione logging condivisa
+  - apps/server/mocks/streams/
+    - ping_pong.ndjson
+    - with_sources.ndjson
+    - controlled_error.ndjson
+  - apps/server/.env.example — flags e limiti default
+  - apps/server/pyproject.toml (o requirements.txt) — dipendenze server
+  - apps/server/README.md — avvio e contratti API
+
+- Nuovi file (packages/shared):
+  - packages/shared/package.json
+  - packages/shared/src/api.types.ts — tipi TS generati da OpenAPI
+  - packages/shared/src/sse.ts — enum eventi SSE + utility
+  - packages/shared/src/index.ts — re-export
+  - packages/shared/scripts/generate-types.ts — script generator (openapi-typescript)
+  - packages/shared/README.md
+
+- Nuovi file (UI Next.js 14):
+  - apps/ui/package.json (pnpm)
+  - apps/ui/next.config.mjs
+  - apps/ui/tailwind.config.ts, postcss.config.mjs
+  - apps/ui/app/layout.tsx, app/page.tsx
+  - apps/ui/app/globals.css
+  - apps/ui/components/ui/… (shadcn/ui)
+  - apps/ui/components/chat/ChatView.tsx
+  - apps/ui/components/chat/ChatMessage.tsx
+  - apps/ui/components/chat/SourcesPanel.tsx
+  - apps/ui/components/layout/Sidebar.tsx
+  - apps/ui/components/layout/Header.tsx
+  - apps/ui/components/input/ChatInput.tsx
+  - apps/ui/components/settings/SettingsSheet.tsx
+  - apps/ui/hooks/useChatStream.ts — contratto richiesto
+  - apps/ui/lib/eventSource.ts — wrapper createEventSource (backoff, abort)
+  - apps/ui/store/chatStore.ts — Zustand per conversazioni e sessione
+  - apps/ui/theme/ThemeProvider.tsx — gestione temi light/dark con persistenza (localStorage) e prefers-color-scheme
+  - apps/ui/.env.example — SERVER_BASE_URL, flag UI
+  - apps/ui/README.md — avvio UI, mock mode e scorciatoie
+
+- File esistenti da non toccare (solo riuso):
+  - rag_local/**/* — pipeline e CLI attuali
+  - benchmark/**/* — smoke/benchmark già esistenti (si aggiungono nuovi smoke per GUI)
 
 [Functions]
-Dettaglio funzioni nuove/modificate con firma e scopo.
+Nuove funzioni e modifiche con collocazione precisa.
 
-- rag_local/rag/tokenizer.py
-  - def load_tokenizer(cfg_ingest: dict) -> object
-    - Ritorna un adapter con:
-      - count_tokens(text: str) -> int
-      - split_by_tokens(text: str, target_tokens: int, overlap_pct: float) -> List[Tuple[start_char, end_char]]
-    - HF: carica tokenizer.json locale (usando tokenizers se disponibile); altrimenti heuristica: tokens ≈ ceil(len(text) / chars_per_token).
-- rag_local/rag/pdf_ingest.py
-  - def detect_boundaries(text: str) -> List[Tuple[label:str, start:int, end:int]]
-    - Regex:
-      - Articolo: (?i)\bart\.?\s*\d+[a-z]?\b → normalizzare "art."→"articolo"
-      - Comma: (?i)\bcomma\s*\d+[a-z]?\b
-      - CER: \b(?:\d{2}\s*){3}\b
-  - def chunk_by_tokens(text: str, target: int, overlap_pct: float, tokenizer) -> List[Tuple[start,end]]
-    - Restituisce spans char-based corrispondenti a finestre token-based.
-  - def enrich_metadata(meta: Dict, page_text: str) -> Dict
-    - Estrae/normalizza: fonte, tipo_atto, data_pubblicazione (ISO), ambito, cer_codes, keywords.
-  - build_corpus(...): modificare per:
-    - calcolare parent_id per segmenti semantici
-    - creare figli con start_char/end_char, child_index, boundary_label
-    - indicizzare SOLO figli
-- rag_local/rag/retriever.py
-  - def _fuse_rrf(dense: List[Dict], bm25: List[Dict], k_param: int) -> List[Dict]
-    - rank per sorgente, punteggio rrf = Σ 1/(k + rank_i); normalizzare output su [0,1] per gating downstream.
-  - search(...): usare _fuse_rrf se retrieval.rrf.use_rrf true; poi MMR opzionale.
-- rag_local/rag/reranker.py
-  - def rerank(...):
-    - Ordinamento finale esclusivamente su score_rerank; tie-break: ordine di input.
-    - Memorizzare self._last_elapsed_ms = elapsed_ms.
-  - def get_last_elapsed_ms(self) -> float: ritorna ms dell’ultima chiamata.
-- rag_local/rag/pipeline.py
-  - def _expand_parent(child_chunk: Dict, target_tokens: int, tokenizer, cache) -> Dict
-    - Ritorna nuovo chunk “parent” con text combinato (intorno al figlio) rispettando target tokens; metadati aggregati, spans aggiornati.
-  - def answer(...):
-    - Misurare retrieval_ms, rerank_ms, total_ms (se metrics.emit_timings).
-    - Dopo rerank e selezione, applicare parent-child expansion e dedup Jaccard (soglia configurabile; default 0.85).
-    - Restituire {"answer", "contexts", "metrics": {...}} (aggiunta non breaking per benchmark; main/chat ignorano chiave extra).
-- rag_local/rag/config.py
-  - Estendere load_config per leggere nuove chiavi e normalizzare default:
-    - retrieval.rrf: {"use_rrf": True, "k": 60}
-    - ingest.parent_child.enabled default True
-    - ingest.tokenizer fallback_chars_per_token default 4.0
-    - reranker.final_sort_only default True
-    - context.dedup_jaccard_threshold default 0.85
-    - metrics.emit_timings default True
-- benchmark/scripts/benchmark_runner.py
-  - Calcolare per ciascuna domanda:
-    - top_k_retrieval = 50 (pre-rerank) → calcolo Recall@50 e nDCG@10 usando match tra metadata.title e source_document (dataset test_data/*).
-    - raccogliere per-distribuzione le latenze (answer total, rerank_ms) e computare p95 a fine test.
-  - Output JSON aggregato con campi:
-    - retrieval_metrics: { recall_at_50, ndcg_at_10 }
-    - latency: { p95_total_ms, p95_rerank_ms }
-- benchmark/scripts/compare_and_decide.py
-  - Integrare criteri:
-    - Recall@50 e nDCG@10 >= baseline − 0.01 (nessuna regressione significativa)
-    - p95 latenza FAST ≤ baseline + 5%, QUALITY ≤ baseline + 15%
-    - In caso di miglioramento qualità > 20% (rispetto a baseline) mantenere anche se latenza peggiora entro +20% (secondo vincolo utente)
-- benchmark/scripts/analyze_results.py & benchmark/scripts/ab_report.py
-  - Generare ab_report.md con tabella comparativa (baseline vs post per profilo) e grafico (bar) su recall@50, ndcg@10, p95 latenza.
+- Server API
+  - routes_health.get_health() → HealthResponse (apps/server/api/routes_health.py)
+  - routes_config.get_config() → ConfigResponse (apps/server/api/routes_config.py)
+  - routes_chat.chat_stream(req: ChatStreamRequest) → EventSourceResponse (apps/server/api/routes_chat.py)
+    - Se DEV_MODE_MOCKS: usa mocks_service.stream_fixture()
+    - Altrimenti: usa rag_service.answer_stream() → mappa a eventi SSE: token, sources, final, done/error
+  - routes_uploads.stage_upload(files: UploadFile[]) → UploadStageResponse (apps/server/api/routes_uploads.py)
+    - Validazione: solo application/pdf; max 10 file; max 25MB/f (configurabile)
+    - Persistenza: ./staging/<hash>.pdf; response con metadati
+  - routes_index.get_index_status() → IndexStatusResponse (facoltativo)
+  - telemetry.log_event(event: dict) — scrive su ./logs se ENABLE_LOCAL_TELEMETRY=1
+
+- Servizi
+  - rag_service.get_pipeline(profile: "FAST" | "QUALITY") → RAGPipeline singleton per profilo
+  - rag_service.answer_stream(message, history, profile) → Async generator di:
+    - "token": string
+    - "sources": SourceCard[] (derivati da contexts dopo rerank/selection)
+    - "final": string
+    - "done": {metrics?}
+  - mocks_service.stream_fixture(name: "ping_pong"|"with_sources"|"controlled_error") → Async generator eventi SSE da .ndjson (rispetto TTFT ≤ 2s)
+
+- Providers
+  - OllamaProvider.stream(question, contexts, history?) → mappa direttamente rag_local.rag.generator.generate_stream ad eventi "token"/"final"
+  - OpenAIProvider.* (stub): raise NotImplementedError (disabilitato via flag)
+
+- UI
+  - useChatStream:
+    - start({ message, profile, history? })
+    - stop()
+    - status: "idle" | "connecting" | "streaming" | "error"
+    - messages: ChatMessage[]
+    - sourcesByMessageId: Record<string, SourceCard[]>
+    - callbacks onToken/onFinal/onSources/onError/onDone
+    - Comportamenti: backoff con jitter, abort su stop(), debounce typing indicator
+  - createEventSource(url, opts):
+    - implementa backoff esponenziale (base=250ms…max=4s) + jitter; supporta abort controller
+  - Persistenza conversazioni:
+    - localStorage (sidebar), chiavi per thread e tema
+  - Drag&drop PDF:
+    - Componente panel con input type="file" multiple; sondaggio server per staging ok; progress visivo; badge “solo staging”
 
 [Classes]
-Nuove classi leggere a supporto della funzionalità.
-
-- class TokenizerAdapter (rag_local/rag/tokenizer.py)
-  - init: type, path, fallback_cpt
-  - methods: count_tokens, split_by_tokens
-- class ParentCache (rag_local/rag/pipeline.py oppure modulo dedicato)
-  - LRU con TTL: get(key), set(key,value), purge_expired()
-- class BoundarySegment (opzionale, semplice tuple/dict) per segnare sezioni semantiche:
-  - fields: label, start_char, end_char, parent_id
+- Server
+  - class SSEStream (apps/server/sse.py)
+    - send(event_type: SSEEventType, payload: dict) → str di evento SSE (event: …\ndata: …\n\n)
+  - class OllamaProvider (apps/server/providers/ollama.py) implements LLMProvider
+  - class OpenAIProvider (apps/server/providers/openai_stub.py) implements LLMProvider (stub)
+- UI
+  - Semplici component class/FC React (TSX) organizzati per feature-slices:
+    - ui/features/chat, ui/entities/message, ui/shared/ui
+- Shared
+  - enum SSEEventType e tipi TS in sse.ts
 
 [Dependencies]
-Nessun vincolo online; introdurre dipendenze solo opzionali.
-
-- Opzionale: tokenizers (HuggingFace) se presente localmente per usare tokenizer.json; fallback euristico 4 char/token se assente.
-- Matplotlib già opzionale (analyze_results.py gestisce assenza).
-- Nessun cambio su Ollama o Chroma; rispettare rag.early_env.
+- Server (Python)
+  - fastapi, uvicorn[standard]
+  - sse-starlette (oppure Starlette EventSourceResponse incorporata)
+  - pydantic (>=2)
+  - python-multipart (upload)
+  - aiofiles (persistenza upload)
+  - python-dotenv (caricamento .env)
+  - loguru o logging stdlib (rotazione: logging.handlers.RotatingFileHandler)
+  - Tip: riutilizza rag_local dipendenze già presenti (requests, numpy, tqdm, chromadb, ecc.)
+- UI (Node/PNPM)
+  - next@14, react@18, react-dom@18, typescript, @types/node
+  - tailwindcss, postcss, autoprefixer
+  - class-variance-authority, tailwind-merge, lucide-react (per shadcn/ui)
+  - @tanstack/react-query
+  - zustand
+  - openapi-typescript (dev) per generare tipi da OpenAPI
+- Shared
+  - typescript, tsup (build lib opzionale)
 
 [Testing]
-Approccio test/validazione e smoke/benchmark.
+Strategia di test e validazione end‑to‑end conforme ai criteri.
 
-- Smoke test (già presenti): benchmark/scripts/run_smokes_and_report.py
-  - Eseguire dopo re-index veloce con nuovi parametri.
-- Benchmark baseline e post:
-  - Prima dei cambi: eseguire baseline per FAST/QUALITY → benchmark/results/baseline_fast.json, benchmark/results/baseline_quality.json
-  - Dopo i cambi: benchmark/results/post_fast.json, benchmark/results/post_quality.json
-  - Generare report comparativo: benchmark/results/ab_report.md (tabella + grafico)
-- Metriche:
-  - Retrieval: Recall@50, nDCG@10
-  - Latenza: p95 end-to-end e p95 re-rank
-- Test di regressione:
-  - benchmark/scripts/test_optimizations.py → aggiungere casi per:
-    - RRF vs z-score (verifica ranking atteso su dataset sintetico)
-    - Parent-child expansion (verifica lunghezza target e conservazione figli)
-    - Tokenizer fallback vs HF (consistenza approssimata counts)
-- Regole qualità/velocità (clinerules):
-  - Nessuna regressione > 5% qualità o > 20% velocità; automatizzare rollback.
+- Smoke test GUI/server (nuovi):
+  - Server mock mode:
+    - avvio uvicorn (DEV_MODE_MOCKS=1) → verifica /api/health e /api/chat/stream (fixture ping_pong, with_sources, controlled_error)
+  - UI:
+    - start pnpm dev, con baseUrl http://localhost:8000, profili FAST/QUALITY
+    - simulare chat: invio prompt → ricezione token, sources, final, done; test stop()
+    - drag&drop: carica 2–3 PDF < 1MB → lista staged con metadati
+  - Script Windows:
+    - scripts/run_gui_smokes.bat: avvia server+ui, chiama pagine testate tramite Playwright o puppeteer remoto (facoltativo)
+- Benchmark/regressione (riuso):
+  - Non intacca benchmark esistenti CLI; aggiungere README con istruzioni per lanciare GUI in mock e reale
+- Telemetria locale:
+  - con ENABLE_LOCAL_TELEMETRY=1: verifica creazione file in ./logs/ con rotazione
+- Lint/format/TS strict:
+  - UI: ESLint, Prettier, TS strict
+  - Server: ruff/flake8 opzionale, black (facoltativo)
+- Accessibilità:
+  - Test scorciatoie: Ctrl+Enter invio, Esc stop; ARIA roles sui componenti principali
 
 [Implementation Order]
-Sequenza di implementazione con protezioni e rollback.
+Ordine operativo per ridurre rischi e rispettare rollback.
 
-1) Git baseline e protezioni
-   - Creare branch: improvebase
-   - Tag baseline: baseline-pre-optim
-   - Copie config legacy: salvare rag_local/config.fast_legacy.yaml e rag_local/config.quality_legacy.yaml prima di update
-   - Introdurre feature flags: retrieval.rrf.use_rrf, ingest.parent_child.enabled, reranker.final_sort_only, metrics.emit_timings
-
-2) Baseline benchmark (pre-cambi)
-   - Eseguire indicizzazione attuale (profili esistenti)
-   - Eseguire benchmark_runner (FAST e QUALITY) → salvare baseline_fast.json, baseline_quality.json
-
-3) Tokenizer adapter
-   - Aggiungere rag_local/rag/tokenizer.py
-   - Integrare in pdf_ingest.py; config ingest.tokenizer
-   - Fallback euristico se tokenizer.json non disponibile
-
-4) Chunking token-based + boundaries + metadati + spans
-   - Aggiornare pdf_ingest.py: detect_boundaries, chunk_by_tokens, enrich_metadata, start_char/end_char, parent_id/child_index/boundary_label, keywords/sinonimi e CER
-   - Scrivere corpus JSONL aggiornato (solo figli)
-
-5) Parent-child expansion a query-time
-   - Aggiornare pipeline.py: ParentCache, _expand_parent; configurare target parent (QUALITY 1200–1400; FAST ~1000)
-   - Propagare spans; rendere dedup soglia configurabile (default 0.85)
-
-6) RRF fusion nel retriever
-   - Aggiornare retriever.py: _fuse_rrf (k=60), ordine: dense+BM25 → RRF → MMR (QUALITY λ=0.2,k=32)
-   - Flag use_rrf per eventuale rollback rapido
-
-7) Re-ranker come ordinatore finale
-   - Config QUALITY: cross-encoder BAAI/bge-reranker-v2-m3, re-rank top32 → pass top 8–10
-   - Disabilitare mixing (final_sort_only=true); FAST: backend off
-   - Esportare _last_elapsed_ms per p95 rerank
-
-8) Aggiornare YAML profili
-   - FAST: child 350/10%; dense_top_k=16, bm25_top_k=24, RRF k=60, mmr off, parent_target ~1000, reranker off (opzione attivabile base→top6)
-   - QUALITY: child 450/15%; dense_top_k=50, bm25_top_k=50, RRF k=60, MMR λ=0.2 k=32; reranker top32→top8–10; parent_target 1200–1400
-
-9) Benchmark runner e metrics
-   - benchmark_runner.py: aggiungere Recall@50, nDCG@10, p95 total & p95 rerank; salvare JSON conformi
-   - analyze_results.py/ab_report.py: generare ab_report.md (tabella + grafico)
-
-10) Post-change benchmark
-   - Re-index con nuovi parametri
-   - Eseguire benchmark (FAST, QUALITY) → post_fast.json, post_quality.json
-   - Generare ab_report.md
-
-11) Decisione automatica e rollback
-   - compare_and_decide: usare nuove metriche e soglie:
-     - Recall@50 e nDCG@10 ≥ baseline − 1%
-     - p95 FAST ≤ baseline + 5%, QUALITY ≤ baseline + 15%
-     - Se qualità migliora > 20%, consentire regressione velocità fino a +20% (mantenere config)
-   - Se FAIL: rollback (git reset --hard baseline-pre-optim oppure disattivare feature flags e ripristinare YAML legacy)
-   - Documentare motivi regressione in report
-
-12) README
-   - Aggiungere sezione “Ottimizzazioni legali & come abilitarle” con flag/config e comandi
+1) Git e baseline
+   - Branch: guirag
+   - Tag: baseline-pre-ui
+   - Protezioni: non toccare rag_local CLI; tutto in apps/* e packages/shared
+2) Scaffold monorepo
+   - Crea cartelle apps/server, apps/ui, packages/shared
+   - Aggiungi .gitignore, README per ciascun pacchetto
+3) Server FastAPI (struttura e health/config)
+   - main.py con CORS (http://localhost:3000), bind 127.0.0.1:8000
+   - GET /api/health, GET /api/config (profili e flag da .env)
+   - Logging/telemetria con rotazione (abilitata SOLO se ENABLE_LOCAL_TELEMETRY=1)
+4) Mock SSE end‑to‑end
+   - Implementa DEV_MODE_MOCKS=1 → /api/chat/stream serve .ndjson da apps/server/mocks/streams
+   - Fixture: ping_pong, with_sources (≥3 fonti), controlled_error
+   - TTFT mock ≤ 2s
+5) Uploads staging (placeholder)
+   - POST /api/uploads/stage: salva PDF in ./staging/ con metadati (hash, nome, size, mime)
+   - Validazioni: application/pdf, max 25MB/file, max 10 file/richiesta
+6) Integrazione pipeline reale (non mock)
+   - rag_service: costruisce RAGPipeline(rag_local/*), mappa profili FAST/QUALITY
+   - Adapter SSE: stream token; calcolo fonti (sources) da contexts selezionati; final + done; error handling coerente
+7) OpenAPI e tipi TS condivisi
+   - Esponi /openapi.json
+   - packages/shared/scripts/generate-types.ts (openapi-typescript) → src/api.types.ts
+   - src/sse.ts con enum eventi e createEventSource
+8) UI scaffold
+   - Next.js 14 App Router, Tailwind, shadcn/ui
+   - Layout ChatGPT-like: Sidebar, Header, ChatView, SourcesPanel, ChatInput
+   - Tema light/dark con persistenza, rispetto prefers-color-scheme
+   - Stato: Zustand + TanStack Query
+   - Implementa useChatStream (contratto): start/stop/status/messages/sourcesByMessageId + callbacks
+   - Shortcuts: Ctrl+Enter invio, Esc stop; focus management e ARIA roles
+9) Impostazioni e profili
+   - SettingsSheet: toggle profilo FAST/QUALITY, flag dev mock e telemetria locale
+   - Propagazione profilo nelle richieste
+10) Drag&drop PDF (UI)
+   - Pannello dedicato, progress locale, lista staged; badge “solo staging”
+11) Telemetria locale UI
+   - Se attiva: POST a /api/telemetry/local per eventi rilevanti (avvio stream, errore rete, TTFT, p95 loop stream, upload staging)
+   - Nessun invio esterno
+12) Script e DX
+   - pnpm -r install; comandi: pnpm dev (UI), uvicorn apps.server.main:app (server)
+   - ESLint/Prettier/Husky; .env esempio in server/UI
+   - README server/UI aggiornati
+13) Smoke e verifica criteri
+   - Avvia mock mode e reale; verifica criteri 1–10 dell’utente
+   - Aggiungi script smoke GUI per automazione locale
+14) Predisposizione Tauri
+   - Garantire che UI non dipenda da API esterne e che le origin siano localhost
+   - Non implementare packaging ora

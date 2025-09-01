@@ -1,0 +1,83 @@
+﻿C:\eu\ragprojectovv\rag_local\chat.py:2: import rag.early_env
+C:\eu\ragprojectovv\rag_local\chat.py:3: import sys, argparse
+C:\eu\ragprojectovv\rag_local\chat.py:4: from rag.config import load_config
+C:\eu\ragprojectovv\rag_local\chat.py:5: from rag.pipeline import RAGPipeline
+C:\eu\ragprojectovv\rag_local\main.py:1: import rag.early_env
+C:\eu\ragprojectovv\rag_local\main.py:2: import argparse, json
+C:\eu\ragprojectovv\rag_local\main.py:3: from rag.config import load_config
+C:\eu\ragprojectovv\rag_local\main.py:4: from rag.pipeline import RAGPipeline
+C:\eu\ragprojectovv\rag_local\rag\config.py:1: from dataclasses import dataclass, field
+C:\eu\ragprojectovv\rag_local\rag\config.py:2: from typing import Any, Dict
+C:\eu\ragprojectovv\rag_local\rag\config.py:3: import yaml, os
+C:\eu\ragprojectovv\rag_local\rag\config.py:4: from pathlib import Path
+C:\eu\ragprojectovv\rag_local\rag\early_env.py:11: import os
+C:\eu\ragprojectovv\rag_local\rag\early_env.py:12: import sys
+C:\eu\ragprojectovv\rag_local\rag\early_env.py:128: import chromadb.telemetry.opentelemetry as _otel  # type: ignore
+C:\eu\ragprojectovv\rag_local\rag\early_env.py:13: import logging
+C:\eu\ragprojectovv\rag_local\rag\early_env.py:14: import warnings
+C:\eu\ragprojectovv\rag_local\rag\early_env.py:15: import re
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:10: from functools import lru_cache
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:14: from sentence_transformers import SentenceTransformer  # noqa: F401
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:2: from typing import List, Dict, Optional
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:3: import os
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:4: import time
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:5: import threading
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:6: import hashlib
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:7: import concurrent.futures as futures
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:8: import numpy as np
+C:\eu\ragprojectovv\rag_local\rag\embedder.py:9: import requests
+C:\eu\ragprojectovv\rag_local\rag\generator.py:2: import requests, json, hashlib, time
+C:\eu\ragprojectovv\rag_local\rag\generator.py:3: from typing import List, Dict, Generator, Optional
+C:\eu\ragprojectovv\rag_local\rag\generator.py:4: import threading
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:1: from typing import List, Dict, Tuple, Optional
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:2: import os, json, hashlib
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:24: import pytesseract
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:25: from PIL import Image
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:3: from pathlib import Path
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:4: import fitz  # PyMuPDF
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:5: from tqdm import tqdm
+C:\eu\ragprojectovv\rag_local\rag\pdf_ingest.py:8: from .tokenizer import get_tokenizer, build_boundary_regex, DEFAULT_BOUNDARY_PATTERN
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:10: from .pdf_ingest import build_corpus
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:104: import gc
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:11: from .embedder import Embedder
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:12: from .vectorstore import VectorStore
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:13: from .retriever import HybridRetriever
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:14: from .reranker import Reranker
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:15: from .generator import LLMGenerator
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:2: from typing import Dict, List
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:3: import json
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:310: import gc
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:315: import numpy as np
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:4: import os
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:5: import re
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:6: import time
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:7: from tqdm import tqdm
+C:\eu\ragprojectovv\rag_local\rag\pipeline.py:8: import numpy as np
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:10: import requests
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:11: import numpy as np
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:12: import os, threading, re
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:13: import concurrent.futures as futures
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:14: from pathlib import Path
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:15: from pathlib import Path as _Path
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:2: from typing import List, Dict, Optional, Tuple
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:3: import time, hashlib
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:30: import torch  # type: ignore
+C:\eu\ragprojectovv\rag_local\rag\reranker.py:6: from sentence_transformers import CrossEncoder
+C:\eu\ragprojectovv\rag_local\rag\retriever.py:1: from typing import List, Dict, Optional, Any
+C:\eu\ragprojectovv\rag_local\rag\retriever.py:2: from rank_bm25 import BM25Okapi
+C:\eu\ragprojectovv\rag_local\rag\retriever.py:3: from collections import defaultdict
+C:\eu\ragprojectovv\rag_local\rag\retriever.py:4: import math, re, time
+C:\eu\ragprojectovv\rag_local\rag\retriever.py:5: import numpy as np
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:1: from __future__ import annotations
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:12: from tokenizers import Tokenizer as HFTokenizer  # type: ignore
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:3: from dataclasses import dataclass
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:4: from typing import List, Optional, Pattern, Dict, Any, Tuple
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:5: import math
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:6: import os
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:7: import re
+C:\eu\ragprojectovv\rag_local\rag\tokenizer.py:8: from pathlib import Path
+C:\eu\ragprojectovv\rag_local\rag\vectorstore.py:1: from typing import List, Dict
+C:\eu\ragprojectovv\rag_local\rag\vectorstore.py:2: import os
+C:\eu\ragprojectovv\rag_local\rag\vectorstore.py:3: import chromadb
+C:\eu\ragprojectovv\rag_local\rag\vectorstore.py:4: from chromadb.config import Settings
+C:\eu\ragprojectovv\rag_local\rag\vectorstore.py:5: import sys, io, contextlib

@@ -12,9 +12,6 @@ from sse_starlette.sse import EventSourceResponse
 from .config import get_settings
 from .sse import event_source_response_from_fixture
 
-# RAG imports (namespace package, no __init__ at top-level needed on Py3.8+)
-from rag_local.rag.config import load_config  # type: ignore
-from rag_local.rag.pipeline import RAGPipeline  # type: ignore
 
 router = APIRouter()
 
@@ -79,8 +76,10 @@ def _serialize_sources(selected: List[Dict[str, Any]], limit: int = 5) -> List[D
 async def _sse_from_pipeline(req: ChatRequest) -> AsyncGenerator[Dict[str, Any], None]:
     # Build config/pipeline by profile
     cfg_alias = _profile_to_alias(req.profile)
-    cfg = load_config(cfg_alias)
-    pipe = RAGPipeline(cfg)
+    from rag_local.rag.config import load_config as _load_config  # type: ignore
+    from rag_local.rag.pipeline import RAGPipeline as _RAGPipeline  # type: ignore
+    cfg = _load_config(cfg_alias)
+    pipe = _RAGPipeline(cfg)
 
     q = req.message
     history = [{"role": h.role, "content": h.content} for h in (req.history or [])]

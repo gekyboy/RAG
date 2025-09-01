@@ -32,6 +32,12 @@ export interface ChatWindowProps {
 
 export function ChatWindow({ tokens, finalText, error, sources, streaming, tokenCount, ttftMs, tokensPerSec }: ChatWindowProps) {
   const showStreamingTokens = useSettingsStore((s) => s.showStreamingTokens);
+  // Hydration guard: ensure SSR and first client render match before reading persisted settings
+  const [hydrated, setHydrated] = React.useState(false);
+  React.useEffect(() => {
+    setHydrated(true);
+  }, []);
+  const showStream = hydrated ? showStreamingTokens : true;
   return (
     <div className="space-y-6">
       {error && (
@@ -41,7 +47,7 @@ export function ChatWindow({ tokens, finalText, error, sources, streaming, token
       )}
 
       {(() => {
-        if (showStreamingTokens) {
+        if (showStream) {
           return (
             <section aria-labelledby="tokens-heading" role="region" aria-live="polite" aria-atomic="false">
               <h2 id="tokens-heading" className="font-medium">Streaming tokens</h2>

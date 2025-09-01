@@ -22,3 +22,23 @@ benchmark_configs:
     llm_model: "llama3.1:8b-instruct-q4_k_m"
     expected_speed: "slow"
     expected_quality: "high"
+
+  # Configurazioni legacy per baseline (pre-ottimizzazioni)
+  fast_legacy:
+    description: "Baseline legacy massima velocità senza reranker"
+    config_file: "../rag_local/config.fast.legacy.yaml"
+    embedding_model: "bge-m3"
+    reranker_backend: "off"
+    llm_model: "llama3.1:8b-instruct-q4_k_m"
+    expected_speed: "fast"
+    expected_quality: "medium"
+
+  quality_legacy:
+    description: "Baseline legacy massima qualità con reranker"
+    config_file: "../rag_local/config.quality.legacy.yaml"
+    embedding_model: "bge-m3"
+    reranker_backend: "cross-encoder"
+    reranker_model: "BAAI/bge-reranker-v2-m3"
+    llm_model: "llama3.1:8b-instruct-q4_k_m"
+    expected_speed: "slow"
+    expected_quality: "high"

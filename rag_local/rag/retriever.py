@@ -8,7 +8,18 @@ def _tokenize(t: str) -> List[str]:
     return re.findall(r"\w+", (t or "").lower(), re.UNICODE)
 
 class HybridRetriever:
-    def __init__(self, vectorstore, embedder, top_k_dense: int = 40, top_k_bm25: int = 40, fuse_top_k: int = 60, fusion_weights: Optional[Dict[str, float]] = None, mmr: Optional[Dict[str, Any]] = None, score_fusion_mode: str = "weighted"):
+    def __init__(
+        self,
+        vectorstore,
+        embedder,
+        top_k_dense: int = 40,
+        top_k_bm25: int = 40,
+        fuse_top_k: int = 60,
+        fusion_weights: Optional[Dict[str, float]] = None,
+        mmr: Optional[Dict[str, Any]] = None,
+        score_fusion_mode: str = "weighted",
+        rrf: Optional[Dict[str, Any]] = None,
+    ):
         self.vs = vectorstore
         self.embedder = embedder
         self.top_k_dense = top_k_dense
@@ -16,6 +27,13 @@ class HybridRetriever:
         self.fuse_top_k = fuse_top_k
         self._bm25 = None
         self._bm25_docs = {"ids": [], "texts": []}
+        # RRF settings
+        rrf = rrf or {}
+        self._use_rrf = bool(rrf.get("use_rrf", False))
+        try:
+            self._rrf_k = int(rrf.get("k", 60))
+        except Exception:
+            self._rrf_k = 60
 
         # Configurable fusion weights and optional MMR
         self.fusion_weights = {"dense": 0.6, "bm25": 0.4}
@@ -90,8 +108,11 @@ class HybridRetriever:
         # Ricerca BM25
         bm25 = self._bm25_search(query, self.top_k_bm25) or []
 
-        # Fusione intelligente dei risultati
-        fused_results = self._fuse_results(dense, bm25, query)
+        # Fusione risultati (RRF se abilitato, altrimenti modalità classiche)
+        if self._use_rrf:
+            fused_results = self._rrf_fuse(dense, bm25, self._rrf_k, self.fuse_top_k, query)
+        else:
+            fused_results = self._fuse_results(dense, bm25, query)
 
         # Aggiorna statistiche per normalizzazione futura
         self._update_stats(dense, bm25)
@@ -216,6 +237,54 @@ class HybridRetriever:
         # Ordina e applica MMR
         results.sort(key=lambda x: x.get("score", 0.0), reverse=True)
         top = results[: self.fuse_top_k]
+        if self._mmr_enabled and len(top) > 1:
+            top = self._mmr_diversify(query, top, self._mmr_k, self._mmr_lambda)
+        return top
+
+    def _rrf_fuse(self, dense: List[Dict], bm25: List[Dict], k_param: int, top_k: int, query: str) -> List[Dict]:
+        """
+        Reciprocal Rank Fusion:
+          score_rrf = Σ_i 1 / (k + rank_i)
+        where rank_i starts from 1 within each list (dense, bm25).
+        After fusion, apply optional MMR and return top_k.
+        """
+        if not dense and not bm25:
+            return []
+
+        # Build rank maps
+        rank_dense: Dict[str, int] = {}
+        rank_bm25: Dict[str, int] = {}
+        for idx, d in enumerate(dense or [], start=1):
+            rank_dense[d.get("id", f"d{idx}")] = idx
+        for idx, b in enumerate(bm25 or [], start=1):
+            rank_bm25[b.get("id", f"b{idx}")] = idx
+
+        # Merge info by id
+        by_id: Dict[str, Dict[str, Any]] = {}
+        for d in dense or []:
+            by_id.setdefault(d["id"], {}).update(d)
+        for b in bm25 or []:
+            by_id.setdefault(b["id"], {}).update(b)
+
+        # Compute RRF score
+        results: List[Dict] = []
+        for doc_id, rec in by_id.items():
+            r1 = rank_dense.get(doc_id)
+            r2 = rank_bm25.get(doc_id)
+            s = 0.0
+            if r1 is not None:
+                s += 1.0 / (k_param + r1)
+            if r2 is not None:
+                s += 1.0 / (k_param + r2)
+            rec["score_rrf"] = s
+            rec["score"] = s  # downstream gating expects 'score' in [0, +)
+            results.append(rec)
+
+        # Sort by RRF score desc and cut
+        results.sort(key=lambda x: x.get("score_rrf", 0.0), reverse=True)
+        top = results[: top_k]
+
+        # Optional MMR for diversification
         if self._mmr_enabled and len(top) > 1:
             top = self._mmr_diversify(query, top, self._mmr_k, self._mmr_lambda)
         return top

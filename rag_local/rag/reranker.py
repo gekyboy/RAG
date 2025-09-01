@@ -80,12 +80,15 @@ class Reranker:
             self._mix_alpha = 0.0
         if self._mix_alpha > 1.0:
             self._mix_alpha = 1.0
+        # Feature flag: enforce final sorting by reranker only
+        self._final_sort_only = bool(cfg_reranker.get("final_sort_only", False))
 
         # ---- Ottimizzazioni ----
         self._cache_enabled = bool(cfg_reranker.get("cache_enabled", True))
         self._cache_size    = int(cfg_reranker.get("cache_size", 500))
         self._rerank_cache  = {}  # Cache per risultati reranking
         self._cache_lock    = threading.RLock()
+        self._last_elapsed_ms = 0.0
 
         # ---- Ollama options (solo se usi 'ollama-generate') ----
         self._ollama_url     = f"{cfg_ollama['host']}:{cfg_ollama['port']}/api/generate"
@@ -262,16 +265,23 @@ class Reranker:
         if self.backend == "off":
             out = candidates_limited[:actual_k]
             elapsed = (time.time() - t0) * 1000
+            self._last_elapsed_ms = elapsed
             if self.debug:
                 print(f"[RERANK] backend=off | top_k={actual_k} | elapsed={elapsed:.1f} ms")
             return out
 
         if self.backend == "cross-encoder":
             out = self._rerank_cross_encoder(query, candidates_limited, actual_k)
-            # Mix con retrieval se richiesto
-            out = self._blend_with_retrieval(out, actual_k)
+            # Mix con retrieval se richiesto, salvo final_sort_only
+            if self._final_sort_only:
+                for c in out:
+                    c["score_final"] = float(c.get("score_rerank", 0.0) or 0.0)
+                out = out[:actual_k]
+            else:
+                out = self._blend_with_retrieval(out, actual_k)
 
             elapsed = (time.time() - t0) * 1000
+            self._last_elapsed_ms = elapsed
             if self.debug:
                 print(f"[RERANK] backend=cross-encoder | model={self.model_name} | top_k={actual_k} | elapsed={elapsed:.1f} ms")
 
@@ -282,8 +292,13 @@ class Reranker:
         if self.backend == "ollama-generate":
             try:
                 out = self._rerank_ollama_parallel(query, candidates_limited, actual_k)
-                # Mix con retrieval se richiesto
-                out = self._blend_with_retrieval(out, actual_k)
+                # Mix con retrieval se richiesto, salvo final_sort_only
+                if self._final_sort_only:
+                    for c in out:
+                        c["score_final"] = float(c.get("score_rerank", 0.0) or 0.0)
+                    out = out[:actual_k]
+                else:
+                    out = self._blend_with_retrieval(out, actual_k)
                 # Salva in cache
                 self._cache_rerank_result(query, candidates_limited, out)
             except requests.HTTPError as e:
@@ -305,6 +320,7 @@ class Reranker:
                 else:
                     raise
             elapsed = (time.time() - t0) * 1000
+            self._last_elapsed_ms = elapsed
             if self.debug:
                 print(f"[RERANK] backend=ollama | model={self.model_name} | top_k={actual_k} | elapsed={elapsed:.1f} ms")
             return out

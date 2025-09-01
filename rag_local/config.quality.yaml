@@ -8,6 +8,15 @@ ingest:
   chunk_size: 1200
   chunk_overlap: 200
   ocr_scanned_pdfs: false
+  parent_child:
+    enabled: true
+  tokenizer:
+    model_path: ""
+    heuristic_chars_per_token: 4.0
+    boundary_pattern: "\\b(articolo|capo|sezione|allegato|comma)\\b"
+    child_target_tokens: 450
+    child_overlap_tokens: 68
+    parent_target_tokens: 1300
 
 ollama:
   host: "http://localhost"
@@ -27,11 +36,12 @@ index:
   vector_store: "chroma"
   distance: "cosine"
   batch_size: 96
+  collection_name: "docs_pc"
 
 retrieval:
   top_k_dense: 50
   top_k_bm25: 40
-  fuse_top_k: 12           # meno candidati = rerank più veloce
+  fuse_top_k: 32           # QUALITY: tieni 32 candidati per rerank
   bm25_min_df: 1
   fusion_weights:
     dense: 0.6
@@ -39,24 +49,28 @@ retrieval:
   # Nuovo: modalità di fusione del punteggio
   # "weighted" | "sum_norm" | "zscore"
   score_fusion_mode: "zscore"
+  rrf:
+    use_rrf: true
+    k: 60
   mmr:
     enabled: true
-    lambda: 0.7
-    k: 10
+    lambda: 0.2
+    k: 32
 
 reranker:
   backend: "cross-encoder"
   model_name: "BAAI/bge-reranker-v2-m3"
-  top_k: 12
+  top_k: 10
   doc_char_limit: 800
   score_norm: true
   debug: false          # <— LOG espliciti
   device: "cuda"       # prefer GPU if available
   local_model_path: "rag_local/models/bge-reranker-v2-m3"
-  # Nuovo: miscela con punteggio di retrieval
+  final_sort_only: true
+  # Nuovo: miscela con punteggio di retrieval (disabilitata: reranker come ordinatore finale)
   mix_with_retrieval:
-    enabled: true
-    alpha: 0.3           # 0=solo retrieval, 1=solo rerank
+    enabled: false
+    alpha: 0.3           # ignorato quando enabled=false
 
 generator:
   backend: "ollama"
@@ -76,7 +90,11 @@ generator:
 context:
   min_relevance_threshold: 0.10   # scarta contesti deboli (0..1)
   deduplicate: true               # rimuove quasi-duplicati (Jaccard)
-  max_contexts: 12                # cap finale dei contesti passati al generatore
+  max_contexts: 10                # QUALITY: tieni 8–10 dopo il rerank
+  dedup_jaccard_threshold: 0.85
+
+metrics:
+  emit_timings: true
 
 logging:
   level: "INFO"

@@ -66,6 +66,13 @@ class RAGBenchmark:
 
         # Carica configurazione
         cfg = load_config(str(config_file))
+        # Se si usa un file legacy per baseline, usa un corpus JSONL separato per non riutilizzare corpus post-ottimizzazioni
+        if "legacy" in str(config_file).lower():
+            try:
+                p = Path(cfg.paths.get('corpus_jsonl', 'data/corpus.jsonl'))
+                cfg.paths['corpus_jsonl'] = str(p.with_name('corpus.baseline.jsonl'))
+            except Exception:
+                pass
 
         # Modifica configurazione se necessario
         if 'reranker_backend' in config_info:
@@ -83,6 +90,7 @@ class RAGBenchmark:
         # Test domande
         questions = [q['question'] for q in self.test_data['questions']]
         times = []
+        all_runs = []
 
         for i, question in enumerate(questions):
             print(f"  Domanda {i+1}/{len(questions)}: {question[:50]}...")
@@ -94,6 +102,7 @@ class RAGBenchmark:
                     result = pipe.answer(question)
                     elapsed = time.time() - start_time
                     run_times.append(elapsed)
+                    all_runs.append(elapsed)
                     print(f"    ✅ Run {run+1}: {elapsed:.3f}s")
                 except Exception as e:
                     print(f"    ❌ Errore run {run+1}: {e}")
@@ -109,6 +118,7 @@ class RAGBenchmark:
             'std_response_time': np.std(times),
             'min_response_time': np.min(times),
             'max_response_time': np.max(times),
+            'p95_response_time': float(np.percentile(all_runs, 95)) if all_runs else None,
             'questions_tested': len(questions),
             'failed_runs': sum(1 for t in times if t == float('inf'))
         }
@@ -126,6 +136,13 @@ class RAGBenchmark:
 
         # Carica configurazione
         cfg = load_config(str(config_file))
+        # Se si usa un file legacy per baseline, usa un corpus JSONL separato per non riutilizzare corpus post-ottimizzazioni
+        if "legacy" in str(config_file).lower():
+            try:
+                p = Path(cfg.paths.get('corpus_jsonl', 'data/corpus.jsonl'))
+                cfg.paths['corpus_jsonl'] = str(p.with_name('corpus.baseline.jsonl'))
+            except Exception:
+                pass
 
         # Modifica configurazione se necessario
         if 'reranker_backend' in config_info:
@@ -156,6 +173,39 @@ class RAGBenchmark:
 
                 answer = result.get('answer', '').lower()
 
+                # Metriche aggiuntive
+                source_doc = question_data.get('source_document', '')
+                # Recall@50 sul retriever (o @K se meno di 50 candidati disponibili)
+                try:
+                    candidates = pipe.retriever.search(question) or []
+                except Exception:
+                    candidates = []
+                k_used = min(50, len(candidates))
+                recall_hit = 0
+                if k_used > 0:
+                    titles = [((c.get('metadata') or {}).get('title') or '') for c in candidates[:k_used]]
+                    recall_hit = 1 if any(t == source_doc for t in titles) else 0
+
+                # nDCG@10 sui contesti rerankati/finali
+                contexts = result.get('contexts', []) or []
+                rels = []
+                for c in contexts[:10]:
+                    t = ((c.get('metadata') or {}).get('title') or '')
+                    rels.append(1.0 if t == source_doc else 0.0)
+
+                def _dcg(vals):
+                    s = 0.0
+                    for idx, v in enumerate(vals, start=1):
+                        s += (v / np.log2(idx + 1))
+                    return s
+
+                dcg = _dcg(rels)
+                R = int(sum(rels))
+                ideal = _dcg([1.0] * R + [0.0] * max(0, 10 - R))
+                ndcg_at_10 = (dcg / ideal) if ideal > 0 else 0.0
+
+                timings = result.get('timings', {})
+
                 # Calcola punteggio qualità basato su keywords
                 keyword_score = 0
                 found_keywords = []
@@ -172,10 +222,14 @@ class RAGBenchmark:
                     'question': question,
                     'answer': result.get('answer', ''),
                     'response_time': response_time,
-                    'quality_score': quality_score,
+                    'quality_score': keyword_score / len(expected_keywords) if expected_keywords else 0,
                     'keywords_found': found_keywords,
                     'total_keywords': len(expected_keywords),
-                    'contexts_used': len(result.get('contexts', []))
+                    'contexts_used': len(result.get('contexts', [])),
+                    'ndcg_at_10': float(ndcg_at_10),
+                    'recall_at_50': int(recall_hit),
+                    'retrieval_k_used': int(k_used),
+                    'timings': timings
                 })
 
                 print(f"  ✅ Domanda {i+1}/{total_questions}: {response_time:.3f}s - Score: {quality_score:.2f}")
@@ -201,12 +255,26 @@ class RAGBenchmark:
         # Calcola metriche aggregate
         valid_results = [r for r in results if 'error' not in r]
         avg_quality = np.mean([r['quality_score'] for r in valid_results]) if valid_results else 0
-        avg_time = np.mean([r['response_time'] for r in valid_results if r['response_time'] != float('inf')]) if valid_results else 0
+        valid_times = [r['response_time'] for r in valid_results if r.get('response_time') not in (None, float('inf'))]
+        avg_time = np.mean(valid_times) if valid_times else 0
+        recall_rate = float(np.mean([r.get('recall_at_50', 0) for r in valid_results])) if valid_results else 0.0
+        ndcg_mean = float(np.mean([r.get('ndcg_at_10', 0.0) for r in valid_results])) if valid_results else 0.0
+        p95_total = float(np.percentile(valid_times, 95)) if valid_times else None
+        rerank_vals = []
+        for r in valid_results:
+            tm = (r.get('timings') or {}).get('rerank_ms')
+            if isinstance(tm, (int, float)):
+                rerank_vals.append(float(tm))
+        p95_rerank = float(np.percentile(rerank_vals, 95)) if rerank_vals else None
 
         return {
             'config_name': config_name,
             'avg_quality_score': avg_quality,
             'avg_response_time': avg_time,
+            'ndcg_at_10_mean': ndcg_mean,
+            'recall_at_50_rate': recall_rate,
+            'p95_response_time': p95_total,
+            'p95_rerank_ms': p95_rerank,
             'questions_tested': len(valid_results),
             'failed_questions': len(results) - len(valid_results),
             'detailed_results': results

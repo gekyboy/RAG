@@ -3,6 +3,7 @@ from typing import Dict, List
 import json
 import os
 import re
+import time
 from tqdm import tqdm
 import numpy as np
 
@@ -19,7 +20,8 @@ class RAGPipeline:
         self.cfg = cfg
         # Componenti
         self.embedder = Embedder(cfg.embedding, cfg.ollama)
-        self.vs = VectorStore(cfg.paths["persist_dir"])
+        collection_name = (getattr(self.cfg, "index", {}) or {}).get("collection_name", "docs")
+        self.vs = VectorStore(cfg.paths["persist_dir"], collection_name=collection_name)
         self.retriever = HybridRetriever(
             self.vs,
             self.embedder,
@@ -29,9 +31,25 @@ class RAGPipeline:
             fusion_weights=cfg.retrieval.get("fusion_weights"),
             mmr=cfg.retrieval.get("mmr"),
             score_fusion_mode=cfg.retrieval.get("score_fusion_mode", "weighted"),
+            rrf=cfg.retrieval.get("rrf"),
         )
         self.reranker = Reranker(cfg.reranker, cfg.ollama)
         self.generator = LLMGenerator(cfg.generator, cfg.ollama)
+
+        # Configurable thresholds and feature flags
+        ctx_cfg = getattr(self.cfg, "context", {}) or {}
+        try:
+            self._dedup_jaccard_threshold = float(ctx_cfg.get("dedup_jaccard_threshold", 0.85))
+        except Exception:
+            self._dedup_jaccard_threshold = 0.85
+
+        self._metrics_emit = bool(getattr(self.cfg, "metrics", {}).get("emit_timings", False))
+
+        pc_cfg = (getattr(self.cfg, "ingest", {}) or {}).get("parent_child", {}) or {}
+        self._pc_enabled = bool(pc_cfg.get("enabled", False))
+        self._parent_cache = {}
+        self._parent_cache_ttl_s = 600  # 10 minutes
+        self._parent_cache_max = 512
 
     # -------- FASE 1: Indicizzazione --------
     def index(self):
@@ -44,8 +62,7 @@ class RAGPipeline:
             corpus = build_corpus(
                 self.cfg.paths["pdf_dir"],
                 corpus_path,
-                self.cfg.ingest["chunk_size"],
-                self.cfg.ingest["chunk_overlap"],
+                self.cfg.ingest,
                 use_ocr=use_ocr,
             )
             print(f"[INDEX] Corpus nuovo: {len(corpus)} chunk")
@@ -133,7 +150,7 @@ class RAGPipeline:
 
         selected = []
         selected_sets = []
-        JACCARD_T = 0.85
+        JACCARD_T = float(getattr(self, "_dedup_jaccard_threshold", 0.85))
         for c in filtered:
             tset = _tokens(c.get("text", ""))
             if not tset:
@@ -152,9 +169,76 @@ class RAGPipeline:
             if max_n and len(selected) >= max_n:
                 break
         return selected
+
+    def _expand_parent_children(self, candidates: List[Dict]) -> List[Dict]:
+        groups = {}
+        for c in candidates or []:
+            m = c.get("metadata", {}) or {}
+            doc_id = m.get("doc_id")
+            parent_group = m.get("parent_group")
+            if doc_id is None or parent_group is None:
+                continue
+            key = (str(doc_id), int(parent_group))
+            if key not in groups:
+                groups[key] = {"base": c}
+
+        if not groups:
+            return candidates
+
+        out = []
+        now = time.time()
+        for key, val in groups.items():
+            doc_id, parent_group = key
+            cache_entry = self._parent_cache.get(key)
+            items = None
+            if cache_entry:
+                ts, cached_items = cache_entry
+                if (now - ts) <= self._parent_cache_ttl_s:
+                    items = cached_items
+            if items is None:
+                try:
+                    items = self.vs.fetch_parent_group(doc_id, parent_group, limit=512)
+                except Exception:
+                    items = None
+                # cache
+                self._parent_cache[key] = (now, items or [])
+                if len(self._parent_cache) > self._parent_cache_max:
+                    try:
+                        oldest_key = min(self._parent_cache.items(), key=lambda kv: kv[1][0])[0]
+                        del self._parent_cache[oldest_key]
+                    except Exception:
+                        pass
+
+            parts = [it.get("text", "") for it in (items or [])]
+            if not parts:
+                parts = [val["base"].get("text", "")]
+            parent_text = "\n".join(p for p in parts if p)
+
+            base = val["base"]
+            meta = dict(base.get("metadata", {}) or {})
+            meta["is_parent"] = True
+            meta["child_count"] = len(items or [])
+            parent_rec = {
+                "id": base.get("id"),
+                "text": parent_text,
+                "metadata": meta,
+                "score": base.get("score", base.get("score_rerank", base.get("score_linear", 0.0))),
+                "score_rerank": base.get("score_rerank"),
+            }
+            out.append(parent_rec)
+        return out or candidates
+
     def answer(self, question: str) -> Dict:
+        t0 = time.time()
         cand = self.retriever.search(question)
+        t_retrieval_ms = (time.time() - t0) * 1000.0
         reranked = self.reranker.rerank(question, cand, top_k=self.cfg.reranker["top_k"])
+        if getattr(self, "_pc_enabled", False):
+            try:
+                reranked = self._expand_parent_children(reranked)
+            except Exception:
+                pass
+        t_rerank_ms = getattr(self.reranker, "_last_elapsed_ms", 0.0)
         ctx_cfg = getattr(self.cfg, "context", {}) or {}
         thr = float(ctx_cfg.get("min_relevance_threshold", 0.0))
         dedup = bool(ctx_cfg.get("deduplicate", True))
@@ -166,11 +250,22 @@ class RAGPipeline:
                 max_ctx = len(reranked)
         selected = self._filter_and_select_contexts(reranked, thr, dedup, max_ctx)
         answer = self.generator.generate(question, selected)
-        return {"answer": answer, "contexts": selected}
+        result = {"answer": answer, "contexts": selected}
+        if getattr(self, "_metrics_emit", False):
+            result["timings"] = {
+                "retrieval_ms": t_retrieval_ms,
+                "rerank_ms": t_rerank_ms,
+            }
+        return result
 
     def answer_stream(self, question: str, chat_history=None):
         cand = self.retriever.search(question)
         reranked = self.reranker.rerank(question, cand, top_k=self.cfg.reranker["top_k"])
+        if getattr(self, "_pc_enabled", False):
+            try:
+                reranked = self._expand_parent_children(reranked)
+            except Exception:
+                pass
         ctx_cfg = getattr(self.cfg, "context", {}) or {}
         thr = float(ctx_cfg.get("min_relevance_threshold", 0.0))
         dedup = bool(ctx_cfg.get("deduplicate", True))

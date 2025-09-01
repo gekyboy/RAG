@@ -16,6 +16,7 @@ class AppConfig:
     ollama: Dict[str, Any] = field(default_factory=dict)
     index: Dict[str, Any] = field(default_factory=dict)
     context: Dict[str, Any] = field(default_factory=dict)
+    metrics: Dict[str, Any] = field(default_factory=dict)
     # Qualsiasi altra chiave non prevista finisce qui
     extras: Dict[str, Any] = field(default_factory=dict)
 
@@ -73,7 +74,7 @@ def load_config(path: str = "fast") -> AppConfig:
     # chiavi “note” con default vuoti se mancanti
     known_keys = [
         "paths", "ingest", "embedding", "retrieval",
-        "reranker", "generator", "logging", "ollama", "index", "context"
+        "reranker", "generator", "logging", "ollama", "index", "context", "metrics"
     ]
     cfg = {k: data.get(k, {}) for k in known_keys}
     extras = {k: v for k, v in data.items() if k not in known_keys}
@@ -82,6 +83,16 @@ def load_config(path: str = "fast") -> AppConfig:
     # retrieval
     retrieval = cfg.get("retrieval") or {}
     retrieval.setdefault("score_fusion_mode", "weighted")
+    # RRF config (feature flag, disabled by default)
+    rrf = retrieval.get("rrf")
+    if not isinstance(rrf, dict):
+        rrf = {}
+    rrf["use_rrf"] = bool(rrf.get("use_rrf", False))
+    try:
+        rrf["k"] = int(rrf.get("k", 60))
+    except Exception:
+        rrf["k"] = 60
+    retrieval["rrf"] = rrf
     # reranker.mix_with_retrieval
     reranker = cfg.get("reranker") or {}
     mix = reranker.get("mix_with_retrieval")
@@ -93,6 +104,8 @@ def load_config(path: str = "fast") -> AppConfig:
     except Exception:
         mix["alpha"] = 0.5
     reranker["mix_with_retrieval"] = mix
+    # Final sort only (feature flag)
+    reranker["final_sort_only"] = bool(reranker.get("final_sort_only", False))
     cfg["reranker"] = reranker
     # generator.citation_style
     generator = cfg.get("generator") or {}
@@ -108,6 +121,12 @@ def load_config(path: str = "fast") -> AppConfig:
         context["min_relevance_threshold"] = 0.0
     # boolean deduplicate
     context["deduplicate"] = bool(context.get("deduplicate", True))
+    # Jaccard dedup threshold [0,1]
+    try:
+        jt = float(context.get("dedup_jaccard_threshold", 0.85))
+        context["dedup_jaccard_threshold"] = max(0.0, min(1.0, jt))
+    except Exception:
+        context["dedup_jaccard_threshold"] = 0.85
     # max_contexts opzionale (None -> fallback in pipeline)
     if "max_contexts" in context:
         try:
@@ -118,6 +137,20 @@ def load_config(path: str = "fast") -> AppConfig:
         context["max_contexts"] = None
     cfg["context"] = context
     cfg["retrieval"] = retrieval
+
+    # ingest: parent_child feature flag
+    ingest = cfg.get("ingest") or {}
+    pc = ingest.get("parent_child")
+    if not isinstance(pc, dict):
+        pc = {}
+    pc["enabled"] = bool(pc.get("enabled", False))
+    ingest["parent_child"] = pc
+    cfg["ingest"] = ingest
+
+    # metrics: emit_timings flag
+    metrics = cfg.get("metrics") or {}
+    metrics["emit_timings"] = bool(metrics.get("emit_timings", False))
+    cfg["metrics"] = metrics
 
     # --- Normalize important paths relative to repository root (CWD-agnostic) ---
     base_rag = Path(__file__).resolve().parent.parent  # .../rag_local
@@ -153,5 +186,6 @@ def load_config(path: str = "fast") -> AppConfig:
         ollama=cfg.get("ollama", {}),
         index=cfg.get("index", {}),
         context=cfg.get("context", {}),
+        metrics=cfg.get("metrics", {}),
         extras=extras,
     )

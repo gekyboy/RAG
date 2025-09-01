@@ -284,3 +284,48 @@ sitecustomize.py
 
 # File di configurazione vecchi
 old_config.yaml
+node_modules
+
+# ===== Monorepo JS/TS (Next.js & workspace) =====
+# Build outputs / caches
+.next/
+apps/**/.next/
+apps/**/out/
+.turbo/
+.vercel/
+*.tsbuildinfo
+.eslintcache
+
+# Node package manager logs / stores
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store
+
+# Subpackage lockfiles (root uses pnpm-lock.yaml)
+apps/**/package-lock.json
+apps/**/yarn.lock
+
+# TypeScript build outputs
+packages/**/dist/
+dist/
+
+# Environment files in subapps
+apps/ui/.env*
+apps/server/.env*
+
+# ===== Server runtime dirs =====
+staging/
+# logs/ already ignored above, kept here for clarity
+
+# ===== RAG local caches/data =====
+rag_local/data/chroma/
+rag_local/.cache/
+
+# ===== Benchmark artifacts =====
+benchmark/results/
+benchmark/data/**/chroma/
+
+# ===== Local temp helpers =====
+tmp_*.txt

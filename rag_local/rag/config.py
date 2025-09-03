@@ -37,6 +37,10 @@ def load_config(path: str = "fast") -> AppConfig:
             return "config.fast.yaml"
         if sl == "quality":
             return "config.quality.yaml"
+        if sl == "quality.custom":
+            return "config.quality.custom.yaml"
+        if sl == "fast.plus":
+            return "config.fast.plus.yaml"
         return str(s)
 
     path_str = _alias_to_filename(path)

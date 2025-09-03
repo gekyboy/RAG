@@ -13,7 +13,7 @@ if not exist ".venv\Scripts\activate.bat" (
   echo   .\.venv\Scripts\activate
   echo   pip install -r apps\server\requirements.txt
 ) else (
-  start "RAG Server (Mock)" cmd /k "call .venv\Scripts\activate.bat && set DEV_MODE_MOCKS=1 && set ENABLE_UPLOADS_PLACEHOLDER=1 && set ENABLE_LOCAL_TELEMETRY=0 && set CORS_ORIGINS=http://localhost:3000 && python -m uvicorn apps.server.main:app --host 127.0.0.1 --port 8000 --reload"
+  start "RAG Server (Mock)" cmd /k "call .venv\Scripts\activate.bat && set DEV_MODE_MOCKS=1 && set DEBUG_SSE_LOG=1 && set ENABLE_UPLOADS_PLACEHOLDER=1 && set ENABLE_LOCAL_TELEMETRY=0 && set CORS_ORIGINS=http://localhost:3000 && python -m uvicorn apps.server.main:app --host 127.0.0.1 --port 8000 --reload"
 )
 
 REM Avvia UI in una nuova finestra (porta 3000 di default)

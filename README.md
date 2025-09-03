@@ -1,143 +1,220 @@
-# RAG Local Monorepo (FastAPI + Next.js)
+# RAG Local Monorepo (FastAPI + RAG + Next.js)
 
-Local-only Retrieval Augmented Generation GUI and API.  
-Monorepo con FastAPI (SSE, uploads, telemetria locale) e Next.js 14 (App Router, TypeScript, Tailwind).
+Suite locale per Retrieval-Augmented Generation con API FastAPI, pipeline RAG locale e UI Next.js 14.
+Questa revisione introduce una suite di test e benchmark “future‑proof”, runner unificati, strumentazione metrica estesa e changelog machine‑parsable.
 
-Sicurezza:
+Sicurezza e policy:
 - Server bind su 127.0.0.1
-- CORS ristretto a http://localhost:3000
-- Nessuna telemetria remota; opzionale telemetria locale (JSONL) solo se abilitata
+- CORS ristretto (default http://localhost:3000)
+- Nessuna telemetria remota; telemetria locale opzionale
+- Policy benchmark: non accettare regressioni >20% speed / >5% quality
 
-## Struttura
+## Struttura del progetto
 
 ```
 apps/
-  server/         FastAPI (SSE / uploads / local telemetry)
-  ui/             Next.js 14 (App Router, TS, Tailwind)
+  server/                   FastAPI (SSE / uploads / local telemetry)
+  ui/                       Next.js 14 (App Router, TS, Tailwind)
 packages/
-  shared/         TS types (OpenAPI-generated + SSE helpers)
-benchmark/        Smoke/benchmark scripts e risultati
-rag_local/        Pipeline RAG locale (retriever, reranker, generator,…)
-data/             Dati locali (PDFs, vector DB)
+  shared/                   Tipi TS (OpenAPI-generated + SSE helpers)
+benchmark/
+  suite/                    Nuova suite benchmark unificata (runner/metrics/report/cli)
+  results/                  Output JSON e report (ab_report.md, decision_*.txt, *.json)
+  test_data/                Dataset di test (questions JSON)
+  run_all.bat               Runner unificato benchmark (Windows)
+rag_local/
+  rag/                      Pipeline RAG locale (retriever, reranker, generator, …)
+  config.fast.yaml          Profilo FAST (senza reranker)
+  config.quality.yaml       Profilo QUALITY (con/ senza reranker secondo config)
+scripts/
+  run_all_tests.py          Runner unificato test (Python + UI E2E)
+  add_changelog.py          Append a CHANGELOG.md e changes/CHANGELOG.ndjson
+tests/
+  python/                   conftest e fixture
+  server/                   test FastAPI (health/config)
+  rag/                      test pipeline (index/answer/metrics)
+  results/                  Output test (pytest-junit.xml, coverage.xml, e2e/)
 ```
 
-## Requisiti (high level)
+Nota: directory/strumenti legacy dei benchmark precedenti sono stati rimossi. Usare esclusivamente la nuova suite in `benchmark/suite` e il runner `benchmark/run_all.bat`.
+
+## Requisiti
 
 - Windows 11 (testato), oppure macOS/Linux
-- Python 3.10+ (consigliato 3.11) + pip
-- Node.js ≥ 18 (testato con Node 22) + npm
+- Python 3.11 (consigliato) + pip
+- Node.js ≥ 18 (testato anche con Node 22)
+- pnpm (consigliato) o npm
 - Git
-- Spazio disco sufficiente per i modelli in `rag_local/models/` in modalità Real RAG
+- Spazio disco per modelli locali in `rag_local/models/` per modalità Real RAG
+- Ollama in esecuzione con i modelli richiesti (es. bge-m3, llama3.1:8b-instruct-q4_k_m)
 
-Per il dettaglio completo e suggerimenti hardware/porte/ambiente, vedere REQUIREMENTS.md.
+Per dettagli completi e suggerimenti hardware/porte/ambiente: REQUIREMENTS.md.
 
-## Setup rapido
+## Setup
 
-1) Creazione venv e dipendenze Server (da root)
+1) Ambiente Python
 ```
 python -m venv .venv
 .\.venv\Scripts\activate
+pip install --upgrade pip
 pip install -r apps\server\requirements.txt
+REM Oppure installa tutto (server+pipeline+test):
+pip install -r requirements-full.txt
 ```
 
-2) Dipendenze UI (prima esecuzione)
+2) Ambiente UI (consigliato pnpm)
 ```
-set "PATH=C:\Program Files\nodejs;%APPDATA%\npm;%PATH%"
-cd apps\ui
+pnpm -C apps/ui install
+pnpm -C apps/ui exec playwright install
+```
+
+Se usi npm:
+```
+cd apps/ui
 npm install
+npx playwright install
 ```
 
 ## Avvio (script pronti)
-
-Nella root trovi due script .bat che aprono due finestre (server + UI):
 
 - Demo / Mock Mode
   ```
   avvia_demo_mode.bat
   ```
-  Server con `DEV_MODE_MOCKS=1`, uploads placeholder abilitati, UI su http://localhost:3000.
-  Mock SSE: selettore scenario (ok/with_sources/controlled_error) visibile in UI.
+  Server con `DEV_MODE_MOCKS=1`, uploads placeholder, UI http://localhost:3000.
+  In UI è visibile lo switch scenario SSE (ok/with_sources/controlled_error).
 
 - Real RAG Mode
   ```
   avvia_rag_mode.bat
   ```
-  Server con `DEV_MODE_MOCKS=0`: usa la pipeline reale in `rag_local/` (config in `rag_local/config.fast.yaml` o `rag_local/config.quality.yaml`).
-  Nota: assicurati di avere i modelli e gli indici locali dove la config li cerca (vedi `rag_local/Readme.md`).
+  Server con `DEV_MODE_MOCKS=0`: usa la pipeline reale in `rag_local/` (config FAST/QUALITY).  
+  Verifica modelli/indici locali (vedi `rag_local/Readme.md`).
 
-Porta UI alternativa: se 3000 è occupata
-- Lancia manualmente nella finestra UI: `npm run dev -- -p 3001`
-- Avvia il server con `CORS_ORIGINS=http://localhost:3000,http://localhost:3001`
-
-## Endpoints principali
-
-- GET `/api/health`
-- GET `/api/config` (flag per UI)
-- POST `/api/chat/stream` (SSE: events: sources, token, final, error, done)
-- POST `/api/uploads/stage` (PDF-only; ≤ 25MB/file; ≤ 10 files/request; salva in ./staging)
-- POST `/api/telemetry/local` (solo se abilitato)
-
-## UI: funzionalità
-
-- Chat in streaming SSE
-  - Toggle “Mostra streaming token” (Settings)
-    - ON: mostra i token in streaming
-    - OFF: mostra indicatore compatto con TTFT/tokens/tokens/sec + risultato finale
-  - Scorciatoie: Enter invia, Esc interrompe, Ctrl+/ apre Settings
-- Sources: solo riferimenti (titolo/file + pagina + confidenza), non viene mostrato il testo
-- Upload PDFs: drag&drop → POST `/api/uploads/stage` (placeholder controllato dal flag)
-- Tema dark/light con persistenza e pre-hydration script per evitare FOUC
+Porta alternativa UI: usare `-- -p 3001` e aggiornare `CORS_ORIGINS` lato server.
 
 ## Variabili d’ambiente (server)
 
 - HOST (default 127.0.0.1), PORT (default 8000)
 - CORS_ORIGINS (default http://localhost:3000)
-- DEV_MODE_MOCKS=0|1 (mock SSE fixtures)
-- ENABLE_LOCAL_TELEMETRY=0|1 (JSONL in ./logs; disabilitato di default)
-- ENABLE_UPLOADS_PLACEHOLDER=0|1 (abilita `uploads/stage`)
+- DEV_MODE_MOCKS=0|1 (fixture SSE)
+- ENABLE_LOCAL_TELEMETRY=0|1 (JSONL in ./logs; off di default)
+- ENABLE_UPLOADS_PLACEHOLDER=0|1
 - PROFILE_SWITCH=0|1, ENABLE_SOURCES_PANEL=0|1, ENABLE_CONV_SIDEBAR=0|1
-- UPLOADS_MAX_FILES (default 10), UPLOADS_MAX_PDF_SIZE_MB (default 25)
+- UPLOADS_MAX_FILES, UPLOADS_MAX_PDF_SIZE_MB (MB)
 - STAGING_DIR (default ./staging), LOGS_DIR (default ./logs)
-- DEBUG_SSE_LOG=0|1 (logga in console gli eventi SSE in modalità Real)
+- DEBUG_SSE_LOG=0|1 (log eventi SSE)
 
-UI
+UI:
 - NEXT_PUBLIC_API_BASE (default http://127.0.0.1:8000/api)
 
-## Tipi OpenAPI condivisi (packages/shared)
+## Test unificati
 
-Rigenera i tipi TS da OpenAPI del server:
+Runner unificato (Windows):
 ```
-set "PATH=C:\Program Files\nodejs;%APPDATA%\npm;%PATH%"
-cd packages\shared
-npm install
-npm run generate:openapi
+run_tests.bat
 ```
 
-Output: `packages/shared/src/generated/openapi.ts`
-
-## Test SSE rapido (curl)
-
-CMD (Windows):
+Esempi mirati:
 ```
-curl -N -H "Accept: text/event-stream" -H "Content-Type: application/json" ^
-  -d "{\"message\":\"hello\",\"profile\":\"FAST\"}" ^
-  http://127.0.0.1:8000/api/chat/stream
+run_tests.bat --py-only
+run_tests.bat --ui-only --ui-grep "Smoke"
+run_tests.bat --py-path tests\server\test_health.py
+run_tests.bat --ui-spec e2e\smoke.spec.ts
 ```
 
-PowerShell:
+Sotto il cofano:
+- Python (pytest): test unit/integration per server e pipeline RAG; fixture httpx AsyncClient.
+- UI E2E (Playwright): smoke test su Next.js con avvio automatico (webServer).  
+  - Reporter: list + junit + html  
+  - Output E2E: `tests/results/e2e/` (junit.xml, html/, artifacts/)
+
+Output test:
+- PyTest: `tests/results/pytest-junit.xml`, `tests/results/coverage.xml`
+- E2E: `tests/results/e2e/…`
+
+## Benchmark unificati
+
+Nuova suite `benchmark/suite` con metriche estese:
+- Speed: avg/median/std/min/max/p95 response time
+- Generation: TTFT (ms), tokens/sec, prompt/completion tokens
+- Reranker: rerank_ms_p95
+- Sistema: CPU%, RAM (MB), GPU% (se `pynvml` disponibile)
+- Quality: lexical score baseline (keyword coverage); estendibile per nDCG/Recall
+
+Runner Windows:
 ```
-curl -N -H 'Accept: text/event-stream' -H 'Content-Type: application/json' `
-  -d '{\"message\":\"hello\",\"profile\":\"FAST\"}' `
-  http://127.0.0.1:8000/api/chat/stream
+benchmark\run_all.bat
 ```
+Cosa fa:
+1) (Se necessario) Indicizza corpus (profilo FAST); salta se esiste un persist già pronto (es. `data/chroma_new`)
+2) Esegue QUALITY baseline (legacy) e post (current)
+3) (Opzionale info) Esegue qualità FAST legacy/post
+4) Genera A/B report e decisioni
+
+Output benchmark:
+- Directory: `benchmark/results/`
+- File:  
+  - `baseline_quality.json`, `post_quality.json`  
+  - `baseline_fast.json`, `post_fast.json`  
+  - `ab_report.md`, `decision_quality.txt`, `decision_fast.txt`
+
+CLI diretta:
+```
+python -m benchmark.suite.cli speed   --results-dir benchmark\results --profile fast_no_rerank --runs 3
+python -m benchmark.suite.cli quality --results-dir benchmark\results --profile quality_full
+python -m benchmark.suite.cli full    --results-dir benchmark\results --profiles fast_no_rerank quality_full --runs 3
+```
+
+## Strumentazione metrica (pipeline RAG)
+
+Abilitata da `cfg.metrics.emit_timings = true`:
+- `rag_local/rag/generator.py`: 
+  - streaming: `ttft_ms`, `tokens_emitted`, `tokens_per_sec`, `prompt_tokens`, `completion_tokens`; durate Ollama convertite in ms se disponibili
+  - non-stream: `tokens_per_sec`, `prompt/completion tokens`, tempi totali
+- `rag_local/rag/pipeline.py`:
+  - `answer()` e `answer_stream()` aggregano `retrieval_ms`, `rerank_ms` e i campi del generatore in `result["timings"]` e `result["counters"]`
+
+Compatibilità: nessuna rottura di firma pubblica, arricchimento condizionale.
+
+## Legacy/Compatibilità
+
+Gli script e le configurazioni benchmark legacy sono stati rimossi perché obsoleti.
+Mantenere solo:
+- `benchmark/suite/*`
+- `benchmark/run_all.bat`
+- `benchmark/results/*`
+- `benchmark/test_data/*`
+
+## Changelog machine‑parsable
+
+- File umani: `CHANGELOG.md` (front‑matter YAML + sezioni in ordine decrescente)
+- File per agenti: `changes/CHANGELOG.ndjson` (una riga JSON per entry)
+- Append via script:
+```
+python scripts\add_changelog.py --summary "Runner test/benchmark unificati, output instradati, E2E artifacts, gen_reports" ^
+  --files "scripts/run_all_tests.py,apps/ui/e2e/playwright.config.ts,benchmark/run_all.bat,benchmark/suite/gen_reports.py,benchmark/suite/runner.py,README.md" ^
+  --tags "tests,benchmarks,metrics,docs" ^
+  --components "server,ui,rag,bench"
+```
+
+## Endpoints principali
+
+- GET `/api/health`
+- GET `/api/config`
+- POST `/api/chat/stream` (SSE: events: sources, token, final, error, done)
+- POST `/api/uploads/stage` (PDF-only; ≤25MB/file; ≤10 file)
+- POST `/api/telemetry/local` (se abilitata)
 
 ## Troubleshooting
 
-- UI non parte (porta 3000 occupata): usare 3001 e aggiungere la porta a CORS_ORIGINS.
-- Real RAG “non stampa nulla”: controlla la finestra server per `SSE -> ...`. In caso di errore pipeline: `Pipeline init failed: ...` → verificare modelli/percorsi/indici in `rag_local/`.
-- PATH Node: assicurarsi `C:\Program Files\nodejs` nel PATH o usare gli script .bat.
-- OpenAPI types: assicurarsi che il server sia avviato (serve `/api/openapi.json`).
+- UI 3000 occupata → usare 3001 e aggiornare `CORS_ORIGINS`.
+- Real RAG non parte → controlla log server: messaggio `Pipeline init failed: ...` e revisione modelli/percorsi.
+- Playwright non trova i browser → `pnpm -C apps/ui exec playwright install` (o `npx playwright install` se usi npm).
+- PyTest non trovato → assicurarsi di essere nella venv `.venv` e che `pytest` sia installato (vedi requirements).
+- Chroma warnings di telemetria (capture() …): innocui; risultati scritti normalmente.
 
-## Policy benchmark/smoke
+## Note
 
-Il progetto include script in `benchmark/` per smoke/benchmark; per policy nessuna regressione >20% speed / >5% quality. In caso, rollback e iterazione.
+- Target OS: Windows 11 (priorità); runner Python cross‑platform quando possibile.
+- Migliorie future: estendere quality con nDCG/Recall calcolati su giudizi; integrazione CI.

@@ -2,6 +2,7 @@
 import requests, json, hashlib, time
 from typing import List, Dict, Generator, Optional
 import threading
+from .tokenizer import get_tokenizer
 
 def _format_citation(meta: Dict, style: str) -> str:
     title = meta.get("title") or meta.get("source") or meta.get("file") or "sorgente"
@@ -68,6 +69,11 @@ class LLMGenerator:
         if self._fast_mode:
             # In fast mode, riduci max_tokens per risposte più veloci
             self.max_tokens = min(self.max_tokens, 150)
+
+        # Tokenizer and last metrics (for pipeline propagation)
+        self._tok = None
+        self._last_timings: Dict[str, Optional[float]] = {}
+        self._last_counters: Dict[str, Optional[float]] = {}
 
     def _get_cache_key(self, prompt: str) -> str:
         """Genera chiave cache basata su prompt e parametri (hash su prompt completo per evitare collisioni)."""
@@ -138,6 +144,28 @@ Contesto (usa citazioni stile: {self.citation_style}; indica l'indice [i] delle 
 [assistente]
 """
 
+    # -------- Helpers: tokenizer and metrics --------
+    def _ensure_tokenizer(self):
+        if self._tok is None:
+            try:
+                self._tok = get_tokenizer()
+            except Exception:
+                self._tok = None
+
+    def _count_tokens(self, text: str) -> int:
+        if not text:
+            return 0
+        try:
+            if self._tok is None:
+                self._ensure_tokenizer()
+            if self._tok:
+                return int(self._tok.count(text))  # type: ignore[attr-defined]
+        except Exception:
+            pass
+        # Heuristic fallback ~4 chars per token
+        n = len(text)
+        return (n // 4) + (1 if (n % 4) else 0)
+
     # -------- Modalità non-stream (compat) --------
     def generate(self, question: str, context_chunks: List[Dict], chat_history: List[Dict] | None = None) -> str:
         prompt = self._build_prompt(question, context_chunks, chat_history)
@@ -147,12 +175,49 @@ Contesto (usa citazioni stile: {self.citation_style}; indica l'indice [i] delle 
         if cached:
             return cached
 
+        t0 = time.time()
         payload = self._payload(prompt, stream=False)
 
         # Usa sessione persistente per connection pooling
         r = self._session.post(self.ollama_url, json=payload, timeout=self.timeout)
         r.raise_for_status()
-        response = r.json().get("response", "").strip()
+        obj = r.json()
+        response = (obj.get("response", "") or "").strip()
+
+        # Compute metrics (non-stream): tokens and elapsed time; include Ollama usage if present
+        elapsed_s = max(0.0, time.time() - t0)
+        completion_tokens = obj.get("eval_count")
+        prompt_tokens = obj.get("prompt_eval_count")
+        if completion_tokens is None:
+            completion_tokens = self._count_tokens(response)
+        tokens_per_sec = None
+        try:
+            if elapsed_s > 0 and completion_tokens is not None:
+                tokens_per_sec = float(completion_tokens) / float(elapsed_s)
+        except Exception:
+            tokens_per_sec = None
+
+        # Convert Ollama durations (ns) to ms if present
+        def ns_to_ms(v):
+            try:
+                return float(v) / 1_000_000.0
+            except Exception:
+                return None
+
+        self._last_timings = {
+            "ttft_ms": None,  # not applicable in non-stream path
+            "gen_elapsed_ms": elapsed_s * 1000.0,
+            "total_duration_ms": ns_to_ms(obj.get("total_duration")),
+            "load_duration_ms": ns_to_ms(obj.get("load_duration")),
+            "eval_duration_ms": ns_to_ms(obj.get("eval_duration")),
+            "prompt_eval_duration_ms": ns_to_ms(obj.get("prompt_eval_duration")),
+        }
+        self._last_counters = {
+            "tokens_emitted": float(completion_tokens) if completion_tokens is not None else None,
+            "tokens_per_sec": tokens_per_sec,
+            "prompt_tokens": float(prompt_tokens) if prompt_tokens is not None else None,
+            "completion_tokens": float(completion_tokens) if completion_tokens is not None else None,
+        }
 
         # Salva in cache
         self._cache_response(prompt, response)
@@ -165,13 +230,24 @@ Contesto (usa citazioni stile: {self.citation_style}; indica l'indice [i] delle 
         # Controlla cache per streaming (se disponibile, restituisci come singolo chunk)
         cached = self._get_cached_response(prompt)
         if cached:
+            # Metrics for cached path (no network)
+            self._last_timings = {"ttft_ms": 0.0, "gen_elapsed_ms": 0.0}
+            self._last_counters = {
+                "tokens_emitted": float(self._count_tokens(cached)),
+                "tokens_per_sec": None,
+                "prompt_tokens": None,
+                "completion_tokens": float(self._count_tokens(cached)),
+            }
             yield cached
             return
 
         payload = self._payload(prompt, stream=True)
 
         # Buffer per accumulare risposta completa per caching
-        full_response = []
+        full_response: List[str] = []
+        t0 = time.time()
+        t_first: Optional[float] = None
+        last_obj: Optional[Dict] = None
 
         with self._session.post(self.ollama_url, json=payload, timeout=self.timeout, stream=True) as r:
             r.raise_for_status()
@@ -180,15 +256,60 @@ Contesto (usa citazioni stile: {self.citation_style}; indica l'indice [i] delle 
                     continue
                 try:
                     obj = json.loads(line)
+                    last_obj = obj
                     chunk = obj.get("response", "")
                     if chunk:
+                        if t_first is None:
+                            t_first = time.time()
                         full_response.append(chunk)
                         yield chunk
                     if obj.get("done", False):
-                        # Salva risposta completa in cache
-                        complete_response = "".join(full_response)
-                        self._cache_response(prompt, complete_response)
                         break
                 except json.JSONDecodeError:
                     # Alcune build inviano keep-alive non JSON: ignora
                     continue
+
+        # After stream completed, compute metrics and cache
+        complete_response = "".join(full_response)
+        self._cache_response(prompt, complete_response)
+
+        elapsed_s = max(0.0, time.time() - t0)
+        ttft_ms = (t_first - t0) * 1000.0 if t_first is not None else None
+        completion_tokens = None
+        prompt_tokens = None
+        # Pull usage if provided by Ollama
+        if isinstance(last_obj, dict):
+            completion_tokens = last_obj.get("eval_count")
+            prompt_tokens = last_obj.get("prompt_eval_count")
+
+        # Fallback to tokenizer counts if usage missing
+        if completion_tokens is None:
+            completion_tokens = self._count_tokens(complete_response)
+
+        tokens_per_sec = None
+        try:
+            if elapsed_s > 0 and completion_tokens is not None:
+                tokens_per_sec = float(completion_tokens) / float(elapsed_s)
+        except Exception:
+            tokens_per_sec = None
+
+        def ns_to_ms(v):
+            try:
+                return float(v) / 1_000_000.0
+            except Exception:
+                return None
+
+        self._last_timings = {
+            "ttft_ms": ttft_ms,
+            "gen_elapsed_ms": elapsed_s * 1000.0,
+            "total_duration_ms": ns_to_ms(last_obj.get("total_duration")) if isinstance(last_obj, dict) else None,
+            "load_duration_ms": ns_to_ms(last_obj.get("load_duration")) if isinstance(last_obj, dict) else None,
+            "eval_duration_ms": ns_to_ms(last_obj.get("eval_duration")) if isinstance(last_obj, dict) else None,
+            "prompt_eval_duration_ms": ns_to_ms(last_obj.get("prompt_eval_duration")) if isinstance(last_obj, dict) else None,
+        }
+        self._last_counters = {
+            "tokens_emitted": float(completion_tokens) if completion_tokens is not None else None,
+            "tokens_per_sec": tokens_per_sec,
+            "prompt_tokens": float(prompt_tokens) if prompt_tokens is not None else None,
+            "completion_tokens": float(completion_tokens) if completion_tokens is not None else None,
+        }

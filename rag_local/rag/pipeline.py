@@ -252,20 +252,33 @@ class RAGPipeline:
         answer = self.generator.generate(question, selected)
         result = {"answer": answer, "contexts": selected}
         if getattr(self, "_metrics_emit", False):
-            result["timings"] = {
+            timings = {
                 "retrieval_ms": t_retrieval_ms,
                 "rerank_ms": t_rerank_ms,
             }
+            gen_t = getattr(self.generator, "_last_timings", None)
+            if isinstance(gen_t, dict) and gen_t:
+                try:
+                    timings.update(gen_t)
+                except Exception:
+                    pass
+            result["timings"] = timings
+            gen_c = getattr(self.generator, "_last_counters", None)
+            if isinstance(gen_c, dict) and gen_c:
+                result["counters"] = gen_c
         return result
 
     def answer_stream(self, question: str, chat_history=None):
+        t0 = time.time()
         cand = self.retriever.search(question)
+        t_retrieval_ms = (time.time() - t0) * 1000.0
         reranked = self.reranker.rerank(question, cand, top_k=self.cfg.reranker["top_k"])
         if getattr(self, "_pc_enabled", False):
             try:
                 reranked = self._expand_parent_children(reranked)
             except Exception:
                 pass
+        t_rerank_ms = getattr(self.reranker, "_last_elapsed_ms", 0.0)
         ctx_cfg = getattr(self.cfg, "context", {}) or {}
         thr = float(ctx_cfg.get("min_relevance_threshold", 0.0))
         dedup = bool(ctx_cfg.get("deduplicate", True))
@@ -276,7 +289,26 @@ class RAGPipeline:
             except Exception:
                 max_ctx = len(reranked)
         selected = self._filter_and_select_contexts(reranked, thr, dedup, max_ctx)
-        return self.generator.generate_stream(question, selected, chat_history=chat_history or [])
+
+        base_gen = self.generator.generate_stream(question, selected, chat_history=chat_history or [])
+
+        if not getattr(self, "_metrics_emit", False):
+            return base_gen
+
+        def _wrapped():
+            for chunk in base_gen:
+                yield chunk
+            # After stream finishes, consolidate timings/counters on pipeline for optional consumers
+            try:
+                gen_t = getattr(self.generator, "_last_timings", None)
+                gen_c = getattr(self.generator, "_last_counters", None)
+                self._last_timings = {"retrieval_ms": t_retrieval_ms, "rerank_ms": t_rerank_ms}
+                if isinstance(gen_t, dict) and gen_t:
+                    self._last_timings.update(gen_t)
+                self._last_counters = gen_c if isinstance(gen_c, dict) else None
+            except Exception:
+                pass
+        return _wrapped()
 
     # -------- Gestione memoria --------
     def clear_caches(self):

@@ -1,0 +1,44 @@
+# Unified benchmark suite superset configs
+# This file complements benchmark/configs/benchmark_configs.yaml with a higher-level
+# definition of profiles and default run parameters for the new suite.
+
+version: v1
+
+defaults:
+  speed_runs: 3
+  dataset_version: v1
+  metrics:
+    ttft: true
+    tokens_sec: true
+    ndcg: false
+    recall: false
+    rerank_p95: true
+    gpu: true
+    cpu_mem: true
+
+profiles:
+  # New profiles (mapped internally to rag_local config aliases/paths)
+  fast_no_rerank:
+    description: "FAST profile without reranker (throughput-focused)"
+    alias: fast
+  quality_full:
+    description: "QUALITY profile with reranker (accuracy-focused)"
+    alias: quality
+
+  # Legacy baselines (kept for comparisons)
+  fast_legacy:
+    description: "Legacy FAST profile (baseline)"
+    path: rag_local/config.fast.legacy.yaml
+  quality_legacy:
+    description: "Legacy QUALITY profile (baseline)"
+    path: rag_local/config.quality.legacy.yaml
+
+sets:
+  # Typical A/B comparison comparing legacy baselines vs current profiles
+  baseline_vs_post:
+    baseline:
+      - fast_legacy
+      - quality_legacy
+    post:
+      - fast_no_rerank
+      - quality_full

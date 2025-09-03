@@ -127,6 +127,18 @@ async def _sse_from_pipeline(req: ChatRequest) -> AsyncGenerator[Dict[str, Any],
             max_ctx = len(reranked)
     selected = pipe._filter_and_select_contexts(reranked, thr, dedup, max_ctx)  # type: ignore[attr-defined]
 
+    # Detailed debug of selected contexts
+    if DEBUG_SSE:
+        for idx, c in enumerate(selected):
+            m = c.get("metadata", {}) or {}
+            try:
+                score = c.get("score") or c.get("score_rerank") or c.get("score_linear")
+                title = m.get("title") or m.get("source") or m.get("file")
+                page = m.get("page")
+                print(f"SSE -> ctx {idx}: score={score:.4f}, title={title}, page={page}")
+            except Exception:
+                print(f"SSE -> ctx {idx}: (impossibile leggere score/titolo/pagina)")
+
     # Emit sources event early (TTFT target: first event <= 2s by design)
     sources_payload = json.dumps({"sources": _serialize_sources(selected)})
     if DEBUG_SSE:
@@ -161,9 +173,20 @@ async def _sse_from_pipeline(req: ChatRequest) -> AsyncGenerator[Dict[str, Any],
 
     final_text = "".join(acc)
     if DEBUG_SSE:
+        preview_final = (final_text[:120] + "…") if len(final_text) > 120 else final_text
+        print("SSE -> final_text_preview", preview_final)
+    # Emit debug event before final
+    debug_payload = json.dumps({
+        "question": q,
+        "answer": final_text,
+        "sources": _serialize_sources(selected)
+    })
+    if DEBUG_SSE:
         preview = (final_text[:120] + "…") if len(final_text) > 120 else final_text
+        print("SSE -> debug", json.loads(debug_payload))  # print as dict for better readability
         print("SSE -> final", preview)
         print("SSE -> done ok=True")
+    yield {"event": "debug", "data": debug_payload}
     yield {"event": "final", "data": json.dumps({"text": final_text})}
     yield {"event": "done", "data": json.dumps({"ok": True})}
 
@@ -180,7 +203,7 @@ async def chat_stream(body: ChatRequest, request: Request) -> EventSourceRespons
     """
     if settings.dev_mode_mocks:
         scenario = (body.scenario or "").strip().lower()
-        if scenario not in ("ok", "with_sources", "controlled_error"):
+        if scenario not in ("ok", "with_sources", "controlled_error", "with_debug"):
             # default mock
             scenario = "ok"
         fp = _fixture_path(scenario)

@@ -1,0 +1,1195 @@
+[
+  {
+    "question": "Qual è la procedura per l’emissione, la revisione e l’archiviazione dei documenti del sistema di gestione?",
+    "answer": "Sulla base dei documenti forniti, la procedura per l'emissione, la revisione e l'archiviazione dei documenti del sistema di gestione è descritta nella Procedura Sistema PS-07_03 (Gestione dei documenti del Sistema).\n\nIn particolare:\n\n* L'emissione dei documenti del sistema di gestione è disciplinata dal punto 5.8.2 della Procedura Sistema PS-07_03, che stabilisce che la realizzazione di una modifica origina l'aggiornamento del livello di revisione e viene indicato nell'intestazione della pagina con un carattere numerico progressivo.\n* La revisione dei documenti del sistema di gestione è disciplinata dal punto 5.8.3 della Procedura Sistema PS-07_03, che stabilisce che la nuova emissione di un documento del Sistema di Gestione comporta l'aggiornamento del modulo Avanzamento modulistica_ Responsabilità.\n* L'archiviazione dei documenti del sistema di gestione è disciplinata dal punto 5.9 della Procedura Sistema PS-07_03, che stabilisce che il Responsabile dei sistemi di Gestione mantiene un archivio in cui è presente tutta la documentazione del Sistema di Gestione nella versione più aggiornata.\n\nInoltre, la gestione dei documenti di registrazione è disciplinata dalla Procedura Sistema PS-07_04 (Gestione dei documenti di Registrazione), che stabilisce i criteri generali adottati da OVV per predisporre, gestire, tenere sotto controllo e archiviare i documenti di registrazione del Sistema di Gestione.\n\nInfine, la tabella riassuntiva della Procedura Sistema PS-07_03 (Gestione delle attrezzature) fornisce una panoramica generale sulla gestione dei documenti del sistema di gestione e dei documenti di registrazione.",
+    "contexts": [
+      {
+        "id": "1636ccd23df9530a73312337f3c89e5c338f2999",
+        "text": "Procedura Sistema \nPS-07_03 \nTitolo procedura: \nGestione dei documenti del Sistema \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n2/8 \n \n1) SCOPO E GENERALITÀ \nLa presente Procedura descrive le modalità di gestione e di controllo della documentazione facente parte del \nSistema di Gestione adottato da OVV. \nIn particolare, la presente Procedura è orientata a perseguire le seguenti finalità: \n▪ \ndefinire le responsabilità e le modalità relative alla emissione, approvazione, modifica, distribuzione e \narchiviazione dei documenti; \n▪ \nassicurare l’adeguatezza dei documenti ovvero la compatibilità con gli obiettivi aziendali; \n▪ \nassicurare la disponibilità dei documenti nella versione vigente, nei luoghi aziendali dove si svolgono le \nattività previste e/o dove la loro mancanza potrebbe compromettere il buon funzionamento del Sistema. \n▪ \ndefinire le modalità adottate per gestire i documenti obsoleti. \n▪ \ndefinire le modalità di identificazione dei documenti emessi, di quelli modificati e di quelli obsoleti. \n▪ \ndefinire le responsabilità e le modalità della conservazione dei documenti. \n▪ \nassicurare una corretta gestione dei documenti di origine esterna \n  \nTutti i diritti di proprietà dei documenti del Sistema di Gestione sono riservati alle OVV. È severamente vietata, \na chiunque ne venga in possesso a qualunque titolo, ogni forma di riproduzione. In ogni caso deve sempre \nessere garantita la massima riservatezza sulle informazioni contenutevi. \nLa documentazione può essere consegnata a terzi nonché alle autorità preposte a discrezione dell'Azienda \ne/o secondo quanto stabilito dai contratti e/o dalle vigenti normative e legislazioni. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 7) \n▪ \nUNI EN ISO 14001 (capitolo 7) \n▪ \nUN",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "11b2f0fbfd250539",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-07_03_Rev02_Gestione dei documenti.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_03_Rev02_Gestione dei documenti",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "b1576b47cd54813bf9aeead64317ce1a5a42c098",
+        "text": "Procedura Sistema \nPS-07_03 \nTitolo procedura: \nGestione dei documenti del Sistema \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n8/8 \n \n5.8.2) Emissione della documentazione modificata \nLa realizzazione di una modifica origina l'aggiornamento del livello di revisione e viene indicata \nnell'intestazione della pagina con un carattere numerico progressivo. \nIl documento emesso e modificato deve seguire le stesse modalità di verifica, approvazione e \nautorizzazione della precedente revisione. \n5.8.3) Aggiornamento dell'elenco documenti sistema \nLa nuova emissione di un documento del Sistema di Gestione comporta l'aggiornamento del modulo \nAvanzamento modulistica_ Responsabilità. \n5.9) Archiviazione \nIl Responsabile dei sistemi di Gestione mantiene un archivio in cui è presente tutta la documentazione del \nSistema di Gestione nella versione più aggiornata. Mantiene inoltre l’archiviazione dei documenti annullati. \nLe versioni superate del Manuale, delle Procedure e delle Istruzioni di Lavoro vengono archiviate \nelettronicamente e conservate per 5 anni a cura del responsabile dei sistemi di gestione. \nLa gestione dei dati e dei moduli di registrazione è descritta nella Procedura PS-07_04_u.r. (Gestione dei \ndocumenti di registrazione).  \nLa gestione dei dati e delle registrazioni informatiche è decritta nell’Istruzione di Lavoro IL-07_12_u.r. \n(Gestioni dei dati e delle registrazioni informatiche). \n \n \n \n6) DOCUMENTI DI SISTEMA RICHIAMATI \nDocum. \nTitolo \nMdG \nManuale dei sistemi di gestione \nPS-07_04 \nGestione dei documenti di Registrazione \nIL-07_11 \nGestione della documentazione di origine esterna \nIL-07_12 \nGestione dei dati e delle registrazioni informatiche \n7) DOCUMENTI DI REGISTRAZIONE RICHIAMATI \n \nDocum. \nTitolo \n \nAvanzamento modulistica_ Responsabili",
+        "metadata": {
+          "child_index": 13,
+          "doc_id": "11b2f0fbfd250539",
+          "page": 8,
+          "parent_group": 4,
+          "source": "data\\pdfs\\PS-07_03_Rev02_Gestione dei documenti.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_03_Rev02_Gestione dei documenti",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.01639344262295082,
+        "score_rerank": 0.9980749487876892,
+        "_gate_raw": 0.9980749487876892,
+        "_gate_score": 0.9823499869115455
+      },
+      {
+        "id": "e21184a74319f0a754df257bc6c814cb7a51fe5c",
+        "text": "Procedura Sistema \nPS-07_04 \nTitolo procedura: \nGestione dei documenti di registrazione \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n2/4 \n \n1) SCOPO E GENERALITÀ \nLa presente definisce i criteri generali adottati da OVV per predisporre, gestire, tenere sotto controllo e \narchiviare i documenti di registrazione del Sistema di Gestione.  \nLo scopo è: \n▪ Dare l'evidenza oggettiva della conformità del sistema e del raggiungimento degli obiettivi aziendali. \n▪ Ricavare informazioni oggettive per gli interventi di miglioramento sul prodotto, sul processo e sul sistema \n▪ Permettere la gestione del miglioramento continuo. \n \nGeneralmente i dati e le registrazioni vengono raccolte su supporto informatico per mezzo del sistema \naziendale. La gestione dei dati informatici avviene attraverso l’applicazione di quanto disposto dalla \nIstruzione di Lavoro IL-07_12_u.r. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ UNI EN ISO 9001 (capitolo 7) \n▪ UNI EN ISO 14001 (capitolo 7) \n▪ UNI ISO 45001 (capitolo 7) \n3) CAMPO D’APPLICAZIONE \nQuesta Procedura si applica a tutti i documenti inerenti la registrazione delle attività prescritte dal Sistema di \nGestione e richiamate nei singoli documenti del sistema stesso. \n4) RESPONSABILITÀ \nLa responsabilità della gestione dei documenti di registrazione in termini di emissione, mantenimento, \ndistribuzione ed aggiornamento compete al responsabile del sistema di gestione, che li definisce \navvalendosi della collaborazione delle Enti Aziendali opportunamente coinvolti. \nLa responsabilità della gestione dei documenti di registrazione provenienti dai Fornitori è dell’ente Qualità, \nche in questo caso si avvale della collaborazione dell’ente Acquisti. \nL'archiviazione della documentazione in oggetto è sotto la responsabilità dei s",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "8f35e2429f838327",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-07_04_Rev02_Gestione dei documenti di registrazione.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_04_Rev02_Gestione dei documenti di registrazione",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013333333333333334,
+        "score_rerank": 0.9935467839241028,
+        "_gate_raw": 0.9935467839241028,
+        "_gate_score": 0.9408330814921603
+      },
+      {
+        "id": "c233ede8d011d9f81dc5042822ae0b5c589bbffc",
+        "text": "Procedura Sistema \nPS-07_03 \nTitolo procedura: \nGestione dei documenti del Sistema \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n3/8 \n \n▪ Procedure di Sistema (PS) \n▪ Istruzioni di Lavoro (IL) \n▪ \nStandard operation procedure (SOP)  \n▪ \nOne point lesson (OPL) \n▪ Moduli di Registrazione (MR) \n▪ Documento di valutazione dei rischi per la SSL (DVR) \n▪ Documento di analisi aspetti ambientali  \n▪ Riesame della Direzione  \n \nLa redazione di tali documenti può essere di una qualsiasi Funzione Aziendale competente. In ogni caso il \nresponsabile dei Sistemi di Gestione e l’Amministratore Delegato (da qui solo AD) hanno rispettivamente la \nresponsabilità di verifica e di approvazione di tale documentazione. \nLa responsabilità del mantenimento, distribuzione, aggiornamento ed archiviazione compete al responsabile \ndei Sistemi di Gestione. \n \n4.2) Documentazione di origine esterna \nI documenti del Sistema di Gestione di origine esterna possono riassumersi in: \n▪ disegni realizzati dalla clientela \n▪ disegni realizzati da OVV \n▪ manuali tecnici \n▪ specifiche/Capitolati \n▪ norme e cataloghi \n▪ normative e leggi  \n▪ autorizzazioni, delibere, comunicazioni ufficiali di pubbliche amministrazioni \n▪ report di audit di parte terza (clienti, enti di controllo, consulenti) \n▪ report analitici e relazioni tecniche rilasciati da professionisti e/o laboratori \n▪ attestati di partecipazione a corsi di formazione \n▪ documentazione relativa a corsi di formazione  \n▪ attestazioni di idoneità alla mansione  \n▪ relazioni delle riunioni periodiche della sicurezza \nLa documentazione di origine esterna viene verificata dall’ente Commerciale e dall’ente Tecnico che \nprovvedono inoltre ad approvare la loro immissione nel sistema documentale aziendale in accordo \nall’Istruzione di Lavoro IL-0",
+        "metadata": {
+          "child_index": 3,
+          "doc_id": "11b2f0fbfd250539",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-07_03_Rev02_Gestione dei documenti.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_03_Rev02_Gestione dei documenti",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014285714285714285,
+        "score_rerank": 0.9872447848320007,
+        "_gate_raw": 0.9872447848320007,
+        "_gate_score": 0.8830526101219931
+      },
+      {
+        "id": "17451d77b0ba61aefa44f48d47c4c856e5fc1005",
+        "text": "Procedura Sistema \nPS-07_04 \nTitolo procedura: \nGestione dei documenti di registrazione \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n4/4 \n \nI documenti informatici vengono gestiti via Sistema Informatico aziendale, il quale permette l’archiviazione e \nla conservazione delle versioni obsolete, assicurandone la visualizzazione esclusiva dei documenti all’ ultimo \nindice di revisione. \n5.7) Conservazione \nI moduli di Registrazione devono essere conservati opportunamente (dossier, cartelline, supporti informatici) \nonde prevenirne il deterioramento. \nSe non diversamente specificato, il tempo di conservazione di tutta la modulistica di registrazione è di 3 (tre) \nanni. Qualora leggi e/o norme e regolamenti del cliente dispongano un tempo specifico di conservazione, \ntale indicazione deve essere riportata sul modulo Avanzamento modulistica_ Responsabilità specificato nel \nparagrafo successivo. \n5.8) Elenco documenti di registrazione \nAl fine di garantire sempre una rapida rintracciabilità dei documenti di Registrazione, il responsabile dei \nsistemi di gestione mantiene aggiornato un apposito elenco generale dei documenti in oggetto. Tale modulo \nè denominato Avanzamento modulistica_ Responsabilità ed indica: \n• Il codice identificativo del documento; \n• Il titolo; \n• Lo stato di revisione del documento; \n• La Procedura/Istruzione di Lavoro di riferimento; \n• Il tempo di conservazione; \n• La responsabilità dell'archiviazione; \n5.8.1) Archiviazione \"Elenco moduli S.G.\" \nIl Responsabile dei sistemi di gestione archivia il modulo in oggetto nel dossier contenente l'elenco \ndocumenti Sistema unitamente al modulo Avanzamento modulistica_ Responsabilità \n6) DOCUMENTI DI SISTEMA RICHIAMATI  \nDocum. \nTitolo \nIL-07_12 \nGestione dei dati e delle registrazioni informatiche ",
+        "metadata": {
+          "child_index": 5,
+          "doc_id": "8f35e2429f838327",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-07_04_Rev02_Gestione dei documenti di registrazione.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_04_Rev02_Gestione dei documenti di registrazione",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 0.9610676765441895,
+        "_gate_raw": 0.9610676765441895,
+        "_gate_score": 0.6430453308646523
+      },
+      {
+        "id": "6dc8097f8f0f2301a5554d626494c898f1e914e2",
+        "text": "ocumenti secondo ultima revisione.  \nTutta la documentazione superata da nuova revisione è disponibile e archiviata a cura del responsabile dei \nsistemi di gestione.  \n5.5.3) Livello di riservatezza \nQuando necessario, in funzione dell'importanza e della criticità delle informazioni contenute, il responsabile \ndei sistemi di gestione ha facoltà di attribuire alla documentazione del Sistema di Gestione uno dei \nseguenti livelli di riservatezza: \n- divulgativo (il documento può liberamente circolare all'interno e all'esterno dell'azienda); \n- interno (il documento può liberamente circolare solo all'interno dell'azienda). \n5.6) Diffusione della documentazione \nTutte le funzioni aziendali sono tenute a conoscere e a rispettare le prescrizioni e le raccomandazioni \ncontenute nella documentazione del Sistema di Gestione. In particolar modo il responsabile dei sistemi di \ngestione deve predisporre un \"punto di consultazione\" dove tutta la documentazione sopra richiamata (nella \nversione più aggiornata) è a disposizione del personale che ne voglia prendere visione. \nLa rete aziendale è accessibile da ogni postazione PC aziendale e rende disponibile la revisione vigente dei \ndocumenti per la gestione del sistema. \nOgni responsabile di funzione è tenuto a diffondere ai propri collaboratori le prescrizioni e le \nraccomandazioni contenute nella documentazione del Sistema di Gestione ed a verificarne la completa \ncomprensione e conseguente applicazione.",
+        "metadata": {
+          "child_index": 10,
+          "doc_id": "11b2f0fbfd250539",
+          "page": 6,
+          "parent_group": 3,
+          "source": "data\\pdfs\\PS-07_03_Rev02_Gestione dei documenti.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2992}",
+          "title": "PS-07_03_Rev02_Gestione dei documenti",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.0125,
+        "score_rerank": 0.943053662776947,
+        "_gate_raw": 0.943053662776947,
+        "_gate_score": 0.47788215144680707
+      },
+      {
+        "id": "fc1e2e02035b0d19a942dbd303eb2308b90cb13e",
+        "text": "iscono. \nI moduli di registrazione vengono gestiti in accordo alla Procedura PS-07_04 u.r. (Gestione dei documenti di \nRegistrazione). L’ulteriore documentazione viene gestita ed archiviata come indicato nella seguente tabella: \n▪ Documentazione tecnica \nEnte Tecnico \n▪ Rapporti dimensionali e benestare (positivi o negativi) \nEnte Qualità \n▪ Benestari ricevuti dal cliente ISIR/ CQC (positivi o negativi) \nEnte Qualità  \n▪ Ordini di acquisto \nEnte Acquisti \n▪ Documenti di vendita \nAmministrazione \n7) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità: \nDocum. \nTitolo \nPS-07_01 \nGestione delle Risorse",
+        "metadata": {
+          "child_index": 14,
+          "doc_id": "969a3eb3ade726e4",
+          "page": 8,
+          "parent_group": 4,
+          "source": "data\\pdfs\\IL-08_05_Rev03_Gestione delle attrezzature.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2224}",
+          "title": "IL-08_05_Rev03_Gestione delle attrezzature",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014084507042253521,
+        "score_rerank": 0.9124842286109924,
+        "_gate_raw": 0.9124842286109924,
+        "_gate_score": 0.19760341928358335
+      }
+    ]
+  },
+  {
+    "question": "Come viene garantita la taratura e la manutenzione delle apparecchiature di misura e prova?",
+    "answer": "La taratura e la manutenzione delle apparecchiature di misura e prova vengono garantite dall'Ente Qualità, che è responsabile della gestione della strumentazione e delle apparecchiature di misura e prova (PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova, p. 2).\n\nLa verifica dello stato di taratura degli strumenti deve essere eseguita in condizioni ambientali idonee, ovvero con una temperatura tra i 20°C e i 25°C (PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova, p. 8).\n\nLa periodicità della verifica dello stato di taratura è determinata in base agli intervalli consigliati dalla norma UNI10127 e dall'esperienza aziendale, tenendo conto delle frequenze e modalità d'uso, delle norme nazionali ed internazionali e delle istruzioni fornite dal costruttore dello strumento primario e/o secondario (PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova, p. 8).\n\nLa registrazione delle misurazioni effettuate durante le verifiche dello stato di taratura degli strumenti deve essere conservata e aggiornata regolarmente (PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova, p. 9).\n\nInoltre, la manutenzione degli strumenti deve essere eseguita periodicamente secondo le disposizioni contenute nelle Istruzioni di lavoro applicabili (PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova, p. 7).\n\nInfine, l'Ente Qualità è responsabile della gestione degli strumenti ritenuti difettosi e deve allegare al modulo di verifica il rapporto rilasciato dal centro autorizzato per gli strumenti primari controllati da appositi centri autorizzati (PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova, p. 7).",
+    "contexts": [
+      {
+        "id": "b3168774087e6276201a7ff6c177c5d1503c2228",
+        "text": "01 (capitolo 7) \n3) CAMPO D'APPLICAZIONE \nIl presente documento si applica alla verifica dello stato di taratura ed alla manutenzione degli strumenti \ndi misura e di supporto. Questa attività deve essere eseguita su tutti quegli strumenti atti a rilevare misure \ncritiche ai fini della qualità del prodotto finito, o ai fine di monitorare aspetti ambientali e la salubrità e \nsicurezza degli ambienti di lavoro. \n4) RESPONSABILITÀ \nL’ente Qualità ha la responsabilità di: \n▪ \ngestire la strumentazione e le apparecchiature di misura e prova; \n▪ \ngarantire lo stato di conservazione di tutti i campioni di riferimento; \n▪ \ngarantire l’archiviazione delle specifiche per la verifica dello stato di taratura; \n▪ \ncurare la compilazione, l'aggiornamento e l'archiviazione del programma temporale delle verifiche \nsullo stato di taratura degli strumenti (eseguite internamente o da laboratori esterni);  \n▪ \ncontrollare l'esecuzione di quanto pianificato, nonché curare la conservazione delle registrazioni; \n▪ \nidentificare gli strumenti di misura; \n▪ \ngestire gli strumenti ritenuti difettosi.",
+        "metadata": {
+          "child_index": 2,
+          "doc_id": "dd2afab179511147",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2618}",
+          "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "5a48f008167e1155da285ce1b6674f72ac78ff60",
+        "text": "Procedura Sistema \nPS-07_02 \nTitolo procedura: \nGestione delle apparecchiature di misurazione e prova \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n8/10 \n \n5.7.1) Condizioni ambientali per la taratura e il controllo \nLa verifica dello stato di taratura degli strumenti di controllo, misura e/o collaudo deve sempre \navvenire in condizioni ambientali idonee, ovvero che permettano rilievi affidabili e significativi in \nfunzione dei limiti di accettabilità che OVV attribuisce allo strumento. \nLa sala controllo in cui vengono effettuate le verifiche tarature ha una temperatura variabile tra i 20°C-\n25°C. Questi valori di temperatura non influenzano in modo rilevante le attività di verifica taratura \n(vengono tuttavia considerati nel calcolo delle incertezze di misura degli strumenti per i quali è prevista \ntale rilevazione). \nGli strumenti che non alloggiano all’interno della sala controllo tarature, prima della loro verifica, \nvengono depositati all’interno della sala controllo per almeno 2 ore in modo da raggiungere la \ntemperatura sopraindicata. \n5.8) Periodicità delle verifiche dello stato di taratura e della manutenzione  \nLa periodicità della verifica dello stato di taratura è determinata in base agli intervalli consigliati dalla \nnorma UNI10127 e dall’esperienza aziendale, tenendo conto delle: \n▪ \nfrequenze e modalità d’uso; \n▪ \nnorme nazionali ed internazionali; \n▪ \nistruzioni fornite dal costruttore dello strumento primario e/o secondario. \n \nL’ente Qualità, sulla base delle registrazioni relative ai singoli strumenti soggetti a verifica, definisce la \nfrequenza di verifica e taratura degli strumenti ed aggiorna il sistema informatico. \n5.9) Registrazione delle misurazioni \nLa registrazione delle misurazioni effettuate durante le verifiche dello stato di taratura degli ",
+        "metadata": {
+          "child_index": 14,
+          "doc_id": "dd2afab179511147",
+          "page": 8,
+          "parent_group": 4,
+          "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015625,
+        "score_rerank": 0.7326492071151733,
+        "_gate_raw": 0.7326492071151733,
+        "_gate_score": 0.43283266914739565
+      },
+      {
+        "id": "aafc24df9894297563993a47cdc2b56b75974fda",
+        "text": "Procedura Sistema \nPS-07_02 \nTitolo procedura: \nGestione delle apparecchiature di misurazione e prova \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n7/10 \n \nNel caso di strumenti primari controllati da appositi centri autorizzati, l’ente Qualità deve allegare al \nmodulo di cui sopra il rapporto rilasciato dal centro autorizzato, avendo cura di verificare che i valori \nriscontrati rispettino i parametri di accettabilità predefiniti per lo strumento primario, e dandone la \nnecessaria evidenza sul modulo stesso. \n5.6) Modalità d'uso, conservazione e manutenzione degli strumenti \nLe modalità d'uso e di conservazione degli strumenti di misura, nonché l’eventuale manutenzione che \nperiodicamente deve essere loro applicata, sono specificate in apposite Istruzioni di Lavoro. \nAd ogni operazione di verifica e taratura, l’operatore addetto procede anche alla manutenzione degli \nstrumenti. Eventuali manutenzioni necessarie prima del termine di scadenza della taratura devono \nessere comunque effettuate secondo le disposizioni contenute nelle Istruzioni di lavoro applicabili. \nI materiali di supporto (prismi, magneti, piani ecc…) vengono sottoposti a manutenzione direttamente \ndal Responsabile dell’area di competenza (vedere PS-07_01_u.r.). Ognuno d’essi è opportunamente \nidentificato e registrato. Lo scopo delle verifiche previste, per gli strumenti di supporto, è monitorarne lo \nstato di conservazione e garantire che l’utilizzo appropriato consenta validi rilievi dimensionali (con \nstrumenti di misura scelti opportunamente). \n5.6.1) Uso e conservazione degli strumenti primari \nGli strumenti primari devono essere utilizzati esclusivamente dal personale l’ente Qualità e conservati, \nsotto la responsabilità dello stesso, in luogo protetto sia da prelievo non autorizzato, sia da fattori c",
+        "metadata": {
+          "child_index": 11,
+          "doc_id": "dd2afab179511147",
+          "page": 7,
+          "parent_group": 3,
+          "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 0.6714787483215332,
+        "_gate_raw": 0.6714787483215332,
+        "_gate_score": 0.3030635165420991
+      },
+      {
+        "id": "19cfe2c4ca902baa8a17f86b5a9aea180f57a94f",
+        "text": "Procedura Sistema \nPS-07_02 \nTitolo procedura: \nGestione delle apparecchiature di misurazione e prova \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n4/10 \n \nessere periodicamente verificati in merito al loro stato di taratura con riferimento agli strumenti di tipo \nprimario. \n5.2.3) Strumenti non soggetti a taratura (nst) \nSono utilizzati dagli operatori presso le aree operative per controlli informali e discrezionali da cui \ntrarre valutazioni puramente indicative non rilevanti ai fini della qualità del prodotto finito. Ove \nnecessario, prima del loro utilizzo, l’operatore provvede comunque ad una verifica, utilizzando uno \nstrumento primario. \n5.2.4) Apparecchiature di controllo e collaudo \nSono eventuali apparecchiature utilizzate per effettuare i collaudi (funzionali). Qualora queste ultime \nfossero fornite direttamente dal cliente, la gestione dello stato di taratura (se non diversamente \nspecificato nei documenti contrattuali) viene gestito dal cliente stesso. \n5.3) Identificazione degli strumenti di misura \nTutti gli strumenti di misura presenti in OVV devono essere forniti di un numero di identificazione interno \n(o numero di matricola) che deve essere riportato sia sullo strumento che sul sistema informatico per la \ngestione e registrazione delle tarature. Il numero di identificazione viene assegnato secondo il seguente \nschema: \nCodice \nTipo strumento \nDove XX è il \nnumero \nprogressivo dello \nstrumento \nAC \nXX \nAnelli conici \nAD \nXX \nDime di controllo \nAL \nXX \nAnelli lisci \nAM \nXX \nAmperometro \nAP \nXX \nAnelli primari \nAS \nXX \nAlesametri \nBI \nXX \nBilance \nBL \nXX \nBlocchetti pian paralleli \nCC \nXX \nCalibri a corsoio     \nCD \nXX \nChiavi dinamometriche \nCO \nXX \nComparatori \nCS \nXX \nCalibro per saldatura \nCT \nXX \nTester \nDC \nXX \nTamponi calibrati \nDI \nXX \nDinamometri \n",
+        "metadata": {
+          "child_index": 5,
+          "doc_id": "dd2afab179511147",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.0136986301369863,
+        "score_rerank": 0.5969637036323547,
+        "_gate_raw": 0.5969637036323547,
+        "_gate_score": 0.14498469228018515
+      }
+    ]
+  },
+  {
+    "question": "Quali sono le responsabilità del datore di lavoro per la sicurezza degli ambienti di lavoro e quali misure devono essere adottate?",
+    "answer": "Sulla base delle fonti fornite, le responsabilità del datore di lavoro per la sicurezza degli ambienti di lavoro sono descritte come segue:\n\n* La Direzione (Datore di Lavoro) è responsabile:\n + Effettuare una valutazione dei rischi e redigere il DVR (Documento di Valutazione dei Rischi)\n + Implementare i piani di miglioramento contenuti nel DVR\n + Nominare un Medico Competente e un RSPP (Responsabile del Servizio Prevenzione e Protezione)\n + Assicurare la salubrità e sostenibilità degli ambienti di lavoro\n + Garantire la sicurezza delle aree di lavoro e l'accessibilità ai DPI previsti dal DVR\n + Designare i lavoratori incaricati all'attuazione delle misure di prevenzione incendi, lotta antincendio, evacuazione, primo soccorso e intervento in caso di emergenza ambientale (fonte: [4] PS-06_01_Rev.04_Gestione della sicurezza negli ambienti di lavoro, p. 2)\n* Il Responsabile del Servizio Prevenzione e Protezione (RSPP) è responsabile:\n + Individuare fattori di rischio e le misure per la sicurezza degli ambienti di lavoro nel rispetto della normativa vigente\n + Assicurare la disponibilità dei mezzi di protezione individuale\n + Verificare l'idoneità delle misure antinfortunistiche\n + Partecipare alle consultazioni in materia di tutela della salute e della sicurezza sul posto di lavoro\n + Pianificare le visite mediche secondo il piano di sorveglianza sanitaria\n + Partecipare alla qualifica e sorveglianza ed effettuare audit presso i fornitori\n + Gestire gli appalti di attività che si svolgono sul sito aziendale (fonte: [1] PS-08_01_Rev02_Pianificazione dei processi, p. 8)\n\nInoltre, le fonti indicate evidenziano l'importanza della collaborazione tra i vari responsabili per garantire la sicurezza degli ambienti di lavoro e la conformità alle normative vigenti.\n\nRisposta concisa: Le responsabilità del datore di lavoro per la sicurezza degli ambienti di lavoro includono effettuare una valutazione dei rischi, implementare i piani di miglioramento contenuti nel DVR, nominare un Medico Competente e un RSPP, assicurare la salubrità e sostenibilità degli ambienti di lavoro e garantire la sicurezza delle aree di lavoro.",
+    "contexts": [
+      {
+        "id": "767982204d709b24c844d3f0fc33171328eed872",
+        "text": "Procedura Sistema \nPS-08_01 \nTitolo procedura: \nPianificazione e controlli operativi \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n8/9 \n \nÈ responsabilità del Responsabile prevenzione e protezione \n▪ individuare fattori di rischio e le misure per la sicurezza degli ambienti di lavoro nel rispetto della \nnormativa vigente \n▪ assicurare la disponibilità dei mezzi di protezione individuale  \n▪ verificare l’idoneità delle misure antinfortunistiche \n▪ partecipare alle consultazioni in materia di tutela della salute e della sicurezza sul posto di lavoro \n▪ pianificare le visite mediche secondo il piano di sorveglianza sanitaria  \n▪ partecipare alla qualifica e sorveglianza ed effettua audit presso i fornitori  \n▪ gestire gli appalti di attività che si svolgono sul sito aziendale  \nÈ responsabilità della Direzione (Datore di Lavoro): \n▪ effettuare una valutazione dei rischi, redigere il DVR e implementare i piani di miglioramento in esso \ncontenuti \n▪ nominare un Medico Competente \n▪ nominare un RSPP \n▪ coordinare i servizi di produzione interfacciandosi con i vari responsabili \n▪ assicurare la salubrità e sostenibilità degli ambienti di lavoro \n▪ garantire la sicurezza delle aree di lavoro e l’accessibilità ai DPI previsti dal DVR \n▪ designare i lavoratori incaricati all’attuazione delle misure di prevenzione incendi, lotta antincendio, \nevacuazione, primo soccorso e intervento in caso di emergenza ambientale \n \n7) SCHEDA DEL PROCESSO \nI processi definiti per la gestione della OVV sono tenuti sotto controllo attraverso schede nelle quali sono \nriportate le informazioni peculiari del processo di seguito elencate: \n▪ team leader \n▪ obiettivo \n▪ indicatore (KPI) \n▪ INPUT \n▪ OUTPUT \n▪ funzioni partecipanti \n▪ interconnessioni con altri processi \n \nLa rappresentazione grafica della m",
+        "metadata": {
+          "child_index": 15,
+          "doc_id": "45dd861850ba0d08",
+          "page": 8,
+          "parent_group": 4,
+          "source": "data\\pdfs\\PS-08_01_Rev02_Pianificazione dei processi.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-08_01_Rev02_Pianificazione dei processi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015625,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "1d01f645385dd9b96a00e9afb6a4c36a1557090e",
+        "text": "la funzione/attività deve provvedere a mantenere idonee e a migliorare le \ncondizioni delle infrastrutture, gli ambienti di lavoro e gli strumenti necessari allo svolgimento di ogni singola \nattività/mansione. Ogni responsabile di funzione deve quindi monitorare le condizioni delle aree, infrastrutture, \nstrumenti di lavoro e di supporto (es. hardware, carrelli elevatori ecc.); a supporto di tale attività, specifiche",
+        "metadata": {
+          "child_index": 9,
+          "doc_id": "ab0e8c6fb4f76860",
+          "page": 5,
+          "parent_group": 3,
+          "source": "data\\pdfs\\PS-07_01_Rev02_Gestione delle risorse.pdf",
+          "span": "{\"start_char\": 3056, \"end_char\": 3476}",
+          "title": "PS-07_01_Rev02_Gestione delle risorse",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014705882352941176,
+        "score_rerank": 0.7625836133956909,
+        "_gate_raw": 0.7625836133956909,
+        "_gate_score": 0.7469313543882745
+      },
+      {
+        "id": "99c0ad81a282e2f35687da4d6a4f34dbe6e0ca3c",
+        "text": "I nuovi al \nlavoratore che ne ha fatto richiesta previa verifica dell’usura dei vecchi DPI.  \nOgni singolo addetto è responsabile della propria sicurezza, così come ogni capoturno, responsabile di \narea/funzione è responsabile della sicurezza dell’area a lui assegnata. \nIn tale contesto, ognuno deve quindi monitorare le condizioni di sicurezza delle aree, infrastrutture, strumenti \ndi lavoro e di supporto (es. hardware, carrelli elevatori ecc.) a disposizione, segnalando ogni disfunzione o \ncarenza a chi di competenza (Responsabile Manutenzione, Responsabile Sicurezza ecc.) attraverso la \nmodulistica predisposta MR-07_05_cartellino anomalia. \nIn seguito alla segnalazione l’organizzazione provvederà intervenendo in modo da ristabilire le condizioni \nadeguate a garantire la sicurezza delle infrastrutture, la conformità dei prodotti e la soddisfazione del cliente. \n \n6) GESTIONE DELLE INFRASTRUTTURE \nOVV, con i responsabili di funzione, assicura l’individuazione delle infrastrutture necessarie al buon \nfunzionamento del sistema di gestione ed al loro mantenimento in buono stato. In particolare, rivolge la propria \nattenzione affinché siano garantiti i seguenti aspetti: \n▪ Aree di lavoro definite ad attrezzate  \n▪ Mezzi produttivi (impianti, macchine ed attrezzature) idonee ed efficienti \n▪ Mezzi di trasporto e comunicazione \n▪ Strutture/infrastrutture predisposte alla raccolta dei rifiuti/trattamento degli effluenti gassosi adeguati alle \nprescrizioni di legge e autorizzative \nIl Responsabile di ogni singola funzione/attività deve provvedere a mantenere idonee e a migliorare le \ncondizioni delle infrastrutture, gli ambienti di lavoro e gli strumenti necessari allo svolgimento di ogni singola \nattività/mansione. Ogni responsabile di funzione deve quindi monitorare le condiz",
+        "metadata": {
+          "child_index": 8,
+          "doc_id": "ab0e8c6fb4f76860",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-07_01_Rev02_Gestione delle risorse.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 3328}",
+          "title": "PS-07_01_Rev02_Gestione delle risorse",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 0.5855590105056763,
+        "_gate_raw": 0.5855590105056763,
+        "_gate_score": 0.5582359693136352
+      },
+      {
+        "id": "72ca83bdf4d937cbec3b2af9710e46a77d826f38",
+        "text": "Procedura Sistema \n \nPS-06_01 \nTitolo procedura: \nGestione della sicurezza negli ambienti di lavoro \nRevisione \n \nData emiss: \n \n30/11/98 \n \n04 \n06/05/23 \n \n \n2/5 \n \n1) SCOPO E GENERALITÀ \nOVV è consapevole che i processi aziendali possono essere gestiti in modo efficace ed efficiente mediante \nl’assicurazione della sicurezza e salubrità degli ambienti di lavoro. \nLo scopo della presente istruzione è descrivere le modalità predisposte da OVV per la gestione dei rischi e \ndelle opportunità al fine di prevenire lesioni e malattie dei lavoratori correlate al lavoro predisponendo e \ngarantendo luoghi di lavoro sicuri e salubri \nAttraverso l’applicazione di quanto disposto dalla presente procedura OVV si propone di coinvolgere il proprio \npersonale affinché, essendo motivato, contribuisca al miglioramento degli obiettivi aziendali riducendo e \nprevenendo i pericoli e i rischi per la SSL. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ UNI EN ISO 9001  \n▪ UNI EN ISO 14001  \n▪ UNI ISO 45001  \n3) CAMPO DI APPLICAZIONE \nL’applicazione si estende a tutte le postazioni di lavoro, alle macchine, alle attrezzature, agli strumenti \nproduttivi, ai mezzi di supporto, alle infrastrutture, ed agli ambienti interconnessi con essi all’interno del sito \ndelle OVV. \n4)  RESPONSABILITÀ  \nLa Direzione OVV, in accordo con le procedure interne (vedere procedura PS_04_01 u.r.), garantisce che la \nresponsabilità della sicurezza e salubrità degli ambienti di lavoro sia affidata, come da D.Lgs. 81/22 s.m.i., al \nResponsabile del Servizio Prevenzione e Protezione (RSPP), al medico del lavoro, ai preposti, agli addetti al \nprimo soccorso, agli addetti all’antincendio e ad ogni singolo operatore impiegato nelle varie aree di lavoro. \nI lavoratori a ciascun livello dell’organizzazione devono assu",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "72e0fc11b1ea0457",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-06_01_Rev.04_Gestione della sicurezza negli ambienti di lavoro.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-06_01_Rev.04_Gestione della sicurezza negli ambienti di lavoro",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 0.327837198972702,
+        "_gate_raw": 0.327837198972702,
+        "_gate_score": 0.2835232137111692
+      },
+      {
+        "id": "b3168774087e6276201a7ff6c177c5d1503c2228",
+        "text": "01 (capitolo 7) \n3) CAMPO D'APPLICAZIONE \nIl presente documento si applica alla verifica dello stato di taratura ed alla manutenzione degli strumenti \ndi misura e di supporto. Questa attività deve essere eseguita su tutti quegli strumenti atti a rilevare misure \ncritiche ai fini della qualità del prodotto finito, o ai fine di monitorare aspetti ambientali e la salubrità e \nsicurezza degli ambienti di lavoro. \n4) RESPONSABILITÀ \nL’ente Qualità ha la responsabilità di: \n▪ \ngestire la strumentazione e le apparecchiature di misura e prova; \n▪ \ngarantire lo stato di conservazione di tutti i campioni di riferimento; \n▪ \ngarantire l’archiviazione delle specifiche per la verifica dello stato di taratura; \n▪ \ncurare la compilazione, l'aggiornamento e l'archiviazione del programma temporale delle verifiche \nsullo stato di taratura degli strumenti (eseguite internamente o da laboratori esterni);  \n▪ \ncontrollare l'esecuzione di quanto pianificato, nonché curare la conservazione delle registrazioni; \n▪ \nidentificare gli strumenti di misura; \n▪ \ngestire gli strumenti ritenuti difettosi.",
+        "metadata": {
+          "child_index": 2,
+          "doc_id": "dd2afab179511147",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2618}",
+          "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.012658227848101266,
+        "score_rerank": 0.21838514506816864,
+        "_gate_raw": 0.21838514506816864,
+        "_gate_score": 0.16685526405019535
+      },
+      {
+        "id": "17dea45fb5ec9f7abb164930413c2bad7e808de5",
+        "text": "Procedura Sistema \n \nPS-06_01 \nTitolo procedura: \nGestione della sicurezza negli ambienti di lavoro \nRevisione \n \nData emiss: \n \n30/11/98 \n \n04 \n06/05/23 \n \n \n4/5 \n \nTale documento permette di identificare le cause radice che hanno generato la condizione; tali cause devono \nessere quindi affrontate mediante l’utilizzo degli strumenti di analisi e correzione in uso (kaizen, formazione \necc.). \nInoltre, mediante specifiche attività di verifica, Audit (MR-09_02_u.r.), SMAT audit (MR-09_06_u.r.) o \nispezioni, le aree di lavoro vengono monitorate permettendo il controllo dei rischi connessi ed il grado di \nformazione e coinvolgimento del personale.  \n \n5.4 Standardizzazione e miglioramento \nTutti i dati sopra raccolti vengono raccolti per mezzo della SMatrix (MR-09_04_u.r.) che rende possibile analisi \npiù approfondite delle cause e delle azioni possibili da implementare per la prevenzione delle lesioni (S-\nMatrix).  \nLa prevenzione si attua utilizzando la seguente “gerarchia delle misure di prevenzione e protezione”: \n \n• \nEliminare i pericoli applicando le check list (MR-09_02_u.r.) da parte del capo reparto e dal \nResponsabile del Servizio Prevenzione e Protezione \n• \nSostituire con processi, attività operative, materiali o attrezzature meno pericolose \n• \nUtilizzare misure tecnico-progettuali e riorganizzare le aree di lavoro \n• \nUtilizzare misure di tipo amministrativo, compresa la formazione (MR-07_02_u.r., MR-07_03_u.r.) \n \nLe modifiche che devono essere apportate al fine d’eliminare i rischi individuati, devono essere \npreventivamente oggetto di valutazione dei rischi risk assestment e risk prediction). \nUna volta introdotte devono essere verificate in modo da stabilirne l’efficacia, l’efficienza e la possibile \nestensione ad aree o condizioni similari. \nIl DVR viene",
+        "metadata": {
+          "child_index": 5,
+          "doc_id": "72e0fc11b1ea0457",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-06_01_Rev.04_Gestione della sicurezza negli ambienti di lavoro.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-06_01_Rev.04_Gestione della sicurezza negli ambienti di lavoro",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013888888888888888,
+        "score_rerank": 0.17049607634544373,
+        "_gate_raw": 0.17049607634544373,
+        "_gate_score": 0.11580899073012589
+      }
+    ]
+  },
+  {
+    "question": "Quali procedure sono previste per la gestione delle emergenze ambientali e la riduzione dell’impatto ambientale?",
+    "answer": "Gestione delle emergenze ambientali e riduzione dell'impatto ambientale:\n\nLa procedura per la gestione delle emergenze ambientali e la riduzione dell'impatto ambientale è descritta nella Procedura Sistema PS-06_02 \"Processo di gestione ambientale\" (Titolo, p. 3).\n\nGli step di pianificazione del sistema di gestione ambientale sono:\n\n1. Individuazione del contesto ambientale di riferimento (analisi ambientale)\n2. Analisi del contesto legislativo di riferimento e della piena conformità normativa\n3. Analisi del processo produttivo e degli aspetti ambientali ad esso correlati\n4. Valutazione dei possibili impatti ambientali (VAIA)\n5. Attuazione di misure di prevenzione/mitigazione degli impatti ambientali\n\nIn fase di pianificazione, vengono identificati gli indicatori di processo che permettono di misurare e monitorare l'andamento delle azioni previste.\n\nL'implementazione di un adeguato sistema di gestione per l'area ambiente è affidata alla formazione e cultura di ogni singolo addetto. OVV s'impegna a promuovere e divulgare all'interno dell'azienda e presso i propri fornitori una politica volta ad uno sviluppo sostenibile mediante apposita formazione ed informazione degli operatori in una logica di rispetto dell'ambiente e di riduzione degli sprechi.\n\nLa corretta gestione del processo (nelle fasi individuate come critiche dal punto di vista ambientale in fase di VAIA) viene garantita dalla stesura di Istruzioni di Lavoro atte a prevenire/mitigare gli aspetti ambientali legati alle singole fasi/attività operative.\n\nLa formazione avviene con mezzi diretti, corsi e con visual aid di supporto (Titolo, p. 5).\n\nRiferimenti:\n\n* UNI EN ISO 9001\n* UNI EN ISO 14001\n* UNI ISO 45001\n\nCampo di applicazione: l'applicazione si estende a tutte le postazioni di lavoro, alle macchine, alle attrezzature, agli strumenti produttivi, ai mezzi di supporto, alle infrastrutture, ed agli ambienti interconnessi con essi all'interno del sito delle OVV. Inoltre, si estende ai fornitori le cui attività potrebbero avere degli impatti sull'ambiente (Titolo, p. 2).\n\nResponsabilità: la Direzione OVV garantisce che la responsabilità della gestione ambientale di processo sia affidata al Responsabile Ambientale, ai preposti, e ad ogni singolo operatore impiegato nelle varie aree di lavoro (Titolo, p. 2).",
+    "contexts": [
+      {
+        "id": "a8da11bdce56e89a226467ce812aeebd11be7149",
+        "text": "Procedura Sistema \nPS-06_02 \nTitolo procedura: \nProcesso di gestione ambientale  \nRevisione \n \nData emiss: \n \n30/11/98 \n \n01 \n30/04/19 \n \n \n3/5 \n \nPartendo dai principi che la Direzione ha enunciato nella Politica di gestione (MR-04_01_u.r.), si procede alla \npianificazione del sistema di gestione. \nGli step di pianificazione del sistema di gestione ambientale si possono riassumere come segue: \n1. individuazione del contesto ambientale di riferimento (analisi ambientale) \n2. analisi del contesto legislativo di riferimento e della piena conformità normativa \n3. analisi del processo produttivo e degli aspetti ambientali ad esso correlati \n4. valutazione dei possibili impatti ambientali (VAIA) \n5. attuazione di misure di prevenzione/mitigazione degli impatti ambientali  \n \nIn fase di pianificazione, nella logica PDCA, vengono identificati, in accordo alle procedure interne (vedere \nprocedura PS_09_01 u.r.), gli indicatori di processo che permettono di misurare e monitorare l’andamento \ndelle azioni previste. \n \n5.2 Implementazione \nL’implementazione di un adeguato sistema di gestione per l’area ambiente è affidata alla formazione e cultura \ndi ogni singolo addetto. \nOVV s’impegna a promuovere e divulgare all’interno dell’azienda e presso i propri fornitori una politica volta ad \nuno sviluppo sostenibile mediante apposita formazione ed informazione degli operatori in una logica di rispetto \ndell’ambiente e di riduzione degli sprechi.  \nLa corretta gestione del processo (nelle fasi individuate come critiche dal punto di vista ambientale in fase di \nVAIA) viene garantita dalla stesura di Istruzioni di Lavoro atte a prevenire/ mitigare gli aspetti ambientali legati \nalle singole fasi/attività operative. \nLa formazione avviene con mezzi diretti, corsi e con visual aid di suppor",
+        "metadata": {
+          "child_index": 3,
+          "doc_id": "484e48df7889a760",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-06_02_Rev.01_Processo di gestione ambientale .pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-06_02_Rev.01_Processo di gestione ambientale ",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "63d7752babd20b3dc8d791607c93b2fc82d3c450",
+        "text": "Procedura Sistema \nPS-06_02 \nTitolo procedura: \nProcesso di gestione ambientale  \nRevisione \n \nData emiss: \n \n30/11/98 \n \n01 \n30/04/19 \n \n \n2/5 \n \n1) SCOPO E GENERALITÀ \nLo scopo della presente istruzione è descrivere le modalità predisposte da OVV, in conformità alle prescrizioni \nlegali, alla politica di gestione e agli strumenti del WCM, per la gestione del processo produttivo e delle attività \naffidate in outsourcing al fine di controllare le prestazioni ambientali e minimizzarne gli impatti. \nAttraverso l’applicazione di quanto disposto dalla presente procedura OVV si propone di coinvolgere il proprio \npersonale affinché, essendo motivato, contribuisca al miglioramento degli obiettivi aziendali riducendo e \nprevenendo gli impatti ambientali generati dalle proprie attività. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ UNI EN ISO 9001  \n▪ UNI EN ISO 14001  \n▪ UNI ISO 45001  \n3) CAMPO DI APPLICAZIONE \nL’applicazione si estende a tutte le postazioni di lavoro, alle macchine, alle attrezzature, agli strumenti \nproduttivi, ai mezzi di supporto, alle infrastrutture, ed agli ambienti interconnessi con essi all’interno del sito \ndelle OVV. Inoltre, si estende ai fornitori le cui attività potrebbero avere degli impatti sull’ambiente. \n4)  RESPONSABILITÀ  \nLa Direzione OVV, in accordo con le procedure interne (vedere procedura PS_04_01 u.r.), garantisce che la \nresponsabilità della gestione ambientale di processo sia affidata al Responsabile Ambientale, ai preposti, e ad \nogni singolo operatore impiegato nelle varie aree di lavoro. \nI lavoratori a ciascun livello dell’organizzazione devono assumersi la responsabilità di quegli aspetti del \nsistema di gestione per l’ambiente su cui hanno il controllo. \nÈ responsabilità di ogni singolo addetto alle lavorazioni, segnal",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "484e48df7889a760",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-06_02_Rev.01_Processo di gestione ambientale .pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-06_02_Rev.01_Processo di gestione ambientale ",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015625,
+        "score_rerank": 0.8610296845436096,
+        "_gate_raw": 0.8610296845436096,
+        "_gate_score": 0.8441330064988926
+      },
+      {
+        "id": "c86ce9c869c79d34ffbce22d1d3313d312d447c5",
+        "text": "Procedura Sistema \nPS-06_02 \nTitolo procedura: \nProcesso di gestione ambientale  \nRevisione \n \nData emiss: \n \n30/11/98 \n \n01 \n30/04/19 \n \n \n5/5 \n \nPS-04_01 \nDirezione e gestione del sistema \nPS-09_01 \nMonitoraggio e misurazione del sistema \nPS-09_02 \nVerifiche ispettive interne \nPS-09_03 \nRiesame di Direzione \nIL-06_01 \nGestione dei rifiuti \nIL-06_02 \nGestione delle emissioni \n \n8) DOCUMENTI DI REGISTRAZIONE RICHIAMATI \nDocum. \nTitolo \nMR-04_01 \nPolitiche di gestione \nMR-06_03 \nEnviromental EWO \nMR-06_04 \nUnenviromental condition - Near Emergency \nMR-07_05 \nCartellino anomalia \nMR-10_01 \nMajor Kaizen \nMR-10_02 \nStandard Kaizen \nMR-10_03 \nQuick Kaizen \n \nValutazione Aspetti ed Impatti Ambientali",
+        "metadata": {
+          "child_index": 7,
+          "doc_id": "484e48df7889a760",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-06_02_Rev.01_Processo di gestione ambientale .pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 703}",
+          "title": "PS-06_02_Rev.01_Processo di gestione ambientale ",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015873015873015872,
+        "score_rerank": 0.49710744619369507,
+        "_gate_raw": 0.49710744619369507,
+        "_gate_score": 0.43596335549457627
+      },
+      {
+        "id": "edeea256bdc5d17ffeabba323cda9fa8242aac87",
+        "text": "Procedura Sistema \nPS-08_01 \nTitolo procedura: \nPianificazione e controlli operativi \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n6/9 \n \ndai requisiti originariamente deliberati, la Produzione provvede a richiedere opportuno intervento d’analisi \nda parte dell’ente Tecnico. \n▪ \nproposta di miglioramento del processo o del prodotto  ➔ qualsiasi processo o prodotto è \ncontinuamente sottoposto ad analisi critica al fine di individuarne un possibile miglioramento.  \n \n5.4) Processi trasversali  \n5.4.1 Processo di gestione ambientale \nIl processo di gestione ambientale si configura come processo trasversale alla produzione e a tutti gli altri \nprocessi aziendali.  \nIl Sistema di gestione è lo strumento attraverso il quale vengono analizzati i rischi ambientali legati ai processi, \nstabiliti i criteri operativi per tutti i processi e si attuano i controlli relativamente alla conformità e alle prestazioni \nambientali di tutti i processi. \nIl processo di gestione ambientale comprende  inoltre  il controllo dei processi affidati in outsourcing, che sono \ncontrollati e possono influenzare le prestazioni del sistema di gestione delle OVV.  \n5.4.2 Processo di gestione della Sicurezza e salute dei lavoratori \nIl processo di gestione SSL si configura come processo trasversale alla produzione e a tutti gli altri processi \naziendali.  \nIl Sistema di gestione SSL è lo strumento attraverso il quale vengono analizzati i rischi per la SSL legati ai \nprocessi, stabiliti i criteri operativi per tutti i processi e si attuano i controlli relativamente alla conformità e alle \nprestazioni in termini di salute e sicurezza di tutti i processi \nIl processo SSL comprende  inoltre  il controllo dei processi affidati in outsourcing, che sono controllati e \npossono influenzare le prestazioni del sistema ",
+        "metadata": {
+          "child_index": 11,
+          "doc_id": "45dd861850ba0d08",
+          "page": 6,
+          "parent_group": 3,
+          "source": "data\\pdfs\\PS-08_01_Rev02_Pianificazione dei processi.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-08_01_Rev02_Pianificazione dei processi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 0.20924343168735504,
+        "_gate_raw": 0.20924343168735504,
+        "_gate_score": 0.11309945228682702
+      }
+    ]
+  },
+  {
+    "question": "Quando e come viene effettuato il riesame dei requisiti del cliente e quali documenti risultano da questa attività?",
+    "answer": "La procedura per il riesame dei requisiti del cliente è definita nella Procedura Sistema PS08_02, \"Riesame dei requisiti del cliente\" (Titolo procedura: Riesame dei requisiti del cliente, Revisione Data emiss: 03 06/04/21).\n\nSecondo questa procedura, il riesame dei requisiti del cliente viene effettuato dall'ente Tecnico/Commerciale, che valuta la capacità aziendale di soddisfare i requisiti richiesti dal cliente in collaborazione con l'ente Tecnico e/o altre funzioni (p. 2).\n\nLa procedura prevede anche l'invio di un modulo MR-08_01 (scheda fattibilità prodotto) per valutare la fattibilità del prodotto, che viene archiviato dall'ente Tecnico/Commerciale (p. 4).\n\nI documenti risultanti da questa attività sono:\n\n* La scheda fattibilità prodotto (MR-08_01)\n* Il modulo MR-08_02 (introduzione/modifica particolari)\n\nQuesti documenti vengono archiviati dall'ente Tecnico/Commerciale e sono correlati alla Procedura Sistema PS-08_02 \"Riesame dei requisiti del cliente\" (p. 8).\n\nFonte: PS-08_02 Rev03 Riesame dei requisiti del cliente, p. 2, 4",
+    "contexts": [
+      {
+        "id": "80b01cffd31346716f3316d877c1df239e7e8d01",
+        "text": "Procedura Sistema \nPS08_02 \nTitolo procedura: \nRiesame dei requisiti del cliente \nRevisione \nData emiss: \n03 \n06/04/21 \n \n \n2/5 \n \n1) SCOPO E GENERALITÀ \nLa presente Procedura definisce le modalità e le responsabilità per il riesame dei documenti contrattuali al fine \ndi individuare e definire i requisiti del prodotto da realizzare e le esigenze implicite ed esplicite del cliente. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ UNI EN ISO 9001 (capitolo 8)  \n▪ UNI EN ISO 14001 \n▪ UNI ISO 45001 \n3) CAMPO D’APPLICAZIONE \nLa procedura si applica agli ordini/contratti clienti ricevuti da OVV. \n4) RESPONSABILITÀ  \nÈ responsabilità dell’ente Tecnico/Commerciale: \n▪ valutare, in fase d’offerta, la capacità aziendale di soddisfare i requisiti richiesti dal cliente in collaborazione \ncon l'ente Tecnico e/o altre funzioni; \n▪ emettere preventivo per l'offerta; \n▪ apporre sulle offerte data e firma per accettazione; \n▪ verificare la corrispondenza dell'ordine con quanto richiesto in fase d’offerta; \n▪ gestire eventuali richieste d’offerta per eventuali ricambi (prodotti fabbricati in passato); \n▪ trasmettere agli enti aziendali gli ordini ricevuti attraverso la scheda MR-08_02 (introduzione/modifica \nparticolari); \n4.1) Al fine di supportare il riesame del contratto/ordine, nell'ambito delle proprie competenze, vengono coinvolti \ndall’ente Tecnico/Commerciale anche funzioni tecniche ed organizzative quali: \n▪ ente Qualità; \n▪ ente Tecnico; \n▪ ente Produzione; \n▪ ente Acquisti; \n▪ ente Programmazione; \n \n4.2) È responsabilità dell’Amministratore Delegato approvare gli ordini e le condizioni di fornitura. Qualora lo \nritenga opportuno, riconvoca le funzioni indicate al punto 4.1 al fine di riconsiderare e mettere a punto \n(secondo le modalità di seguito indicate) le modifiche",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "a961f447bf86890c",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-08_02_Rev03_Riesame dei requisiti del cliente.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-08_02_Rev03_Riesame dei requisiti del cliente",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "1e72a110161d2871b7eaecdfefb4e7170b0439bd",
+        "text": "ei requisiti del cliente (analisi di fattibilità) e dopo aver accettato l’ordine del \ncliente, OVV avvia l’iter di pianificazione dei processi di realizzazione del prodotto come indicato dalla \nProcedura PS-08_01 u.r. (pianificazione dei processi di realizzazione del prodotto). \n7) ARCHIVIAZIONE \nTutta la documentazione relativa al riesame del contratto viene registrata ed archiviata a cura del responsabile \ndell’ente Tecnico/Commerciale. \nLe offerte validate vengono archiviate in apposito dossier, ordinate per numero dell’ordine di riferimento. \nIl modulo MR-08_01 (scheda di fattibilità prodotto) viene archiviato dall’ente Tecnico/Commerciale \nIl modulo MR-08_02 (introduzione/modifica particolari) viene archiviato dall’ente Tecnico/Commerciale \n8) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità di OVV: \nDocum. \nTitolo \nPS-08_01 \nPianificazione dei processi di realizzazione del prodotto \nIL-08_02 \nIntroduzione e modifica del prodotto \nIL-08_15 \nNesting per preventivi \n \n9) DOCUMENTI DI REGISTRAZIONE RICHIAMATI \n \nDocum. \nTitolo \nMR-08_01 \nScheda fattibilità prodotto",
+        "metadata": {
+          "child_index": 6,
+          "doc_id": "a961f447bf86890c",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-08_02_Rev03_Riesame dei requisiti del cliente.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2704}",
+          "title": "PS-08_02_Rev03_Riesame dei requisiti del cliente",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014084507042253521,
+        "score_rerank": 0.8412889838218689,
+        "_gate_raw": 0.8412889838218689,
+        "_gate_score": 0.83575574699237
+      },
+      {
+        "id": "bd0dc86f0cbd23fbc49b2ad3b95abcb83021af07",
+        "text": "Istruzione Di Lavoro \n \nIL-07_11 \nTitolo procedura: \nGestione della documentazione di origine esterna \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n5/5 \n \nPS-08_02 \nRiesame dei requisiti del cliente \nIL-07_12 \nGestione dei dati e delle registrazioni informatiche",
+        "metadata": {
+          "child_index": 7,
+          "doc_id": "e1d1eeeda9b80ea7",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\IL-07_11_Rev02_Gestione documentazione di origine esterna.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 275}",
+          "title": "IL-07_11_Rev02_Gestione documentazione di origine esterna",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013513513513513514,
+        "score_rerank": 0.2144186645746231,
+        "_gate_raw": 0.2144186645746231,
+        "_gate_score": 0.1870304738716922
+      }
+    ]
+  },
+  {
+    "question": "Quali fasi compongono l’analisi FMEA e come vengono valutati i rischi durante lo sviluppo del prodotto?",
+    "answer": "La FMEA (Failure Mode and Effect Analysis) è una tecnica di analisi dei possibili modi di guasto e delle loro conseguenze utilizzata per identificare e valutare i rischi associati a un prodotto o processo. Ecco le fasi principali dell'analisi FMEA:\n\n1. **Operazioni preliminari**: il team composto da ente Tecnico, ente Produzione e ente Qualità prende in esame la documentazione tecnica fornita dall'ente Tecnico e identifica le caratteristiche significative e/o variabili durante il processo (IL-08_04, p. 2).\n2. **Valutazione delle cause di guasto**: il team valuta gli indici relativi ai possibili modi, cause ed effetti delle potenziali anomalie attraverso l'assegnazione di un punteggio da 1 a 10 (IL-08_04, p. 3).\n3. **Pianificazione dei processi e attrezzature**: la FMEA delibera la pianificazione dei processi e delle attrezzature attraverso l'analisi preventiva dei possibili modi di guasto e guida la revisione dei flussi e dei metodi di lavoro della produzione (PS-08_03, p. 5).\n\nI rischi vengono valutati utilizzando un punteggio da 1 a 10 per ciascun fattore critico identificato durante l'analisi FMEA. Il punteggio viene calcolato sommando i punteggi dei tre fattori critici: probabilità di guasto, gravità del guasto e possibilità di prevenzione (IL-08_04, p. 3).\n\nLa valutazione dei rischi è quindi basata sulla sommatoria dei punteggi dei tre fattori critici identificati durante l'analisi FMEA.\n\nRisposta completa: La FMEA è una tecnica utilizzata per identificare e valutare i rischi associati a un prodotto o processo. Le fasi principali dell'analisi FMEA sono le operazioni preliminari, la valutazione delle cause di guasto e la pianificazione dei processi e attrezzature. I rischi vengono valutati utilizzando un punteggio da 1 a 10 per ciascun fattore critico identificato durante l'analisi FMEA.\n\nFonte: IL-08_04 (Analisi FMEA), p. 2 e PS-08_03 (Processo di industrializzazione del prodotto), p. 5.",
+    "contexts": [
+      {
+        "id": "05753d3abc7400d64a29f666c70332f5bfd6d63d",
+        "text": "Istruzione Di Lavoro \n \nIL-08_04 \nTitolo procedura: \nAnalisi metodi ed effetti potenziali anomalie (FMEA) \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n2/5 \n \n1) SCOPO  \nLa presente Istruzione di Lavoro definisce le modalità operative per l’applicazione della tecnica di processo \nFMEA (Failure Mode and Effect Analysis).  \nLo scopo è quello di individuare, fra le caratteristiche significative dei nuovi prodotti, quelle che richiedono una \nparticolare attenzione durante la fase di controllo e miglioramento del processo. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001 \n▪ \nUNI ISO 45001 \n3) CAMPO DI APPLICAZIONE \nLa presente Istruzione di Lavoro si applica a: \n▪ \nnuovi prodotti durante la fase di sviluppo prodotto  \n▪ \nprodotti in gestione in fase di verifica e miglioramento del processo. \n4) RESPONSABILITÀ \nL’ente Tecnico ha la responsabilità di supervisionare la corretta applicazione della tecnica FMEA. \nL’ente Qualità collabora per la determinazione delle caratteristiche storiche dei prodotti similari. \nL’ente Produzione collabora durante la fase di applicazione della tecnica FMEA. \n5) MODALITÀ OPERATIVE \n5.1) operazioni preliminari \nIl team composto da: \n▪ \nente Tecnico \n▪ \nente Produzione \n▪ \nente Qualità \nprende in esame la documentazione tecnica fornita dall’ente Tecnico. Sulla base delle considerazioni \nemerse, evidenzia le caratteristiche ritenute significative e/o variabili durante il processo. \nL’ente Qualità provvede ad elencare le caratteristiche significative sul modulo MR-08_07 (Analisi FMEA). \n \n5.2) valutazione delle cause di guasto \nIl team provvede a valutare gli indici relativi ai possibili modi, cause ed effetti delle potenziali anomalie, \nattraverso l’assegnazione di un punteggio da",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "9496bf73d1020a7a",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_04_Rev02_Analisi FMEA.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_04_Rev02_Analisi FMEA",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015873015873015872,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "0fbe6f703950b77461c32bbea821673ec45450f0",
+        "text": "enti \nle attrezzature e/o i cicli di lavorazione e controllo già in uso. \nLe suddette attività andranno sviluppate nel rispetto dell’Istruzione IL- 08_02 u.r. Introduzione e modifica del \nprodotto. \n5.3) PIANIFICAZIONE PROCESSI E ATTREZZATURE \nDi fatto la FMEA delibera la pianificazione dei processi e delle attrezzature attraverso l’analisi preventiva dei \npossibili modi di guasto e guida la revisione dei flussi e dei metodi di lavoro della produzione. \nL’analisi delle caratteristiche di prodotto che si associano a classificazione di tipo S / SS o comunque \npotenzialmente critiche per le implicazioni tecnologiche legate al parco macchine di OVV e dei propri fornitori, \nobbligano il GdL a: \n- \nvarare di un piano di progettazione, disegnazione e costruzione mezzi di produzione, quali stampi, maschere \ndi assemblaggio e saldatura (vedere IL-08_20_u.r.) \n- \nvarare di un piano di progettazione, disegnazione e costruzione dime e maschere di controllo (vedere IL-\n08_20_u.r.) \n \nLa necessità di prevedere una dima di controllo ed attrezzature tipo “poka yoke” a presidio delle caratteristiche di \nprodotto va riesaminata collegialmente e prende spunto anche dai dati della non qualità (reclami, scarti, resi \nCliente) di prodotti similari con applicazioni analoghe, in accordo alla procedura PS-08_08 u.r. (Controllo degli \noutput non conformi). \nLe stesse attrezzature di produzione potranno integrare, con adeguati riferimenti e guide, quegli elementi ausiliari \no complementari al controllo del corretto posizionamento necessari a garantire il rispetto dei requisiti dimensionali \ne geometrici previsti a disegno.",
+        "metadata": {
+          "child_index": 8,
+          "doc_id": "bb81152ec08bd2c5",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-08_03_Rev03_Processo di industrializzazione del prodotto.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 3151}",
+          "title": "PS-08_03_Rev03_Processo di industrializzazione del prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014705882352941176,
+        "score_rerank": 0.8367491960525513,
+        "_gate_raw": 0.8367491960525513,
+        "_gate_score": 0.8200056821325354
+      },
+      {
+        "id": "2a638c50d42e71dc81da5d4f2f332d0ed7c879bb",
+        "text": "ture). \n▪ \nanalisi dei potenziali guasti FMEA ➔ in accordo alla Istruzione di Lavoro IL 08_04_u.r. (Analisi FMEA). \nTale analisi viene condotta al fine di individuare in modo preventivo eventuali guasti e/o difetti che \npotrebbero evidenziarsi durante il processo produttivo.  \nViene condotta per “codice” o per “famiglia di prodotti” a discrezione dell’ente Tecnico. \nI prodotti classificati come critici e/o rintracciabili IL 08_03_u.r. (Classificazione delle caratteristiche del \nprodotto) devono sempre essere oggetto di analisi FMEA. \n▪ \ndefinizione delle criticità ➔ in accordo alla Istruzione di Lavoro IL 08_03_u.r. (Classificazione delle \ncaratteristiche del prodotto).",
+        "metadata": {
+          "child_index": 5,
+          "doc_id": "45dd861850ba0d08",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-08_01_Rev02_Pianificazione dei processi.pdf",
+          "span": "{\"start_char\": 3056, \"end_char\": 3734}",
+          "title": "PS-08_01_Rev02_Pianificazione dei processi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 0.8096833229064941,
+        "_gate_raw": 0.8096833229064941,
+        "_gate_score": 0.7901638482388408
+      },
+      {
+        "id": "f48f209076b1e3ad70fc96ffb0a966cafcd2be91",
+        "text": "Procedura Qualità \n(UNI EN ISO 9001) \nPS-08_03 \nTitolo procedura: \nProcesso di industrializzazione prodotto \nRevisione \nData emiss: \n03 \n12/04/21 \n \n \n8/8 \n \nIL-08_13 \nRintracciabilità del prodotto \nIL-08_04 \nAnalisi FMEA \nIL-08_05 \nGestione delle attrezzature \nIL-08_16 \nDocumentazione tecnica \nIL-08_17 \nCreazione file di taglio \nIL-08_18 \nRealizzazione tubi \nIL-08_19 \nVerifica e realizzazione disegni per la fase di piega \nIL-08_20 \nProgettazione attrezzature",
+        "metadata": {
+          "child_index": 13,
+          "doc_id": "bb81152ec08bd2c5",
+          "page": 8,
+          "parent_group": 4,
+          "source": "data\\pdfs\\PS-08_03_Rev03_Processo di industrializzazione del prodotto.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 463}",
+          "title": "PS-08_03_Rev03_Processo di industrializzazione del prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.012658227848101266,
+        "score_rerank": 0.2152450978755951,
+        "_gate_raw": 0.2152450978755951,
+        "_gate_score": 0.13475817646508678
+      }
+    ]
+  },
+  {
+    "question": "Quali criteri vengono utilizzati per qualificare e valutare i fornitori e con quale frequenza vengono rivalutati?",
+    "answer": "Gentile utente, in base alle informazioni fornite dalle fonti (PS-08_04_Rev02_Gestione dell'approvvigionamento e IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori), i criteri utilizzati per qualificare e valutare i fornitori sono:\n\n* Qualità delle forniture\n* Qualità del servizio\n* Affidabilità qualitativa\n* Coerenza dei termini di consegna\n* Competitività\n* Capacità di contribuzione al continuo miglioramento del prodotto OVV\n* Rispetto delle prescrizioni normative in materia di ambiente e SSL\n* Rispetto delle prassi operative relative al sistema di gestione ambientale e SSL in caso di erogazione di servizi sul sito OVV\n\nLa valutazione complessiva delle prestazioni dei fornitori viene effettuata tramite l'attribuzione di un punteggio che tiene conto dei criteri sopra menzionati. Il sistema di valutazione è costituito da indicatori in grado di misurare la prestazione in termini dinamici, periodicamente aggiornato durante il rapporto di fornitura.\n\nLa frequenza con cui i fornitori vengono rivalutati non è specificata esplicitamente nelle fonti, ma si può dedurre che la valutazione sia periodica e che i fornitori siano rivalutati in base alle prestazioni complessive. In particolare, il documento PS-08_04_Rev02_Gestione dell'approvvigionamento menziona la \"riqualificazione\" dei fornitori correnti (quelli con cui OVV ha rapporti attivi di fornitura da almeno tre anni), mentre il documento IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori parla di \"valutazione periodica delle prestazioni\".\n\nIn sintesi, i criteri utilizzati per qualificare e valutare i fornitori sono quelli sopra menzionati, mentre la frequenza con cui i fornitori vengono rivalutati non è specificata esplicitamente nelle fonti.",
+    "contexts": [
+      {
+        "id": "f3c39578c107f4e5f139720eb1722e8ff3e9f81c",
+        "text": "tuata seguendo le prescrizioni riportate nell’Istruzione di Lavoro \nIL-08_06 u.r. (Qualificazione e valutazione dei Fornitori). \n5.1.4) Ri-qualificazione fornitori correnti \nPer fornitori correnti si intendono quelli con cui OVV ha rapporti attivi di fornitura (da almeno tre anni) e \nper i quali vuole procedere ad una riqualifica, secondo quanto prescritto dal proprio Sistema di \nGestione. I fornitori saranno rivalutati in termini di prestazioni complessive, secondo le prescrizioni \nriportate nell’Istruzione di Lavoro IL-08_06 u.r. (Qualificazione e valutazione dei fornitori). \n5.1.5) Valutazione complessiva delle prestazioni dei Fornitori:  \n         Vendor Rating e definizione Elenco Fornitori Preferenziali \nI fornitori acquisiti vengono valutati tramite l’attribuzione di un punteggio che tiene conto di: \n▪ \nqualità delle forniture \n▪ \nqualità del servizio \n La valutazione complessiva delle prestazioni delle forniture verrà riportata nel Supplier Vendor Rating, \nsecondo quanto indicato nell’Istruzione di Lavoro IL-08_06 u.r.  (Qualificazione e valutazione dei \nfornitori). \nTale valutazione sarà lo strumento tramite il quale OVV definisce e seleziona i propri fornitori, quali \nparte integrante del miglioramento del processo organizzativo e produttivo, sui quali puntare",
+        "metadata": {
+          "child_index": 8,
+          "doc_id": "c71df829f6a38d83",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-08_04_Rev02_Gestione dell'approvvigionamento.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2818}",
+          "title": "PS-08_04_Rev02_Gestione dell'approvvigionamento",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.01639344262295082,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "17f3bc166e96fa0b9e7ad685b3bc95ef0d62ad1c",
+        "text": "Istruzione Di Lavoro \n \nIL-08_06 \nTitolo procedura: \nQualificazione e Valutazione periodica performance dei fornitori \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n2/8 \n \n1) SCOPO  \nLa presente procedura definisce i criteri, le modalità operative e le responsabilità per la qualificazione e il \nmonitoraggio periodico delle prestazioni dei fornitori. Lo scopo è quello di gestire un parco fornitori in grado di \ngarantire livelli di: \n▪ \naffidabilità qualitativa \n▪ \ncoerenza dei termini di consegna \n▪ \ncompetitività \n▪ \ncapacità di contribuzione al continuo miglioramento del prodotto OVV \n▪ \nrispetto delle prescrizioni normative in materia di ambiente e SSL \n▪ \nrispetto delle prassi operative relative al sistema di gestione ambientale e SSL in caso di erogazione di \nservizi sul sito OVV \n▪ \nrispetto dei requisiti prestazionali ambientali eventualmente richiesti per i processi svolti \n \nIl sistema di valutazione delle prestazioni si prefigge, dunque, di estendere presso i fornitori i principi                \n“supplier performances”, “zero defects”, ”on-time delivery”, “supplier competitiveness”, tramite un metodo di \nvalutazione costituito da indicatori in grado di misurare la prestazione in termini dinamici, periodicamente \naggiornato durante il rapporto di fornitura. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001 \n▪ \nUNI ISO 45001 \n3) CAMPO D’APPLICAZIONE \nLa presente procedura si applica alla valutazione delle prestazioni dei fornitori di materiali e servizi \ndirettamente o indirettamente legati alla qualità del prodotto finale.  \nSi applica inoltre ai fornitori di prodotti/impianti/servizi necessari al mantenimento e controllo degli aspetti \nambientali e della salute e sicurezza dei lavoratori di OVV",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "5427271e04a1a4ab",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014084507042253521,
+        "score_rerank": 0.9886267781257629,
+        "_gate_raw": 0.9886267781257629,
+        "_gate_score": 0.8492555248062279
+      },
+      {
+        "id": "f6327e9ae30eb69a6268d24c15e4197600b20db2",
+        "text": "Istruzione Di Lavoro \n \nIL-08_06 \nTitolo procedura: \nQualificazione e Valutazione periodica performance dei fornitori \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n3/8 \n \n▪ \nqualità  \n▪ \namministrazione \n▪ \nresponsabile ambiente e sicurezza. \n \n 5) MODALITÀ OPERATIVE  \n5.1   Criteri di valutazione delle prestazioni \nLa valutazione e la misurazione delle prestazioni dei fornitori hanno come obiettivo la gestione delle forniture \nesterne quali parte integrante dei processi produttivi ed organizzativi di OVV, in modo tale da creare valore \naggiunto sul prodotto e posizionamento competitivo verso il cliente finale. \nLa misura delle prestazioni dei fornitori non considererà unicamente le condizioni esclusivamente economiche, \nma terrà in considerazione i principi già menzionati e, quindi, il livello di competitività complessiva di fornitura. \nI risultati della valutazione hanno lo scopo di fornire all’ente Acquisti uno strumento oggettivo per selezionare i \nfornitori più competitivi e di mantenere un monitoraggio delle forniture nel tempo, definendo un processo di \n“sourcing” efficiente tramite la gestione dinamica dell’anagrafica fornitore. \n \nIl risultato finale consiste nell’identificazione di una lista di fornitori maggiormente competitivi sui quali fare \nriferimento sia per definire le politiche d’acquisto a medio termine che per lo sviluppo di nuovi prodotti. \nIl sistema si basa su due tipi di valutazione: \n- \n“statica”, ossia basata sulla verifica preliminare delle capacità tecnico-organizzative e produttive \n- \n“dinamica”, ossia basata sulla verifica periodica delle prestazioni delle forniture assegnate \n \n5.2 Valutazione “statica” \nLa valutazione prevede un punteggio massimo assegnato di 60 punti; tale punteggio viene attribuito a fronte \ndella storicit",
+        "metadata": {
+          "child_index": 3,
+          "doc_id": "5427271e04a1a4ab",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 0.9438643455505371,
+        "_gate_raw": 0.9438643455505371,
+        "_gate_score": 0.2559593171384533
+      }
+    ]
+  },
+  {
+    "question": "Come sono classificati i tipi di caratteristiche del prodotto e quali parametri determinano la classe?",
+    "answer": "Sulla base delle informazioni fornite dalle fonti [1], [2] e [3], i tipi di caratteristiche del prodotto sono classificati in base alla loro importanza, che dipende dalle conseguenze di un eventuale scostamento rispetto alle specifiche tecniche.\n\nLe classi di importanza sono:\n\n* Critico: caratteristiche che possono compromettere la sicurezza o la conformità (p. 3 e p. 5)\n* Importante: caratteristiche che possono influire sulla funzionalità, affidabilità o sicurezza del prodotto (p. 2 e p. 5)\n* Secondaria: caratteristiche che non hanno un impatto significativo sulla sicurezza o la conformità (p. 3)\n\nI parametri utilizzati per determinare la classe di importanza sono:\n\n* Normative internazionali di riferimento\n* Uso cui il prodotto è destinato\n* Grado di precisione ed affidabilità dei mezzi produttivi\n* Processo produttivo individuato\n* Grado di rilevabilità dell'eventuale non conformità\n* Capacità di controllo delle caratteristiche\n* Comunicazioni, richieste e/o esigenze indicate dal Cliente\n* Impatti sull'ambiente in fase di uso e smaltimento\n\nI criteri per l'attribuzione della classificazione alle caratteristiche di prodotto sono riportati nel quadro allegato alla fonte [3].",
+    "contexts": [
+      {
+        "id": "c0039949db9651ca13d1eb8db30d426ad332b2a4",
+        "text": "Istruzione Di Lavoro \n \nIL-08_03 \nTitolo procedura: \nClassificazione delle caratteristiche di prodotto \nRevisione \n \nData emiss: \n \n30/11/98 \n \n05 \n30/09/24 \n \n \n3/8 \n \n5.2 Individuazione delle caratteristiche di prodotto \nI fattori che devono essere considerati al fine della classificazione delle caratteristiche sono: \n▪ normative internazionali di riferimento \n▪ uso cui il prodotto è destinato (laddove comunicato dal Cliente); \n▪ grado di precisione ed affidabilità dei mezzi produttivi (in base alla ripetibilità e riproducibilità delle suddette \ncaratteristiche); \n▪ processo produttivo individuato (es. saldatura, verniciatura, TT, Trattamenti galvanici definiti “speciali”) \n▪ grado di rilevabilità dell’eventuale non conformità; \n▪ capacità di controllo delle suddette caratteristiche; \n▪ comunicazioni, richieste e/o esigenze indicate dal Cliente; \n▪ eventuali impatti sull’ambiente in fase di uso e smaltimento \n \n5.3 Classificazione delle caratteristiche \nL’ente Tecnico, dopo aver svolto l’analisi dei potenziali modi di guasto e delle applicazioni in esercizio da parte \ndell’utilizzatore finale, provvede ad individuare le caratteristiche di prodotto “significative” ed a classificarle \nall’interno della documentazione (disegni).  \nSi precisa che tale analisi, condotta internamente, non si sovrappone alla classificazione delle caratteristiche \ncomunque già identificate dal Cliente sui disegni rilasciati ad OVV e/o all’applicazione delle normative \ninternazionali. \nDurante tale analisi a ciascuna caratteristica prevista per il prodotto viene attribuita una “Classe di \nimportanza”, determinata (con priorità decrescenti) come segue: \n• \nlo scostamento dalle prescrizioni specifiche oltre a compromettere l’efficienza e/o l’utilizzazione del \nprodotto (sicurezza e/o conformità ",
+        "metadata": {
+          "child_index": 3,
+          "doc_id": "184f1984992603d3",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "b2b5ec3a5085822876608b78c22ef760aa6c4011",
+        "text": "rispetto della suddetta classificazione in tutte le fasi \ndei flussi di produzione, incluse le fasi di verifica del prodotto in accettazione e delibera del prodotto finito in \nspedizione. \n \n5) MODALITÀ OPERATIVE                                                               \n5.1 Generalità                                                                  \nLa classificazione delle caratteristiche consiste nella valutazione tecnica dei requisiti indicati dalla \ndocumentazione di riferimento normativa internazionale, del cliente con conseguente assegnazione di una \nclasse di importanza ad ogni caratteristica del prodotto. Le classi di importanza si differenziano in funzione \ndelle conseguenze che un eventuale scostamento rispetto alle specifiche tecniche provocherebbe sul prodotto \n(e/o sul complessivo al quale il prodotto è destinato) in relazione a: \n▪ sicurezza; \n▪ affidabilità; \n▪ funzionalità.",
+        "metadata": {
+          "child_index": 2,
+          "doc_id": "184f1984992603d3",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2435}",
+          "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.01639344262295082,
+        "score_rerank": 0.9139931797981262,
+        "_gate_raw": 0.9139931797981262,
+        "_gate_score": 0.8917387364916322
+      },
+      {
+        "id": "e64c1e7c986385fc17abffd02bf8091fdc6e8335",
+        "text": "Istruzione Di Lavoro \n \nIL-08_03 \nTitolo procedura: \nClassificazione delle caratteristiche di prodotto \nRevisione \n \nData emiss: \n \n30/11/98 \n \n05 \n30/09/24 \n \n \n5/8 \n \nImportante \nIndicazione secondo \nprocedure \ncliente/normativa \nTolleranze, \nquote riquadrate \necc. \n+ \n/ \nSecondaria \nIndicazione secondo \nprocedure \ncliente/normativa \n/ \n- \n/ \n \nAl fine di definire criteri standard per l’attribuzione della classificazione alle caratteristiche di prodotto identificate \ncome significative da OVV, si rilasciano i seguenti esempi a mezzo di un quadro che costituisce un riferimento ma \nnon riveste carattere esaustivo: \n \nCLASSE DI \nIMPORTANZA \nMaterie prime \nSemilavorati \nComponenti \nProdotto finito \nLamierati in genere \nParticolari stampati, \ntranciati, piegati, \nsaldati, verniciati, \ncon prot. superf. \nProdotti commerciali \no realizzati su \nspecifica \nTutti \n“Report” o \nRintracciabile \nProprietà dei \nmateriali richiamate \nspecificatamente a \ndisegno \n \nSaldature con \ncaratteristiche \nstrutturali che \npossono \npregiudicare la \nsicurezza (in genere \nclassificate ISO5817 \n- B) \nCaratteristiche \nidentificate a \ndisegno dal Cliente \nCaratteristiche \nidentificate a \ndisegno dal Cliente  \nCritico \nProprietà dei \nmateriali richiamate \nspecificatamente a \ndisegno \n \nSaldature strutturali \n(in genere \nclassificate ISO5817 \n- C), trattamenti \ntermici di \nindurimento e \ngalvanici, quote \nritenute critiche etc \nCaratteristiche \nidentificate a \ndisegno dal Cliente \netc \nCaratteristiche di \nprodotto che \nimpattano sulla \nfunzionalità \nImportante \nSpessore, \ncaratteristiche \nchimiche e/o \nproprietà \nmeccaniche (carico \ndi rottura, \nsnervamento, % di \nallungamento) \nSpessore del riporto \ndi verniciatura, \ninterassi fori \ncorrelati, saldature \ndi giunzione, quote \ncon indicazioni di \ntolle",
+        "metadata": {
+          "child_index": 7,
+          "doc_id": "184f1984992603d3",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014705882352941176,
+        "score_rerank": 0.8184592127799988,
+        "_gate_raw": 0.8184592127799988,
+        "_gate_score": 0.7714851571467248
+      }
+    ]
+  },
+  {
+    "question": "Quali controlli devono essere effettuati sui prodotti acquistati in ingresso e come vengono gestite le non conformità?",
+    "answer": "Sulla base delle informazioni fornite dalle fonti citate, ecco le risposte alle tue domande:\n\n**Controlli sui prodotti acquistati in ingresso:**\n\n*   I controlli da effettuare al ricevimento sono:\n    *   Verifica documentale\n    *   Verifica delle caratteristiche tecniche (PS-08_04_Rev02_Gestione dell'approvvigionamento, p. 8)\n*   Le modalità relative al controllo del prodotto sono riportate nell'Istruzione IL-08_07 u.r. (Controllo del prodotto acquistato)\n\n**Gestione delle non conformità:**\n\n*   Se durante i controlli si dovessero riscontrare dei prodotti non conformi, il materiale dovrà essere gestito come riportato nella Procedura PS-08_08 u.r. (Controllo degli output non conformi) (PS-08_04_Rev02_Gestione dell'approvvigionamento, p. 8)\n*   Nel caso in cui vengano rilevate non conformità su un numero di campioni uguale o superiore al numero N.R (indicato sulla scheda di campionamento applicata), l’intero lotto consegnato viene reso al fornitore attivandosi secondo quanto indicato nella PS-08_08 u.r. (Controllo degli output non conformi) (IL-08_07_Rev02_ Controllo del prodotto acquistato, p. 5)\n\n**Registrazione e archiviazione:**\n\n*   Tutte le prove, i controlli e i collaudi effettuati durante l’intero ciclo produttivo, vengono registrati su opportuna modulistica ed archiviati in accordo alla Procedura PS-07_04 u.r. (Gestione dei documenti di registrazione) (PS-08_05_Rev02_Produzione ed erogazione dei servizi, p. 4)\n\n**Documenti correlati:**\n\n*   La presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione OVV:\n    *   PS-07_04 (Gestione dei documenti di registrazione)\n    *   PS-08_01 (Pianificazione dei processi)",
+    "contexts": [
+      {
+        "id": "e4e4d6d4b5254cc500ea67bf528313400242b698",
+        "text": "egrante del processo produttivo o destinato al cliente. \nA tal fine vengono definiti i controlli da effettuare al ricevimento: \n▪ \nverifica documentale  \n▪ \nverifica delle caratteristiche tecniche  \nLe modalità relative al controllo del prodotto sono riportate nell’Istruzione IL-08_07 u.r. (Controllo del \nprodotto acquistato). \nSe durante i controlli si dovessero riscontrare dei prodotti non conformi, il materiale dovrà essere gestito \ncome riportato nella Procedura PS-08_08 u.r. (Controllo degli output non conformi). \n8) ARCHIVIAZIONE \nLa documentazione emessa per identificare, selezionare, qualificare, valutare ed attivare il fornitore (es. \nofferte commerciali, lettere di assegnazione ed ordini d’acquisto OVV, ed i documenti contrattuali in \ngenere) saranno archiviati a cura dell’ente Acquisti e conservati per un periodo minimo di 10 anni (se \nnon diversamente specificato). \nI moduli di registrazione compilati vengono conservati secondo le disposizioni indicate nella Procedura \nPS-07_04 u.r. (Gestione dei documenti di registrazione). \n \n \n \n9) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione OVV: \nDocum. \nTitolo \nPS-07_04 \nGestione dei documenti di registrazione \nPS-08_01 \nPianificazione dei processi",
+        "metadata": {
+          "child_index": 14,
+          "doc_id": "c71df829f6a38d83",
+          "page": 8,
+          "parent_group": 4,
+          "source": "data\\pdfs\\PS-08_04_Rev02_Gestione dell'approvvigionamento.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2828}",
+          "title": "PS-08_04_Rev02_Gestione dell'approvvigionamento",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013888888888888888,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "98ad96ad95f1aa18ace28cde683c798bc19c6c90",
+        "text": "Istruzione Di Lavoro \n \nIL-08_07 \nTitolo procedura: \nControllo del prodotto acquistato \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n7/8 \n \nI contenitori/cassoni provenienti dai clienti devono risultare preventivamente puliti internamente ed \nesternamente ed in particolar modo non devono presentare etichettature di alcun genere. In caso contrario, \nl’addetto di magazzino provvede alla pulizia degli stessi comunicando la non conformità rilevata all’ente \nLogistica. Quest’ultima informa il cliente affinché provveda per evitare il ripetersi della non conformità. In \nquesta fase verrà valutata l’imputazione degli oneri sostenuti. \n \n▪ Attrezzature \nLe attrezzature fornite dal cliente vengono gestite seguendo le indicazioni fornite dal cliente stesso. In \nassenza di documentazione specifica ed indicazioni formalizzate dal Cliente, OVV applica i medesimi criteri \napplicati per la gestione e manutenzione delle proprie attrezzature (vedere IL-07_01 u.r.Gestione della \nManutenzione). \n4.5) Danneggiamenti e smarrimenti \nQualora il prodotto fornito dal cliente venga danneggiato o smarrito, l’ente Logistica provvede a informare \nl’ente Qualità che comunica l’accaduto al cliente attivandosi secondo quanto indicato nella Procedura PQ-\n08_08 u.r. (Controllo degli output non conformi). \n \n5) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità OVV: \nDocum. \nTitolo \nPS-08_01 \nPianificazione dei processi  \nPS-08_06 \nIdentificazione e rintracciabilità \nPS-08_07 \nProtezione e gestione dei materiali e dei prodotti \nPS-08_08 \nControllo degli output non conformi \nIL-07_01 \nGestione della manutenzione \nIL-08_03 \nClassificazione delle caratteristiche del prodotto) \nSA007 \nProcedura di campionat",
+        "metadata": {
+          "child_index": 11,
+          "doc_id": "780c7cbc377f37e0",
+          "page": 7,
+          "parent_group": 3,
+          "source": "data\\pdfs\\IL-08_07_Rev02_ Controllo del prodotto acquistato.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_07_Rev02_ Controllo del prodotto acquistato",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 0.9191014170646667,
+        "_gate_raw": 0.9191014170646667,
+        "_gate_score": 0.9012984021957412
+      },
+      {
+        "id": "24d94f3fc986a6807974c52a50fc27772727c542",
+        "text": "assistenza cliente.  \nConcorrono, inoltre, eventuali riscontri derivanti da prodotti similari. \nL’ente Qualità, durante le fasi produttive, interviene eseguendo ulteriori controlli sul prodotto. \nAl termine dei controlli l’operatore riconsegna gli eventuali strumenti all’ente Qualità. \nAl termine della fase di produzione il materiale viene reso disponibile per il prelievo del magazzino.  \nNel caso si rilevi una non conformità, si procede all’isolamento del materiale ed all’identificazione dello \nstesso secondo la procedura PQ-08_08 u.r. (Controllo degli output non conformi).  \nSui prodotti per i quali si siano evidenziate (in qualsiasi fase del processo) particolari criticità, l’ente \nQualità può decidere di attivare la procedura di controllo al 100%.  \nTale procedura prevede il controllo al 100% dei prodotti durante la fase produttiva “critica” e il controllo \nal 100% dei prodotti prima della spedizione al cliente, in modo da monitorarne l’affidabilità. \nNel caso si rilevi una non conformità, si procede all’isolamento del materiale ed all’identificazione dello \nstesso secondo la procedura PQ-08_08 u.r. (Controllo degli output non conformi). \n \n6) REGISTRAZIONI \nTutte le prove, i controlli e i collaudi effettuati durante l’intero ciclo produttivo, vengono registrati su \nopportuna modulistica ed archiviati in accordo alla Procedura PS-07_04 u.r. (Gestione dei documenti di \nRegistrazione). \n \n \n \n7) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione di OVV:",
+        "metadata": {
+          "child_index": 6,
+          "doc_id": "d7b8f6967b0b23f2",
+          "page": 4,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-08_05_Rev02_Produzione ed erogazione dei servizi.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 3083}",
+          "title": "PS-08_05_Rev02_Produzione ed erogazione dei servizi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.0136986301369863,
+        "score_rerank": 0.8321267366409302,
+        "_gate_raw": 0.8321267366409302,
+        "_gate_score": 0.7951835653858098
+      },
+      {
+        "id": "3c2ea654a86a0fa15ea328a508f0468da6c7b9e4",
+        "text": "Istruzione Di Lavoro \n \nIL-08_07 \nTitolo procedura: \nControllo del prodotto acquistato \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n5/8 \n \nNel caso in cui vengano rilevate non conformità su un numero di campioni uguale o superiore al numero N.R \n(indicato sulla scheda di campionamento applicata), l’intero lotto consegnato viene reso al fornitore \nattivandosi secondo quanto indicato nella PS-08_08 u.r. (Controllo degli output non conformi). \nOgni controllo viene registrato sul sistema informatico, che evidenzia i valori rilevati per le caratteristiche \nsottoposte a verifica. \nIl materiale viene quindi identificato e reso disponibile per le successive lavorazioni secondo le disposizioni \ncontenute nella Procedura PS-08_07 u.r. (Protezione e gestione dei materiali e dei prodotti).  \nNel caso si rilevi una non conformità, si procede all’isolamento del materiale ed all’identificazione dello \nstesso secondo la procedura PQ-08_08 u.r. (Controllo degli output non conformi). \nIn caso di necessità, il materiale può essere immesso nel ciclo di produzione senza aver eseguito i controlli \nrichiesti previa autorizzazione dell’ente Qualità. Su tali prodotti verranno comunque eseguiti i controlli previsti \nin produzione secondo quanto indicato nei documenti applicabili. \n \n3.2.2.4) Analisi storiche dei dati relativi al controllo \nI dati registrati sul sistema informatico sono disponibili all’intera azienda e permettono di analizzare lo stato \nstorico del prodotto e del fornitore.  \nI dati registrati permettono la revisione controllata dei cicli di controllo in funzione dei dati storici nel rispetto \ndei documenti emessi dall’ente Tecnico nella fase di sviluppo prodotto. \nInoltre, in funzione dei dati storici, relativi alla qualità dei prodotti, vengono variati i piani di ",
+        "metadata": {
+          "child_index": 7,
+          "doc_id": "780c7cbc377f37e0",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\IL-08_07_Rev02_ Controllo del prodotto acquistato.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_07_Rev02_ Controllo del prodotto acquistato",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015151515151515152,
+        "score_rerank": 0.8073585033416748,
+        "_gate_raw": 0.8073585033416748,
+        "_gate_score": 0.7649646899404968
+      },
+      {
+        "id": "7e55985ce6c65b6d1fae7f8b58c8f8a98da66715",
+        "text": "o copia della concessione \ndi deroga. \nLa non conformità e i dati in essa contenuti vengono registrati sul sistema informatico aziendale. \nIl materiale rilavorato o riparato viene sottoposto nuovamente ai controlli previsti dai documenti applicabili \nin accordo alla presente procedura. \n \n6.1.3) Accettazione arrivi \nIl materiale proveniente dall’esterno viene depositato nell’area di Accettazione Arrivi. L’ente Qualità \nprovvede al controllo del materiale in conformità a quanto descritto nella IL-08_07 u.r. (Controllo del \nprodotto acquistato). Qualora venisse riscontrata una non conformità, si provvede alla compilazione del \nmodulo MR-08_76 (Rapporto di Non Conformità) secondo le modalità indicate nella presente procedura. \nL’ente Qualità identifica il prodotto con il cartellino identificativo e procede all’esame della non conformità. \n6.1.4) Produzione  \nI reparti produttivi possono rilevare una non conformità durante lo svolgimento delle attività produttive \noppure in seguito ai controlli effettuati durante il ciclo di controllo previsto per la produzione. \nL’addetto che rileva una probabile non conformità, interrompe la lavorazione ed appone sul materiale il \ncartellino identificativo comunicando al proprio responsabile la presenza del difetto il quale provvede a \nsegnalarlo all’ente Qualità affinché il materiale venga depositato nell’area “materiale sospeso”. \nL’ente Qualità si attiva ed agisce come indicato al punto 6.1.2 della presente procedura.",
+        "metadata": {
+          "child_index": 6,
+          "doc_id": "1fa36d95a636cbb4",
+          "page": 4,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-08_08_Rev02_Controllo degli output non conformi.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 3004}",
+          "title": "PS-08_08_Rev02_Controllo degli output non conformi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 0.8050247430801392,
+        "_gate_raw": 0.8050247430801392,
+        "_gate_score": 0.7621173487591342
+      },
+      {
+        "id": "1764de1946338305bb1d139b5402d0db5637cfd3",
+        "text": "Istruzione Di Lavoro \n \nIL-08_07 \nTitolo procedura: \nControllo del prodotto acquistato \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n2/8 \n \n1) SCOPO E GENERALITÀ \nQuesta Istruzione di Lavoro definisce le modalità operative per il controllo in accettazione dei materiali di \nfornitura esterna. \nOVV si è strutturata impostando, a sistema informatico, tre magazzini documentali. Alla consegna di prodotti \nacquistati dall’esterno, viene caricato il magazzino 00 (magazzino prodotti da controllare). Se, a seguito del \ncontrollo di logistica/qualità, nella fase di accettazione il prodotto risulti conforme, viene trasferito dal \nmagazzino 00 al magazzino 10 (magazzino prodotto conforme). \nIn caso contrario, ovvero se il prodotto risulti non conforme, viene trasferito sul magazzino 01 (magazzino \nprodotti non conformi). \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001 \n▪ \nUNI ISO 45001 \n3) MODALITÀ OPERATIVE \n3.1) Definizione dei requisiti del prodotto \nL’ente Tecnico, in fase di e introduzione di nuovi prodotti e di modifica del prodotto corrente (vedere PS-\n08_01 u.r. Pianificazione dei processi), si attiva per definire le specifiche del prodotto richieste dal cliente e/o \nritenuti necessari in funzione del processo produttivo definito. \nL’ente Tecnico definisce, inoltre, le caratteristiche critiche (vedere IL 08_03 u.r. Classificazione \ncaratteristiche del prodotto) del prodotto in funzione dell’impatto che potrebbero avere sulla sicurezza, \nsull’affidabilità e sulla corretta funzionalità del prodotto in esercizio. \nI cicli di controllo, quindi, sono direttamente legati alla determinazione delle caratteristiche definite dall’ente \nTecnico e dalla compilazione della griglia di controllo presente nel sistema in",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "780c7cbc377f37e0",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_07_Rev02_ Controllo del prodotto acquistato.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_07_Rev02_ Controllo del prodotto acquistato",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 0.444665789604187,
+        "_gate_raw": 0.444665789604187,
+        "_gate_score": 0.3224556983248054
+      },
+      {
+        "id": "e0ae65b7ed6e38ea408c887082963f93f959742c",
+        "text": "da un reparto ad un altro, e delle \ntrasformazioni del proprio stato, pertanto è identificato mediante appositi cartellini sui quali è riportato il \nreparto/lavorazione successiva \nIn funzione della destinazione successiva prevista, il materiale è depositato in aree definite o a magazzino. \nQualora durante il processo produttivo si verificassero delle non conformità si agisce come indicato nella \nprocedura PS-08_08 u.r. (Controllo degli output non Conformi) e depositando il materiale nell’area dedicata. \nTale materiale passa quindi sotto la giurisdizione dell’ente Qualità, che ha la responsabilità di intervenire e di \ndefinire le opportune azioni correttive: \n- ripristino / rilavorazione; \n- scarto / rifiuto. \nIl prodotto rilavorato deve tassativamente essere ricontrollato secondo il piano di controllo rinforzato (100%) \nal fine di deliberarne l’idoneità all’impiego per le fasi successive. Tale delibera spetta all’ente Qualità. \n5.3) Identificazione finale e spedizione al Cliente \nI particolari che hanno superato le fasi finali devono sempre essere identificati con il cartellino di cui sopra in \ncui è riportata l’indicazione “lavorazione terminata”. Detto materiale potrà essere immagazzinati in attesa di \nspedizione. \nQualora il controllo finale rilevasse dei materiali non conformi, si agisce come indicato nella procedura PS-\n08_08 u.r. (Controllo degli output non Conformi) depositando il materiale nell’area dedicata.",
+        "metadata": {
+          "child_index": 4,
+          "doc_id": "7e63ae2eaae196e9",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-08_06_Rev02_Identificazione e rintracciabilità.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2969}",
+          "title": "PS-08_06_Rev02_Identificazione e rintracciabilità",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.01282051282051282,
+        "score_rerank": 0.2757526934146881,
+        "_gate_raw": 0.2757526934146881,
+        "_gate_score": 0.11637059919155043
+      }
+    ]
+  },
+  {
+    "question": "Quali procedure di controllo sono applicate durante la produzione per assicurare la conformità del prodotto?",
+    "answer": "Sulla base delle informazioni fornite dalle fonti, le procedure di controllo applicate durante la produzione per assicurare la conformità del prodotto sono le seguenti:\n\n1.  Definizione dei requisiti del prodotto (IL-08_10_Rev03_Controllo del prodotto in produzione, p.2)\n    *   L'ente Tecnico definisce i requisiti del prodotto richiesti dal Cliente e ritenuti necessari in funzione del processo produttivo definito.\n    *   Le caratteristiche critiche (vedere IL-08_03 Classificazione delle caratteristiche del prodotto) del prodotto sono definite in funzione dell'impatto che potrebbero avere sulla sicurezza, sull'affidabilità, sulla corretta funzionalità del prodotto in esercizio.\n2.  Cicli di controllo (IL-08_10_Rev03_Controllo del prodotto in produzione, p.3)\n    *   L'addetto al Controllo Qualità esegue i controlli previsti dal ciclo di controllo MR-08_63.\n    *   I cicli di controllo vengono aggiornati in funzione delle registrazioni relative ai controlli eseguiti precedentemente, a fronte di eventuali anomalie rilevate durante le precedenti produzioni o ad eventuali criticità evidenziate sulla base di resi, reclami o ritorni dalla rete di assistenza cliente.\n3.  Controllo dei prodotti in produzione (PS-08_05_Rev02_Produzione ed erogazione dei servizi, p.4)\n    *   L'ente Produzione esegue le operazioni indicate dal ciclo di lavorazione e dal ciclo di controllo presente sul sistema informatico gestionale.\n    *   Il controllo dei prodotti in produzione è sotto la diretta responsabilità dell'ente Produzione che si avvale del supporto dell'ente Qualità.\n4.  Controlli standard in assemblaggio (saldatura) (IL-08_10_Rev03_Controllo del prodotto in produzione, p.7)\n    *   In fase di assemblaggio è sempre necessario controllare l'assenza schizzi di saldatura, l'aspetto estetico del cordone, la presenza di tutti i componenti e le quote critiche.\n5.  Rintracciabilità dei particolari (PS-08_01_Rev02_Pianificazione dei processi, p.7)\n    *   È responsabilità della Produzione garantire l'identificazione dei particolari durante tutto il processo produttivo per mezzo dei cartellini di identificazione.\n6.  Controllo del prodotto acquistato (IL-08_07_Rev02_Controllo del prodotto acquistato, p.4)\n    *   Le caratteristiche di prodotto da controllare sono definite in funzione del tipo di applicazione e delle caratteristiche del processo produttivo utilizzato per la costruzione del prodotto.\n\nQueste procedure assicurano che i prodotti siano conformi ai requisiti richiesti dal Cliente e alle normative internazionali.",
+    "contexts": [
+      {
+        "id": "c4b70d77823388295166bd567e01a810d9575497",
+        "text": "Istruzione Di Lavoro \n \nIL-08_10 \nTitolo procedura: \nControllo del prodotto in produzione \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n22/11/22 \n \n \n2/9 \n \n1) SCOPO  \nQuesta Istruzione di Lavoro definisce le modalità operative per il controllo del prodotto durante le fasi di \nproduzione. Nel sistema informatico sono stati impostati due magazzini documentali. Durante la produzione \nviene caricato il magazzino WIP (magazzino Work In Progress). Qualora, dopo un controllo di qualità in \nqualsiasi fase del processo produttivo, il prodotto risultasse non conforme esso viene trasferito dal magazzino \nWIP al magazzino 01 (magazzino prodotti non conformi). \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001 \n▪ \nUNI ISO 45001 \n3) MODALITÀ OPERATIVE \n3.1) Definizione dei requisiti del prodotto \nL’ente Tecnico, in fase d’acquisizione di nuovi prodotti e introduzione di modifiche di prodotti corrente \n(vedere PS-08_01 u.r. Pianificazione dei processi di realizzazione del prodotto), si attiva per definire i \nrequisiti del prodotto richiesti dal Cliente e ritenuti necessari in funzione del processo produttivo definito. \nL’ente Tecnico definisce inoltre le caratteristiche critiche (vedere IL-08_03 Classificazione delle \ncaratteristiche del prodotto) del prodotto, in funzione dell’impatto che potrebbero avere sulla sicurezza, \nsull’affidabilità, sulla corretta funzionalità del prodotto in esercizio. \nI cicli di controllo, quindi, sono direttamente legati alla definizione delle caratteristiche critiche effettuata \ndall’ente Tecnico e dalla compilazione della griglia di controllo presente nel sistema informatico aziendale \nControl Plan (MR-08_62). \n \n3.2) Cicli di controllo \nL’addetto al Controllo Qualità, (vedere PS-08_01 u.r. Pianifi",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "3fbf32a2fa1b02a1",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_10_Rev03_Controllo del prodotto in produzione",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014084507042253521,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "243347f5a9363fa34b7c6327773dcd8a39bc22b1",
+        "text": "Istruzione Di Lavoro \n \nIL-08_10 \nTitolo procedura: \nControllo del prodotto in produzione \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n22/11/22 \n \n \n3/9 \n \nViceversa, qualora dette registrazioni evidenzino che un prodotto o un processo sia affidabile (in quanto non \nsono state rilevate non conformità su un numero significativo di consegne precedenti), la frequenza di \ncontrollo subirà delle modifiche portandosi a livello “ridotto”. \n \n3.3 Attrezzamento \nPer entrare in produzione con un particolare, l’ente Produzione provvede alla preparazione della \ndocumentazione necessaria ad eseguire le fasi di lavoro (disegni, schede attrezzaggio, schede imballaggio \netc.).  \nL’ente Produzione, in accordo con l’ente Logistica provvede quindi alla preparazione della postazione di \nlavoro e dell’attrezzatura come precedentemente approvato. Ad attrezzamento ultimato, raggiunte le \ncondizioni che hanno permesso la concessione della delibera tecnica a produrre, il responsabile \ndell’attrezzamento, eventualmente coadiuvato dall’operatore addetto alla produzione, produce un particolare \ne lo sottopone alle verifiche di Qualità richieste dal ciclo di controllo MR-08_63.  \nQualora l’ente Produzione non sia in possesso degli strumenti necessari ai controlli previsti, ne fa richiesta \nall’ente Qualità. Nel caso in cui i controlli richiedano l’utilizzo di strumenti complessi (es. banco \ntridimensionale), il controllo verrà eseguito da personale dell’ente Qualità su richiesta della Produzione. \nDopo essersi accertato della conformità del particolare prodotto, il responsabile dell’attrezzamento, \nconsegnando all’operatore il campione sottoposto a controllo (adeguatamente identificato), rilascia il \nbenestare all’avvio della produzione all’operatore incaricato registrandone l’esito sulla bolla di ",
+        "metadata": {
+          "child_index": 3,
+          "doc_id": "3fbf32a2fa1b02a1",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_10_Rev03_Controllo del prodotto in produzione",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 0.9219417572021484,
+        "_gate_raw": 0.9219417572021484,
+        "_gate_score": 0.8353811800564853
+      },
+      {
+        "id": "750eb8f2d751626f23ebab9bfd8397217493cb5e",
+        "text": "Procedura Sistema \nPS-08_05 \nTitolo procedura: \nProduzione ed erogazione dei servizi \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n4/5 \n \nDurante le fasi del processo produttivo, l’ente Produzione esegue le operazioni indicate dal ciclo di \nlavorazione e dal ciclo di controllo presente sul sistema informatico gestionale.  \nIl controllo dei prodotti in produzione è sotto la diretta responsabilità dell’ente Produzione che si avvale \ndel supporto dell’ente Qualità. \nL’ente Produzione ha il compito di effettuare i controlli sui primi pezzi prodotti per dare il benestare \nall’avvio della produzione secondo quanto riportato nel ciclo di controllo, avvalendosi del supporto \ndell’ente Qualità. A tal fine verranno utilizzati strumenti di controllo in dotazione ai vari reparti oppure \nverrà fatta richiesta all’ente Qualità dello strumento adeguato o, nei casi critici, si richiederà l’assistenza \ndiretta dell’ente Qualità. \nIl ciclo di controllo, disponibile sul sistema informatico, prevede una serie di controlli durante \nl’esecuzione della produzione che tengano conto della classificazione delle caratteristiche del prodotto \n(vedere IL-08_03 u.r. Classificazione delle caratteristiche di prodotto) e delle caratteristiche del \nprocesso.  \nI cicli di controllo vengono aggiornati in funzione delle registrazioni relative ai controlli eseguiti \nprecedentemente, a fronte di eventuali anomalie rilevate durante le precedenti produzioni o ad eventuali \ncriticità evidenziate sulla base di resi, reclami o ritorni dalla rete di assistenza cliente.  \nConcorrono, inoltre, eventuali riscontri derivanti da prodotti similari. \nL’ente Qualità, durante le fasi produttive, interviene eseguendo ulteriori controlli sul prodotto. \nAl termine dei controlli l’operatore riconsegna gli eventuali strumenti all’",
+        "metadata": {
+          "child_index": 5,
+          "doc_id": "d7b8f6967b0b23f2",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\PS-08_05_Rev02_Produzione ed erogazione dei servizi.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-08_05_Rev02_Produzione ed erogazione dei servizi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 0.9182714819908142,
+        "_gate_raw": 0.9182714819908142,
+        "_gate_score": 0.8276408524177697
+      },
+      {
+        "id": "014497a93c8aa61b534dd4e972eafe5eafbfe283",
+        "text": "Istruzione Di Lavoro \n \nIL-08_10 \nTitolo procedura: \nControllo del prodotto in produzione \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n22/11/22 \n \n \n7/9 \n \nÈ necessario mantenere sotto osservazione delle dimensioni critiche, come indicato dai disegni di \nriferimento. Variazioni di tali quote sono sinonimo di deriva del processo.  \nL’operatore, durante il processo produttivo, è chiamato ad eseguire dei controlli periodici di dette quote \nmediante l’impiego di strumenti di controllo quali calibro, squadre, truschini ecc.  \n3.4.5.3 Filettature \nL’operatore, durante il processo produttivo, è chiamato ad eseguire dei controlli periodici dei filetti, per \nverificare la stabilità dei parametri macchina e l’eventuale usura degli utensili. \nIl controllo viene eseguito mediante Tamponi Filettati Passa-NonPassa in dotazione.  \n3.4.5.4 Pulizia/Sabbiatura \nL’operatore, durante il processo produttivo, è chiamato ove richiesto dal ciclo alla pulizia/sabbiatura dei \nparticolari prodotti. \nIl controllo di tali fasi avviene mediante il rispetto delle schede attrezzaggio macchina precedentemente \npredisposte e la verifica del risultato ottenuto mediante confronto a campione. \n \n3.4.6 Controlli standard in assemblaggio (saldatura) \nIn fase di assemblaggio è sempre necessario controllare: \n▪ \nAssenza schizzi di saldatura  \n▪ \nAspetto estetico del cordone \n▪ \nPresenza di tutti i componenti \n▪ \nQuote critiche \n3.4.6.1 Assenza schizzi di saldatura \nIl controllo viene eseguito mediante controllo visivo. Eventuali schizzi presenti devono essere rimossi \nmeccanicamente  \n3.4.6.2 Aspetto estetico del cordone \nIl controllo viene eseguito mediante controllo visivo riferito alle schede di accettabilità prodotto MR-08_65 \nStandard Accettabile. Il cordone deve essere disposto visivamente in mezzaria ri",
+        "metadata": {
+          "child_index": 11,
+          "doc_id": "3fbf32a2fa1b02a1",
+          "page": 7,
+          "parent_group": 3,
+          "source": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_10_Rev03_Controllo del prodotto in produzione",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 0.8723462224006653,
+        "_gate_raw": 0.8723462224006653,
+        "_gate_score": 0.730788018324277
+      },
+      {
+        "id": "64f75529386cedbc4f626b0999f244a254a7fb58",
+        "text": "Procedura Sistema \nPS-08_01 \nTitolo procedura: \nPianificazione e controlli operativi \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n7/9 \n \nÈ responsabilità della Produzione:  \n▪ verificare la presenza e la completezza della documentazione necessaria alla pianificazione della \nproduzione; \n▪ assicurare l’applicazione ed il rispetto dei Cicli di lavorazione e controllo; \n▪ garantire l’identificazione dei particolari durante tutto il processo produttivo per mezzo dei cartellini di \nidentificazione; \n▪ garantire (se espressamente richiesto) la rintracciabilità dei particolari durante tutto il processo produttivo \nin accordo a quanto indicato nella Istruzione di Lavoro IL-08_13_u.r. (Rintracciabilità del prodotto); \n▪ compilare e archiviare opportunamente la documentazione di registrazione. \n▪ verificare la completezza della documentazione in suo possesso; \n▪ assicurare la conformità dei particolari durante tutte le fasi di produzione; \n▪ eseguire i controlli prestabiliti nel ciclo di controllo; \n▪ utilizzare gli strumenti di controllo con cura; \n▪ rispettare i criteri di lavorazione definiti nella documentazione tecnica; \n▪ assicurarsi della completa efficienza/manutenzione dei mezzi di produzione \n▪ garantire il rispetto delle norme di sicurezza del SSL nelle aree di lavoro  \n▪ garantire il rispetto delle norme ambientali nelle aree di lavoro  \nÈ responsabilità della Qualità: \n▪ effettuare “Audit sul prodotto”, seguendo le indicazioni del ciclo di controllo  \n▪ intervenire in caso di non conformità; \n▪ verificare i parametri di processo impostati; \n▪ rendere disponibile la documentazione di supporto al processo (Schede di attrezzaggio, Schede di set-up \nmacchina, Schede di accettabilità, Schede di imballaggio); \n▪ interfacciarsi col Cliente per la richiesta del benestare della",
+        "metadata": {
+          "child_index": 13,
+          "doc_id": "45dd861850ba0d08",
+          "page": 7,
+          "parent_group": 4,
+          "source": "data\\pdfs\\PS-08_01_Rev02_Pianificazione dei processi.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-08_01_Rev02_Pianificazione dei processi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013888888888888888,
+        "score_rerank": 0.810210645198822,
+        "_gate_raw": 0.810210645198822,
+        "_gate_score": 0.5997488733365278
+      },
+      {
+        "id": "1d2b969c052a04d82682444fbdabc6077af2b303",
+        "text": "(Pianificazione dei processi) \nAlla prima produzione di qualsiasi componente e del prodotto finito, l’ente Produzione provvede a \nrealizzare dei campioni significativi del processo produttivo. \nL’ente Qualità provvede a: \n▪ \neseguire controlli dimensionali in accordo con la documentazione tecnica applicabile \n▪ \nverificare le eventuali certificazioni dei fornitori \n▪ \neseguire eventuali prove di laboratorio \n▪ \ncompilare la richiesta di benestare a cliente (ISIR/CQC)",
+        "metadata": {
+          "child_index": 2,
+          "doc_id": "d7b8f6967b0b23f2",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-08_05_Rev02_Produzione ed erogazione dei servizi.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 1999}",
+          "title": "PS-08_05_Rev02_Produzione ed erogazione dei servizi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.01639344262295082,
+        "score_rerank": 0.6402280926704407,
+        "_gate_raw": 0.6402280926704407,
+        "_gate_score": 0.24126876662089453
+      },
+      {
+        "id": "1affd78e7a802ead670f9c1958f357897130e941",
+        "text": "Istruzione Di Lavoro \n \nIL-08_07 \nTitolo procedura: \nControllo del prodotto acquistato \nRevisione \n \nData emiss: \n \n30/11/98 \n \n02 \n30/04/19 \n \n \n4/8 \n \nLe caratteristiche di prodotto da controllare sono: spessore dello strato riportato, caratteristiche estetiche, \ndurezza (nel caso di trattamenti termici) e condizioni d’imballaggio.  \n \nComponenti \nSono costituiti da prodotti commerciali a catalogo (viteria, bulloneria, cuscinetti, o-ring ecc.) o da componenti \nrealizzati su specifica del cliente o di OVV. \nLe caratteristiche di prodotto da controllare sono definite in funzione del tipo di applicazione e delle \ncaratteristiche del processo produttivo utilizzato per la costruzione del prodotto. \n \nProdotti finiti \nSono costituiti dai prodotti realizzati direttamente dai fornitori su specifica di OVV o del cliente ed ad esso \ndestinati. \nLe caratteristiche di prodotto da controllare sono definite in funzione del tipo di applicazione e delle \ncaratteristiche del processo produttivo utilizzato per la costruzione del prodotto. \n \nIl piano di campionamento da utilizzare durante i controlli in accettazione è standardizzato secondo i piani di \ncampionamento previsti dalle normative internazionali (vedere MR-08_60 piani di campionamento)  \nLaddove il prodotto in ingresso o il prodotto finito denunci criticità, sulla base di risultati negativi rilevati \ndurante i controlli precedenti riferiti al medesimo prodotto (o famiglia di prodotto) e registrati sulla scheda di \ningresso, a seguito di resi, reclami o ritorni dalla rete di assistenza cliente, il piano di campionamento subirà \ndelle modifiche, portandosi a livello “rinforzato”. \nViceversa, le registrazioni evidenzino che un prodotto o un fornitore siano ritenuti affidabili, (in quanto non \nsono state rilevate non conformità s",
+        "metadata": {
+          "child_index": 5,
+          "doc_id": "780c7cbc377f37e0",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\IL-08_07_Rev02_ Controllo del prodotto acquistato.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_07_Rev02_ Controllo del prodotto acquistato",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.012658227848101266,
+        "score_rerank": 0.5745911002159119,
+        "_gate_raw": 0.5745911002159119,
+        "_gate_score": 0.10284540663714523
+      }
+    ]
+  },
+  {
+    "question": "Come viene effettuata la qualifica dei parametri del processo di saldatura e quali registrazioni devono essere mantenute?",
+    "answer": "La qualifica dei parametri del processo di saldatura viene effettuata secondo la procedura definita dall'Istruzione Di Lavoro IL-08_11 (Qualifica dei parametri del processo di saldatura). \n\nSecondo quanto riportato nella tabella delle criticità di saldatura, le saldature vengono classificate in base alla loro criticità e ai requisiti tecnici richiesti. Le saldature \"correnti\" (classe D) non richiedono una qualifica particolare, mentre le saldature \"critiche\" (classe C) richiedono un controllo periodico e la qualifica dei parametri del processo di saldatura.\n\nLa procedura prevede che l'ente Tecnico coordini l'insieme delle attività per la qualifica dei parametri del processo di saldatura, mentre l'ente Qualità si occupa della verifica dei giunti di saldatura e dell'impostazione dei parametri qualificati. L'ente Produzione è responsabile dell'impostazione del processo produttivo in accordo ai documenti tecnici validati ed approvati.\n\nLa procedura prevede anche la conservazione dei provini utilizzati per l'esecuzione delle prove, che vengono conservati fisicamente per un periodo standard di 1 mese. \n\nI registri da mantenere sono:\n\n* MR-08_28 (Scheda qualifica parametri saldatura a filo)\n* MR-08_29 (Scheda qualifica parametri saldatura punti-proiezione)\n\nFonte: IL-08_11 Rev03 Qualifica dei parametri del processo di saldatura, p. 5 e seguenti.\n\nInoltre, la procedura prevede che vengano mantenuti i registri relativi alle verifiche periodiche dei dati di uscita della macchina di saldatura, come ad esempio l'amperaggio, il voltaggio e lo zero macchina. \n\nFonte: IL-08_11 Rev03 Qualifica dei parametri del processo di saldatura, p. 4.\n\nIn caso di esito negativo delle verifiche, vengono mantenuti i registri relativi alle modifiche apportate ai parametri del processo di saldatura e alle considerazioni tecniche dell'ente Qualità. \n\nFonte: IL-08_11 Rev03 Qualifica dei parametri del processo di saldatura, p. 5.\n\nInoltre, la procedura prevede che vengano mantenuti i registri relativi ai provini utilizzati per l'esecuzione delle prove e alle verifiche periodiche dei dati di uscita della macchina di saldatura. \n\nFonte: IL-08_12 Rev03 Gestione del laboratorio di analisi, p. 10.\n\nIn sintesi, la qualifica dei parametri del processo di saldatura viene effettuata secondo la procedura definita dall'Istruzione Di Lavoro IL-08_11 e richiede la conservazione dei registri relativi alle verifiche periodiche dei dati di uscita della macchina di saldatura, ai provini utilizzati per l'esecuzione delle prove e alle modifiche apportate ai parametri del processo di saldatura.",
+    "contexts": [
+      {
+        "id": "38b7d9d5cefec15b1d15378c54f0790cdefef4ae",
+        "text": "Istruzione Di Lavoro \n \nIL-08_11 \nTitolo procedura: \nQualifica dei parametri del processo di saldatura \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n30/04/24 \n \n \n5/5 \n \nPer questi prodotti viene attivato l’iter di verifica delle saldature a cadenze stabilite e condivise col cliente. \nLe registrazioni (referti di laboratorio) vengono archiviate per un periodo di tempo condiviso col cliente. \nL’eventuale numero di lotto viene definito secondo quanto indicato dalla Istruzione di Lavoro IL-08_13 u.r. \n(Rintracciabilità del prodotto). \nDi seguito la tabella riassuntiva delle criticità di saldatura: \n \nClasse criticità saldatura \nClasse \nSaldatura \nsecondo UNI 5817 \nClassificazione OVV \nSaldature prodotti di sicurezza \nB \nRintracciabilità richiesta \nSaldature prodotti critici \nC \nControllo periodico \nSaldature “correnti” \nD \nControllo avviamento \nprodotto \n \n \nN.B. tutte le programmazioni degli impianti automatici/semiautomatici ed il controllo delle saldature devono \nessere effettuate e/o verificate da personale qualificato da ente preposto (es. qualifica programmatore \nsaldatrici, qualifica controlli non distruttivi) \n6) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità \nOVV: \nDocum. \nTitolo \nIL-08_01 \nCodifica materiali, prodotti ed attrezzature \nIL-08_12 \nGestione del laboratorio di analisi \nIL-08_13 \nRintracciabilità del prodotto \n7) DOCUMENTI DI REGISTRAZIONE RICHIAMATI \nDocum. \nTitolo \nMR-08_28 \nScheda qualifica parametri saldatura a filo \nMR-08_29 \nScheda qualifica parametri saldatura punti-proiezione",
+        "metadata": {
+          "child_index": 6,
+          "doc_id": "7501a8d4fd30b548",
+          "page": 5,
+          "parent_group": 2,
+          "source": "data\\pdfs\\IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1620}",
+          "title": "IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015384615384615385,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "4d1323e9ccc753066dc2a86b7c1d559bb1217c9e",
+        "text": " attrezzature necessarie. \n▪ \nqualificazione del processo (delibera a produrre) ➔  in accordo alla PS-08_03_u.r. (Processo di \nindustrializzazione del prodotto); \nPrima di entrare in produzione viene qualificato il processo attraverso la produzione di campioni realizzati \ncon i metodi previsti per la produzione definitiva. Vengono definite e registrate le regolazioni e le particolari \nattenzioni necessarie per i punti del processo rilevati critici (vedere Istruzione di Lavoro IL-\n08_11_u.r._Qualifica dei parametri del processo di saldatura). \nAl termine di questa fase l’ente Tecnico (in collaborazione con la Produzione e l’ente Qualità) provvede a \nverificare che il prodotto ed il processo produttivo rispondano ai requisiti tecnici previsti. Qualora l’esito sia \npositivo provvederà ad emettere la delibera tecnica a produrre autorizzando l’avvio delle fasi produttive.  \n▪ \ncampionature ISIR  ➔ in accordo alla PS-08_03_u.r. (Processo di industrializzazione del prodotto); \nLa delibera tecnica a produrre emessa dall’ente Tecnico OVV non preclude la necessità di avviare l’iter di \nrichiesta del benestare del prodotto rivolta al cliente. A tal fine la Produzione realizza 5 campioni che \ndovranno essere realizzati nelle medesime condizioni con le quali verrà realizzata la produzione di serie. I \n5 campioni vengono completati con tutte le fasi previste, dalla distinta tecnica passando quindi anche \nattraverso le operazioni della sub-fornitura (trattamenti, verniciature, terzisti, altro…). Ricevuti i campioni \nl’ente Qualità elabora la richiesta di benestare attraverso la compilazione dei moduli ISIR (forniti dal cliente) \nnelle modalità indicate dall’Istruzione di Lavoro di riferimento e/o dai documenti specificati dal cliente. \nLa fase si conclude con l’emissione del benestare",
+        "metadata": {
+          "child_index": 7,
+          "doc_id": "45dd861850ba0d08",
+          "page": 4,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-08_01_Rev02_Pianificazione dei processi.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 3328}",
+          "title": "PS-08_01_Rev02_Pianificazione dei processi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 0.9890114665031433,
+        "_gate_raw": 0.9890114665031433,
+        "_gate_score": 0.9878471655005961
+      },
+      {
+        "id": "e20dee112277af62f63f014d4ccf61923bd7d91c",
+        "text": "Istruzione Di Lavoro \n \nIL-08_11 \nTitolo procedura: \nQualifica dei parametri del processo di saldatura \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n30/04/24 \n \n \n2/5 \n \n1) SCOPO E GENERALITÀ \nLa presente Istruzione di Lavoro definisce le responsabilità, i flussi informativi, le modalità operative che OVV \nsegue per qualificare i parametri di processo relativi alla saldatura prima di includerli nella normale prassi di \nfabbricazione. \nLo scopo è quello di assicurare una documentata ed affidabile sperimentazione dei parametri di processo al \nfine di soddisfare i requisiti tecnici e qualitativi attesi dall’Azienda e dal Cliente. \nLa qualifica del processo di saldatura (processo speciale) è parte dell’iter di delibera tecnica che precede il \nbenestare a produrre emesso al termine del processo di sviluppo prodotto. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001 \n▪ \nUNI ISO 45001 \n \n3) RESPONSABILITÀ \nL’ente Tecnico ha la responsabilità di coordinare l’insieme delle attività descritte nella presente Istruzione di \nLavoro. \nL’ente Qualità ha la responsabilità di coordinare le attività inerenti alle verifiche ed i controlli di laboratorio. \nL’ente Produzione ha la responsabilità di coordinare le attività inerenti all’impostazione del processo produttivo \nin accordo ai documenti tecnici validati ed approvati. \n \n4) CAMPO DI APPLICAZIONE \nLa presente Procedura si applica per la determinazione dei parametri di processo relativi a tutti nuovi prodotti \ngestiti da OVV. \nPer i prodotti la cui classificazione indichi una specifica criticità nelle saldature, viene ripetuta la verifica dei \nrisultati di saldatura a cadenze definite dal piano di controllo redatto da OVV e/o condiviso col cliente. \n5) MODALITÀ OPERATIVE \n5.1) Oper",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "7501a8d4fd30b548",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015873015873015872,
+        "score_rerank": 0.9661486148834229,
+        "_gate_raw": 0.9661486148834229,
+        "_gate_score": 0.9625618576841919
+      },
+      {
+        "id": "3d7774607130ff8a71de123ed35cd252b8fd4868",
+        "text": "Istruzione Di Lavoro \n \nIL-08_11 \nTitolo procedura: \nQualifica dei parametri del processo di saldatura \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n30/04/24 \n \n \n4/5 \n \nL’ente Qualità si attiva per la verifica dei giunti di saldatura in accordo all’Istruzione di Lavoro IL-08_12 u.r. \n(Gestione del laboratorio di analisi). \n5.2.1) Esito positivo \nQualora l’esito della verifica evidenzi che le saldature (eseguite con i parametri impostati) rispondano ai \nrequisiti indicati dai documenti tecnici, l’ente Qualità provvede a completare i moduli MR-08_28, MR-08_29 \n(schede qualifica saldatura) rendendoli disponibili nel sistema informatico aziendale. \nL’ente Produzione, all’atto di ogni produzione del medesimo codice, provvederà ad impostare i parametri \nqualificato ed approvati. \nI parametri di uscita della macchina di saldatura vengono tenuti sotto controllo per mezzo di verifiche \nperiodiche dei seguenti dati: \n▪ \namperaggio (verifica eseguita con pinze amperometriche) \n▪ \nvoltaggio (verifica eseguita con pinze amperometriche) \n▪ \nzero macchina \nI risultati vengono registrati su apposita modulistica ed archiviati a cura dell’ente Produzione. \nPeriodicamente (in funzione della frequenza di produzione e dei piani di controllo), l’ente Produzione \nconsegnerà nuovamente un campione all’ente Qualità per verificare che le impostazioni garantiscano \nancora ai requisiti tecnici applicabili. \nL’ente Qualità effettuerà periodici Audit di prodotto. \n5.2.2) Esito negativo \nQualora l’esito della verifica evidenzi che le saldature (eseguite con i parametri impostati) non rispondano \nai requisiti indicati dai documenti tecnici, l’ente Qualità provvede ad indicare le sue considerazioni tecniche, \nrelative al giunto non conforme. L’ente Produzione provvede quindi a: \n▪ \nmodificare opportuna",
+        "metadata": {
+          "child_index": 4,
+          "doc_id": "7501a8d4fd30b548",
+          "page": 4,
+          "parent_group": 1,
+          "source": "data\\pdfs\\IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_11_Rev03_Qualifica dei parametri del processo di saldatura",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 0.9302632808685303,
+        "_gate_raw": 0.9302632808685303,
+        "_gate_score": 0.9228742573903431
+      },
+      {
+        "id": "10172d258609e182106483991e2333f56952855d",
+        "text": "el referto vengono registrati nel sistema informatico aziendale. \n6.2) esito positivo \nIn caso di esito positivo gli estremi del referto vengono registrati nel sistema informatico aziendale. \n7) CONSERVAZIONE DEI PROVINI \nI provini utilizzati per l’esecuzione delle prove, vengono conservati in modalità “elettronica”; esclusivamente \nper i provini di saldatura viene conservato fisicamente per un periodo standard di 1 mese. Qualora fosse \ndiversamente richiesto si provvederà di conseguenza. \n8) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità \nOVV: \nDocum. \nTitolo \nPS-07_04 \nGestione dei documenti di registrazione \nPS-08_08 \nControllo degli output non conformi \nIL-08_21 \nControllo con liquidi penetranti \nIL-08_22 \nControllo visivo delle saldature \n9) DOCUMENTI DI REGISTRAZIONE RICHIAMATI \nDocum. \nTitolo",
+        "metadata": {
+          "child_index": 17,
+          "doc_id": "36409d9fb96c0757",
+          "page": 10,
+          "parent_group": 5,
+          "source": "data\\pdfs\\IL-08_12_Rev03_Gestione del laboratorio di analisi.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2433}",
+          "title": "IL-08_12_Rev03_Gestione del laboratorio di analisi",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013157894736842105,
+        "score_rerank": 0.30820608139038086,
+        "_gate_raw": 0.30820608139038086,
+        "_gate_score": 0.23490636826454744
+      }
+    ]
+  },
+  {
+    "question": "Quali strumenti e metodi vengono utilizzati per garantire la rintracciabilità completa dei prodotti lungo il ciclo di produzione?",
+    "answer": "Sulla base delle informazioni contenute nei documenti [1], [2] e [3], gli strumenti e metodi utilizzati per garantire la rintracciabilità completa dei prodotti lungo il ciclo di produzione sono i seguenti:\n\n* Marcatura meccanica o mediante etichettatura, che deve soddisfare i requisiti di indelebilità, visibilità, accessibilità e riconoscimento univoco del prodotto (punto 4.1);\n* Utilizzo del cartellino MR-08_45 (Cartellino identificativo) per identificare il lotto di produzione (punti 4.2 e 4.3);\n* Marcatura dei pezzi nella zona indicata dai documenti tecnici applicabili (punto 4.2);\n* Registrazione dei quantitativi effettivamente prodotti al termine del lotto produttivo (punto 4.2);\n* Gestione dei lotti di fornitura da parte dell'ente Acquisti (punto 4.3);\n* Definizione delle modalità per l'identificazione dei fornitori \"capaci\" di garantire la rintracciabilità del prodotto (punto 4.2).\n\nInoltre, è importante notare che la procedura di identificazione e rintracciabilità del prodotto è correlata a diversi documenti facenti parte del Sistema di gestione per la Qualità, come ad esempio PS-07_04 (Gestione dei documenti di registrazione), PS-08_07 (Protezione e gestione dei materiali e dei prodotti) e PS-09_02 (Verifiche ispettive interne).\n\nSulla base delle informazioni contenute nel documento [5], l'identificazione e la rintracciabilità del prodotto sono finalizzate a perseguire gli obiettivi di non confusione dei vari prodotti durante il processo produttivo e di non confusione dello stato di un prodotto con un altro uguale, ma di stato diverso.\n\nInfine, è importante notare che la procedura di identificazione e rintracciabilità del prodotto è attuata attraverso il deposito del materiale in opportune aree tali da garantire il mantenimento della conformità del prodotto preservandolo dall'azione degli agenti atmosferici, da danneggiamenti e da deterioramenti fino alla consegna al cliente (punto 5.4.1).",
+    "contexts": [
+      {
+        "id": "3c0cf9f9decbb1ffb5acde23de9309239af1b3b7",
+        "text": "ere” SS” \nprima del codice alfanumerico. \n4) MODALITÀ OPERATIVE \nOVV ha stabilito che i prodotti per i quali è necessaria la rintracciabilità devono essere, nei limiti della fattibilità, \nmarcati meccanicamente oppure mediante etichettatura. Entrambe le scelte devono soddisfare i seguenti \nrequisiti: \n• \nindelebilità della marcatura \n• \nvisibilità e accessibilità anche dopo il montaggio del cliente \n• \nriconoscimento univoco del prodotto \n• \nrintracciabilità delle caratteristiche della fase/produzione  \nA fronte di quanto sopra, la rintracciabilità segue le seguenti modalità operative: \n4.1) Marcatura di rintracciabilità \nQualora sia prevista la marcatura (o punzonatura) del prodotto, questa sarà indicata nel rispettivo ciclo di \nlavorazione. La posizione di marcatura, se non indicata dai documenti ricevuti dal cliente, sarà decisa dagli \nenti Tecnico e Qualità ed indicata sui documenti tecnici. Il cliente potrà chiedere la marcatura con lettere o \nnumeri identificativi specifici prima o dopo la marcatura OVV. Tali esigenze dovranno comunque essere \nformalizzate sul disegno e/o su documenti tecnici condivisi con OVV.",
+        "metadata": {
+          "child_index": 2,
+          "doc_id": "a8e7b10d6ea63e8a",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\IL-08_13_Rev03_Rintracciabilità del prodotto.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2662}",
+          "title": "IL-08_13_Rev03_Rintracciabilità del prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015873015873015872,
+        "score_rerank": 1.0,
+        "_gate_raw": 1.0,
+        "_gate_score": 1.0
+      },
+      {
+        "id": "903a3913aa23edf4c2c66a99e51f64559f708771",
+        "text": "i lotto indicato dal cartellino MR-08_45 (Cartellino identificativo) apposto sul contenitore. Ogni \nsingolo pezzo verrà marcato nella zona indicata dai documenti tecnici applicabili. Tale operazione è \nprevista dal ciclo di lavorazione. \nAl termine di un lotto omogeneo (stesso numero di lotto) verrà disposto affinché l’utensile di marcatura (o \nmetodo equivalente) riporti il numero di lotto assegnato al contenitore successivo. \nAl termine del lotto produttivo, i quantitativi effettivamente prodotti devono essere segnalati all’ente Qualità \nper permettere la registrazione e relativa chiusura del lotto di rintracciabilità. \n \nN.B. Per le operazioni di saldatura per le quali viene richiesta la rintracciabilità, l’ente Produzione si attiva in \nmodo da richiedere all’ente Qualità il benestare all’avvio produzione.  \n4.4.2) Caso in cui il complessivo è rintracciabile relativamente a più di un componente (vedere Tabella C) \nPer permettere la rintracciabilità del complessivo relativamente a più di un componente sono necessarie le \nseguenti condizioni: \n▪ ogni componente fornito per il quale è richiesta la rintracciabilità deve essere gestito come indicato al \npunto 4.3. \n▪ ogni fase realizzata da OVV per la quale è richiesta la rintracciabilità deve essere gestita in modo che i \npezzi siano gestiti come dal punto 4.4.1. \n▪ il materiale identificato con cartellino MR-08_45 (Cartellino identificativo) e/o marcato non deve subire \nmescolamenti ed ogni contenitore deve contenere esclusivamente materiale omogeneo (stesso numero \ndi lotto). \nN.B. In produzione ogni contenitore del prodotto o del semilavorato dovrà essere identificato con il \ncartellino indicante il numero del lotto assegnato.",
+        "metadata": {
+          "child_index": 9,
+          "doc_id": "a8e7b10d6ea63e8a",
+          "page": 5,
+          "parent_group": 3,
+          "source": "data\\pdfs\\IL-08_13_Rev03_Rintracciabilità del prodotto.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 3235}",
+          "title": "IL-08_13_Rev03_Rintracciabilità del prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013513513513513514,
+        "score_rerank": 0.9896913766860962,
+        "_gate_raw": 0.9896913766860962,
+        "_gate_score": 0.9848857431659112
+      },
+      {
+        "id": "06cb164be3e217f9be5ed25dc97c2fdfbe0aa78b",
+        "text": "Istruzione Di Lavoro \n \nIL-08_13 \nTitolo procedura: \nRintracciabilità del prodotto \nRevisione \n \nData emiss: \n \n30/11/98 \n \n03 \n30/09/24 \n \n \n3/8 \n \n4.2) Attività Ente Acquisti \nNel caso in cui i prodotti/fasi produttive rintracciabili siano affidati a fornitori esterni, l’ente Acquisti deve \ndefinire le modalità per l’identificazione dei fornitori “capaci” di garantire la rintracciabilità del prodotto, \nl’archiviazione della documentazione e l’eventuale “marcatura” delle forniture secondo quanto prescritto dalla \ndocumentazione tecnica. Tali fornitori devono essere evidenziati all’interno del modulo MR-08_15 Anagrafica \nFornitori. \nL’ente Acquisti, ai fini di garantire le informazioni necessarie per la rintracciabilità, deve: \n• tenere aggiornato l’elenco delle materie prime (primarie e secondarie) per le quali è necessaria la \nrintracciabilità secondo IL-08_03 (Classificazione caratteristiche prodotto), riportando il fornitore approvato \n• per ogni materia prima comunicare al fornitore i relativi documenti di accompagnamento e le indicazioni \nnecessarie per la marcatura secondo le specifiche tecniche emesse \n• definire le modalità di gestione dei lotti di fornitura \n• assicurarsi, prima dell’avvio delle forniture, che il fornitore soddisfi quanto indicato nella IL-08_07 (Controllo \ndel prodotto acquistato) \n4.3) Registrazioni effettuate in accettazione \nIl fornitore di prodotti destinati a codici per i quali viene richiesta la rintracciabilità, consegna il materiale con \ndocumento di trasporto dedicato. Su quest’ultimo viene indicato in aggiunta alle normali informazioni l’elenco \ndella documentazione allegata (certificati). Il magazzino in fase di ricevimento si attiva come da IL-08_07 u.r. \n(Controllo del prodotto acquistato). \nL’ente Qualità in accettazione si assi",
+        "metadata": {
+          "child_index": 3,
+          "doc_id": "a8e7b10d6ea63e8a",
+          "page": 3,
+          "parent_group": 1,
+          "source": "data\\pdfs\\IL-08_13_Rev03_Rintracciabilità del prodotto.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "IL-08_13_Rev03_Rintracciabilità del prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.014925373134328358,
+        "score_rerank": 0.8603336811065674,
+        "_gate_raw": 0.8603336811065674,
+        "_gate_score": 0.795224585228569
+      },
+      {
+        "id": "1b37b33bd15b427c157480ae7381c8990330dc0a",
+        "text": "ntificazione e rintracciabilità). \nL’alimentazione dei magazzini di linea avverrà curando in modo scrupoloso che i lotti dei componenti siano \nben identificati in modo da permettere il prelievo di componenti omogenei (stesso numero di lotto).  \nTutta la documentazione relativa al lotto di produzione sarà archiviata in accordo alla PS_07_04 u.r. (Gestione \ndei documenti di registrazione); la documentazione è a disposizione all’interno del sistema informatico. \n \n \n6) VERIFICHE ISPETTIVE \nPer attestare il corretto funzionamento dell’’attività di rintracciabilità, tutta l’organizzazione può essere \nsottoposta in qualsiasi momento a verifiche ispettive interne o da enti esterni, quindi anche del cliente. In \nparticolare, è opportuno individuare i punti critici del processo da monitorare e tenere sotto controllo, così da \ngarantire il corretto funzionamento del processo di rintracciabilità. Gli Audit interni devono essere gestiti come \nda PS-09_02 u.r. (Verifiche Ispettive Interne). \n7) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità: \nDocum. \nTitolo \nPS-07_04 \nGestione dei documenti di registrazione \nPS-08_07 \nProtezione e gestione dei materiali e dei prodotti \nPS-08_08 \nGestione degli output non conformi \nPS-09_02 \nVerifiche ispettive interne \nIL-08_01 \nCodifica materiali, prodotti ed attrezzature",
+        "metadata": {
+          "child_index": 13,
+          "doc_id": "a8e7b10d6ea63e8a",
+          "page": 7,
+          "parent_group": 4,
+          "source": "data\\pdfs\\IL-08_13_Rev03_Rintracciabilità del prodotto.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2937}",
+          "title": "IL-08_13_Rev03_Rintracciabilità del prodotto",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.015625,
+        "score_rerank": 0.8224908709526062,
+        "_gate_raw": 0.8224908709526062,
+        "_gate_score": 0.7397403624983434
+      },
+      {
+        "id": "1d5309d94bda33874d629650c637928e96d27e8d",
+        "text": "Procedura Sistema \nPS-08_06 \nTitolo procedura: \nIdentificazione e rintracciabilità del prodotto \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n2/4 \n \n1) SCOPO E GENERALITÀ \nLa presente Procedura definisce le attività e le responsabilità relative all’identificazione e la rintracciabilità \ndei materiali necessari alle produzioni OVV e precisamente: \n▪ \nmaterie prime \n▪ \nmateriale d’acquisto \n▪ \nsemilavorati \n▪ \nprodotti finiti \nSi fa cenno, inoltre, ai concetti ed alle modalità in merito a quanto OVV ha disposto per garantire la \nrintracciabilità dei propri materiali e/o prodotti. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (punto 8)  \n▪ \nUNI EN ISO 14001  \n▪ \nUNI ISO 45001  \n3) CAMPO D’APPLICAZIONE \nQuanto contenuto nel presente documento deve essere applicato nell’identificazione di tutti i \nmateriali utili, prodotti e componenti durante tutte le fasi del processo di fabbricazione, dal \nricevimento fino alla consegna del prodotto finito. \n \nL’identificazione vuole perseguire i seguenti obiettivi: \n• \nnon confondere i vari prodotti durante il processo produttivo  \n• \nnon confondere lo stato di un prodotto con un altro uguale, ma di stato diverso (es. controllato, \nconforme, da lavorare, etc.) \n4) RESPONSABILITÀ  \nCiascun responsabile di reparto (Stampaggio, Taglio laser, Saldatura, Montaggio etc) e presso le aree di \nimmagazzinamento del prodotto (aree di stoccaggio / Magazzini) è responsabile di supervisionare la \ncorretta identificazione del materiale. Tutti gli enti e servizi sono responsabili della corretta applicazione di \nquanto disposto dalla presente procedura garantendo la salubrità e la sicurezza degli ambienti di lavoro. \nL'ente Qualità ha la responsabilità di verificare la corretta e puntuale applicazione di quanto disposto, \nnell'ambi",
+        "metadata": {
+          "child_index": 1,
+          "doc_id": "7e63ae2eaae196e9",
+          "page": 2,
+          "parent_group": 0,
+          "source": "data\\pdfs\\PS-08_06_Rev02_Identificazione e rintracciabilità.pdf",
+          "span": "{\"start_char\": 0, \"end_char\": 1800}",
+          "title": "PS-08_06_Rev02_Identificazione e rintracciabilità",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.016129032258064516,
+        "score_rerank": 0.6908513903617859,
+        "_gate_raw": 0.6908513903617859,
+        "_gate_score": 0.5467337059768868
+      },
+      {
+        "id": "eeeb52deb3f372b5c501a67387ec5bf92147e9fa",
+        "text": "ene attuata attraverso il deposito del materiale in opportune aree tali da garantire \nil mantenimento della conformità del prodotto preservandolo dall’azione degli agenti atmosferici, da \ndanneggiamenti e da deterioramenti fino alla consegna al cliente. \n5.4.1) Verifica periodica depositi esterni \nLa conservazione del prodotto presso i terzisti e presso i trasportatori viene garantita attraverso un \ncostante monitoraggio degli stessi da parte dell’ente Logistica.  \n5.5) CONSEGNA \nTerminate le operazioni produttive e all’imballaggio, i prodotti vengono identificati come indicato nella \nProcedura Operativa PS-08_06 u.r. (Identificazione e rintracciabilità). \nQualora sia contrattualmente richiesta la consegna del materiale al cliente (resa c/o stabilimento \ncliente), tale consegna avviene in maniera tale da garantire che giunga integra a destinazione. \n6) RECLAMI PER IMBALLAGGI \nNel caso in cui il cliente formalizzi un reclamo relativo a imballaggi non idonei, la gestione dello stesso \navviene in collaborazione tra i responsabili degli enti Qualità e Logistica. Qualora invece nascano \ncontestazioni rivolte da OVV verso i suoi fornitori, si agisce come di seguito indicato:",
+        "metadata": {
+          "child_index": 6,
+          "doc_id": "ec7df69ce48f7599",
+          "page": 4,
+          "parent_group": 2,
+          "source": "data\\pdfs\\PS-08_07_Rev03_Protezione e gestione dei materiali e dei prodotti.pdf",
+          "span": "{\"start_char\": 1528, \"end_char\": 2715}",
+          "title": "PS-08_07_Rev03_Protezione e gestione dei materiali e dei prodotti",
+          "is_parent": true,
+          "child_count": 0
+        },
+        "score": 0.013333333333333334,
+        "score_rerank": 0.6754185557365417,
+        "_gate_raw": 0.6754185557365417,
+        "_gate_score": 0.5241064531322364
+      }
+    ]
+  }
+]

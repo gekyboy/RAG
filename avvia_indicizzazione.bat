@@ -41,9 +41,16 @@ if errorlevel 1 (
 )
 echo.
 
-REM 2) Allineamento config (già impostati nei YAML):
+REM 2) Allineamento config (usando configurazione personalizzata):
 echo [INFO] Persistenza: data\chroma_new  ^|  Collection: docs_pc
-echo [INFO] Profili FAST/QUALITY gia' puntano a data\chroma_new\docs_pc
+echo [INFO] Usando config qualità personalizzata
+echo.
+
+IF EXIST "data\chroma_new" (
+  echo [INFO] Rimozione database vettoriale esistente per re-indicizzazione...
+  rmdir /s /q "data\chroma_new"
+  echo [INFO] Database rimosso.
+)
 echo.
 
 REM 3) Genera/Aggiorna corpus da PDF

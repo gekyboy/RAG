@@ -6,6 +6,13 @@ order: desc  # newest first
 
 # Changelog
 
+## 2025-09-03T17:48:20Z
+
+- Summary: Merge 'eulog' into 'prima-del-main'; fix Windows benchmark runner; verified tests and benchmarks, generated consolidated reports
+- Files: benchmark/run_all.bat, changes/CHANGELOG.ndjson, CHANGELOG.md
+- Components: bench, server, rag, ui
+- Tags: merge, tests, benchmarks, docs
+
 ## 2025-09-03T17:28:35Z
 
 - Summary: Merge 'riproviamo' into 'prima-del-main'; fix pytest async_client fixture; stabilize E2E smoke spec

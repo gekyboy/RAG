@@ -29,28 +29,28 @@ if exist "%PERSIST_DIR%\*" (
 )
 
 if "%DO_INDEX%"=="1" (
-  echo [1/5] Indexing corpus (FAST profile) to ensure vector store is ready...
+echo [1/5] Indexing corpus ^(FAST profile^) to ensure vector store is ready...
   python -c "from rag_local.rag.config import load_config; from rag_local.rag.pipeline import RAGPipeline; cfg=load_config('fast'); RAGPipeline(cfg).index()"
   if errorlevel 1 (
     echo [ERROR] Indexing failed. Aborting.
     exit /b 1
   )
 ) else (
-  echo [1/5] Skipping indexing (persisted vector store detected)
+echo [1/5] Skipping indexing ^(persisted vector store detected^)
 )
 
-echo [2/5] Running baseline QUALITY (legacy)...
-python -m benchmark.suite.cli quality --results-dir "%RDIR%" --profile quality_legacy --out "%RDIR%\baseline_quality.json"
+echo [2/5] Running baseline QUALITY ^(legacy^)^...
+python -m benchmark.suite.cli --results-dir "%RDIR%" quality --profile quality_legacy --out "%RDIR%\baseline_quality.json"
 if errorlevel 1 exit /b 1
 
-echo [3/5] Running post QUALITY (current)...
-python -m benchmark.suite.cli quality --results-dir "%RDIR%" --profile quality_full --out "%RDIR%\post_quality.json"
+echo [3/5] Running post QUALITY ^(current^)^...
+python -m benchmark.suite.cli --results-dir "%RDIR%" quality --profile quality_full --out "%RDIR%\post_quality.json"
 if errorlevel 1 exit /b 1
 
-echo [4/5] Running FAST baselines and post (optional, for info)...
-python -m benchmark.suite.cli quality --results-dir "%RDIR%" --profile fast_legacy --out "%RDIR%\baseline_fast.json"
+echo [4/5] Running FAST baselines and post ^(optional, for info^)^...
+python -m benchmark.suite.cli --results-dir "%RDIR%" quality --profile fast_legacy --out "%RDIR%\baseline_fast.json"
 if errorlevel 1 exit /b 1
-python -m benchmark.suite.cli quality --results-dir "%RDIR%" --profile fast_no_rerank --out "%RDIR%\post_fast.json"
+python -m benchmark.suite.cli --results-dir "%RDIR%" quality --profile fast_no_rerank --out "%RDIR%\post_fast.json"
 if errorlevel 1 exit /b 1
 
 echo [5/5] Generating A/B report and decisions...

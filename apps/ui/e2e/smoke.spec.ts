@@ -8,7 +8,8 @@ test.describe('UI Smoke', () => {
     const input = page.getByRole('textbox', { name: 'Your question' });
     await expect(input).toBeVisible();
 
-    await input.fill('Ciao, questo è un test');
+    await input.click();
+    await input.type('Ciao, questo è un test');
     const sendBtn = page.getByRole('button', { name: 'Send' });
     await expect(sendBtn).toBeEnabled();
 

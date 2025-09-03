@@ -6,6 +6,13 @@ order: desc  # newest first
 
 # Changelog
 
+## 2025-09-03T17:28:35Z
+
+- Summary: Merge 'riproviamo' into 'prima-del-main'; fix pytest async_client fixture; stabilize E2E smoke spec
+- Files: tests/python/conftest.py, apps/ui/e2e/smoke.spec.ts
+- Components: server, ui
+- Tags: merge, tests, e2e
+
 ## 2025-09-03T15:15:00Z
 
 - Summary: Instradati gli output di test/E2E/benchmark nelle cartelle designate; fallback robusto Playwright (prefer node_modules/.bin, poi pnpm/npx); aggiornato benchmark runner (skip indicizzazione se persist esiste) e report (gen_reports); rimossi file benchmark obsoleti; README aggiornato

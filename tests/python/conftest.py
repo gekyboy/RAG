@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import pytest_asyncio
 from fastapi import FastAPI
 import httpx
 
@@ -22,7 +23,7 @@ def app() -> FastAPI:
     return fastapi_app
 
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def async_client(app: FastAPI):
     """
     Async HTTPX client wired to the FastAPI ASGI app.

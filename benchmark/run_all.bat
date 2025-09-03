@@ -53,14 +53,13 @@ if errorlevel 1 exit /b 1
 python -m benchmark.suite.cli --results-dir "%RDIR%" quality --profile fast_no_rerank --out "%RDIR%\post_fast.json"
 if errorlevel 1 exit /b 1
 
-echo [5/5] Generating A/B report and decisions...
-python -m benchmark.suite.gen_reports --baseline-fast "%RDIR%\baseline_fast.json" --post-fast "%RDIR%\post_fast.json" --baseline-quality "%RDIR%\baseline_quality.json" --post-quality "%RDIR%\post_quality.json" --out "%RDIR%\ab_report.md" --decision-quality "%RDIR%\decision_quality.txt" --decision-fast "%RDIR%\decision_fast.txt"
+echo [5/5] Generating single benchmark report...
+python -m benchmark.suite.gen_reports --baseline-fast "%RDIR%\baseline_fast.json" --post-fast "%RDIR%\post_fast.json" --baseline-quality "%RDIR%\baseline_quality.json" --post-quality "%RDIR%\post_quality.json" --out "%RDIR%\benchmark_report.md" --single-report
 if errorlevel 1 exit /b 1
 
 echo ==========================================
 echo Benchmark run completed.
 echo - Results dir: %RDIR%
-echo - A/B report : %RDIR%\ab_report.md
-echo - Decisions  : %RDIR%\decision_quality.txt, %RDIR%\decision_fast.txt
+echo - Report unico: %RDIR%\benchmark_report.md
 echo ==========================================
 exit /b 0

@@ -63,8 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--baseline-quality", required=True, type=Path)
     p.add_argument("--post-quality", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path, help="Path to write ab_report.md")
-    p.add_argument("--decision-quality", required=True, type=Path)
-    p.add_argument("--decision-fast", required=True, type=Path)
+    p.add_argument("--decision-quality", type=Path)
+    p.add_argument("--decision-fast", type=Path)
+    p.add_argument("--single-report", action="store_true", help="Write a single markdown report including decisions; do not write separate decision files")
     p.add_argument("--max-p95-regression", type=float, default=0.10)
     args = p.parse_args(argv)
 
@@ -74,22 +75,38 @@ def main(argv: list[str] | None = None) -> int:
 
     # Render A/B report (quality-oriented)
     md = render_ab_report_md(bq, pq, label="A/B Report (QUALITY)")
-    save_markdown(md, args.out)
 
     # Decisions (QUALITY and FAST use the same policy over their respective results)
     dq_decision, dq_text = decide_quality(
         args.baseline_quality, args.post_quality, max_p95_regression=args.max_p95_regression
     )
-    write_text(args.decision_quality, dq_text)
-
     df_decision, df_text = decide_quality(
         args.baseline_fast, args.post_fast, max_p95_regression=args.max_p95_regression
     )
-    write_text(args.decision_fast, df_text)
 
-    print(f"Saved A/B report: {args.out}")
-    print(f"Decision QUALITY ({dq_decision}): {args.decision_quality}")
-    print(f"Decision FAST ({df_decision}): {args.decision_fast}")
+    if args.single_report:
+        # Append decisions into a single markdown file
+        md_full = (
+            md
+            + "\n\n## Decisions\n\n### QUALITY\n\n```\n"
+            + dq_text
+            + "\n```\n\n### FAST\n\n```\n"
+            + df_text
+            + "\n```\n"
+        )
+        save_markdown(md_full, args.out)
+        print(f"Saved single benchmark report: {args.out}")
+    else:
+        # Backward compatibility: write separate decision files if provided
+        save_markdown(md, args.out)
+        if args.decision_quality is None or args.decision_fast is None:
+            print("[ERROR] decision-quality and decision-fast are required when not using --single-report")
+            return 2
+        write_text(args.decision_quality, dq_text)
+        write_text(args.decision_fast, df_text)
+        print(f"Saved A/B report: {args.out}")
+        print(f"Decision QUALITY ({dq_decision}): {args.decision_quality}")
+        print(f"Decision FAST ({df_decision}): {args.decision_fast}")
     return 0
 
 

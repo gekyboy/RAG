@@ -1,6 +1,14 @@
+from __future__ import annotations
+
 import json
+from pathlib import Path
+
 from rag_local.rag.config import load_config
 from rag_local.rag.pipeline import RAGPipeline
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "run_query" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # elenco di domande da testare
 questions = [
@@ -21,11 +29,12 @@ questions = [
     "Quali passaggi deve seguire l'azienda quando introduce un nuovo prodotto o modifica un prodotto esistente?"
 ]
 
-def run_test(config_name, out_file):
+
+def run_test(config_name: str, out_file: Path) -> None:
     # carica la configurazione (fast o quality)
     cfg = load_config(config_name)
     pipe = RAGPipeline(cfg)
-    results = []
+    results: list[dict] = []
 
     for q in questions:
         # esegue la query e ottiene la risposta completa in formato dict
@@ -38,11 +47,18 @@ def run_test(config_name, out_file):
         })
 
     # salva in JSON con indentazione leggibile
-    with open(out_file, "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 
-# esecuzione per tutti i profili
+
+def main() -> int:
+    # esecuzione per tutti i profili con output in run_query/results
+    run_test("fast", RESULTS_DIR / "risultati_fast.json")
+    run_test("quality", RESULTS_DIR / "risultati_quality.json")
+    run_test("quality.custom", RESULTS_DIR / "risultati_quality_custom.json")
+    print(f"[DONE] Risultati salvati in: {RESULTS_DIR}")
+    return 0
+
+
 if __name__ == "__main__":
-    run_test("fast", "risultati_fast.json")
-    run_test("quality", "risultati_quality.json")
-    run_test("quality.custom", "risultati_quality_custom.json")
+    raise SystemExit(main())

@@ -1,0 +1,11 @@
+# Aggregated Python requirements for this repository.
+# Install with:
+#   python -m venv .venv
+#   .\.venv\Scripts\activate
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#
+# This delegates to the full set of dependencies (server + RAG pipeline + tests).
+# For CPU-only environments, see notes inside requirements-full.txt regarding torch variants.
+
+-r requirements-full.txt

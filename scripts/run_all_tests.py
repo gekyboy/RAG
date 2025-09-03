@@ -166,6 +166,29 @@ def main(argv: List[str]) -> int:
         print(f"- Playwright exit code: {code_ui} (elapsed: {t2 - t1:.1f}s)")
     print(f"- Total elapsed: {t2 - t0:.1f}s")
 
+    # Write consolidated test report (single file)
+    try:
+        report_md = RESULTS_DIR / "test_report.md"
+        e2e_junit = RESULTS_DIR / "e2e" / "junit.xml"
+        lines = [
+            "# Test Report",
+            "",
+            (f"- Pytest exit code: {code_py}" if want_py else "- Pytest skipped"),
+            (f"- Playwright exit code: {code_ui}" if want_ui else "- Playwright skipped"),
+            f"- Total elapsed: {t2 - t0:.1f}s",
+            "",
+            "Artifacts:",
+            (f"- PyTest JUnit: {RESULTS_DIR / 'pytest-junit.xml'}" if want_py else ""),
+            (f"- Coverage XML: {RESULTS_DIR / 'coverage.xml'}" if want_py else ""),
+            (f"- E2E JUnit: {e2e_junit}" if want_ui else ""),
+            (f"- E2E HTML: {RESULTS_DIR / 'e2e' / 'html'}" if want_ui else ""),
+        ]
+        content = "\n".join([ln for ln in lines if ln != ""])
+        report_md.write_text(content, encoding="utf-8")
+        print(f"Wrote consolidated test report: {report_md}")
+    except Exception as e:
+        print(f"[WARN] Failed to write consolidated test report: {e}")
+
     combined = 0
     for c in (code_py, code_ui):
         if c != 0:

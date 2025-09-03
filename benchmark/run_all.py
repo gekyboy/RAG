@@ -52,9 +52,8 @@ def gen_reports() -> int:
         "--post-fast", str(RESULTS_DIR / "post_fast.json"),
         "--baseline-quality", str(RESULTS_DIR / "baseline_quality.json"),
         "--post-quality", str(RESULTS_DIR / "post_quality.json"),
-        "--out", str(RESULTS_DIR / "ab_report.md"),
-        "--decision-quality", str(RESULTS_DIR / "decision_quality.txt"),
-        "--decision-fast", str(RESULTS_DIR / "decision_fast.txt"),
+        "--out", str(RESULTS_DIR / "benchmark_report.md"),
+        "--single-report",
     ])
 
 
@@ -85,16 +84,15 @@ def main(argv: list[str] | None = None) -> int:
     if cli_quality("fast_no_rerank", "post_fast.json") != 0:
         return 1
 
-    # 5) A/B report + decisions
-    print("[5/5] Generating A/B report and decisions...")
+    # 5) Single benchmark report (with decisions embedded)
+    print("[5/5] Generating single benchmark report...")
     if gen_reports() != 0:
         return 1
 
     print("==========================================")
     print("Benchmark run completed.")
     print(f"- Results dir: {RESULTS_DIR}")
-    print(f"- A/B report : {RESULTS_DIR / 'ab_report.md'}")
-    print(f"- Decisions  : {RESULTS_DIR / 'decision_quality.txt'}, {RESULTS_DIR / 'decision_fast.txt'}")
+    print(f"- Report unico: {RESULTS_DIR / 'benchmark_report.md'}")
     print("==========================================")
     return 0
 

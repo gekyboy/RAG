@@ -2,12 +2,16 @@ import os
 import json
 import argparse
 import datetime
+from pathlib import Path
 from typing import List
 
 from rag_local.rag.config import load_config
 from rag_local.rag.pipeline import RAGPipeline
 
-# --- Domande LI/PS per smoke test veloce ---
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "run_query" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
 DEFAULT_QUESTIONS: List[str] = [
     "Qual è il flusso approvazione-revisione-archiviazione dei documenti del Sistema e chi lo governa?",
     "Quali fasi e processi di supporto concorrono alla pianificazione operativa?",
@@ -16,27 +20,23 @@ DEFAULT_QUESTIONS: List[str] = [
     "Come si esegue l'FMEA, come si valutano i fornitori e come si garantisce la rintracciabilità?"
 ]
 
-# --- Scrittura atomica JSON (per formato json), per evitare file corrotti ---
-def atomic_dump_json(data, path: str) -> None:
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, path)
+def atomic_dump_json(data, path: Path) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(str(tmp), str(path))
 
-# --- Append JSONL (una riga per record) ---
-def append_jsonl(record: dict, path: str) -> None:
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+def append_jsonl(record: dict, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-# --- Carica domande da file opzionale ---
-def load_questions(questions_file: str) -> List[str]:
+def load_questions(questions_file: str | None) -> List[str]:
     if not questions_file:
         return DEFAULT_QUESTIONS
     with open(questions_file, "r", encoding="utf-8") as f:
         return json.load(f)
 
-if __name__ == "__main__":
+def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="fast")
     parser.add_argument("--format", choices=["json", "jsonl"], default="jsonl")
@@ -44,33 +44,30 @@ if __name__ == "__main__":
     parser.add_argument("--append-to", dest="append_to", default=None)
     parser.add_argument("--session-id", dest="session_id", default=None)
     parser.add_argument("--questions-file", dest="questions_file", default=None)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    # Disabilita telemetria Chroma a livello di processo (opzionale, oltre al .bat)
     os.environ.setdefault("CHROMA_DB_DISABLE_ANALYTICS", "True")
 
     cfg = load_config(args.config)
     pipe = RAGPipeline(cfg)
 
-    # Extract model info for tracking
-    emb=cfg.embedding
-    rr=cfg.reranker
-    gen=cfg.generator
-    embedding_backend = emb.get('backend')
-    embedding_model = emb.get('model_name')
-    reranker_model = rr.get('model_name')
-    generator_model = gen.get('model')
+    emb = cfg.embedding
+    rr = cfg.reranker
+    gen = cfg.generator
+    embedding_backend = emb.get("backend")
+    embedding_model = emb.get("model_name")
+    reranker_model = rr.get("model_name")
+    generator_model = gen.get("model")
 
     session_id = args.session_id or datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     ext = "jsonl" if args.format == "jsonl" else "json"
-    default_name = f"results/risultati_{args.config}_light_{session_id}.{ext}"
-    out_path = args.output or default_name
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    default_name = RESULTS_DIR / f"risultati_{args.config}_light_{session_id}.{ext}"
+    out_path = Path(args.output) if args.output else default_name
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
     questions = load_questions(args.questions_file)
 
     if args.format == "jsonl":
-        # Scrittura incrementale: una riga per ogni domanda
         for q in questions:
             res = pipe.answer(q)
             record = {
@@ -82,16 +79,15 @@ if __name__ == "__main__":
                 "embedding_backend": embedding_backend,
                 "embedding_model": embedding_model,
                 "reranker_model": reranker_model,
-                "generator_model": generator_model
+                "generator_model": generator_model,
             }
             append_jsonl(record, out_path)
             if args.append_to:
-                append_jsonl(record, args.append_to)
+                append_jsonl(record, Path(args.append_to))
             print(f"[OK] Salvata risposta: {q}")
         print(f"[DONE] Output: {out_path}")
     else:
-        # JSON classico con salvataggio atomico a ogni ciclo
-        results = []
+        results: list[dict] = []
         for q in questions:
             res = pipe.answer(q)
             record = {
@@ -103,11 +99,15 @@ if __name__ == "__main__":
                 "embedding_backend": embedding_backend,
                 "embedding_model": embedding_model,
                 "reranker_model": reranker_model,
-                "generator_model": generator_model
+                "generator_model": generator_model,
             }
             results.append(record)
             atomic_dump_json(results, out_path)
             if args.append_to:
-                append_jsonl(record, args.append_to)  # log unificato sempre JSONL
+                append_jsonl(record, Path(args.append_to))
             print(f"[OK] Salvata risposta: {q}")
         print(f"[DONE] Output: {out_path}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

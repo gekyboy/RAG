@@ -19,7 +19,7 @@ packages/
   shared/                   Tipi TS (OpenAPI-generated + SSE helpers)
 benchmark/
   suite/                    Nuova suite benchmark unificata (runner/metrics/report/cli)
-  results/                  Output JSON e report (ab_report.md, decision_*.txt, *.json)
+  results/                  Output JSON e report (benchmark_report.md, *.json)
   test_data/                Dataset di test (questions JSON)
   run_all.bat               Runner unificato benchmark (Windows)
 rag_local/
@@ -130,6 +130,7 @@ Sotto il cofano:
   - Output E2E: `tests/results/e2e/` (junit.xml, html/, artifacts/)
 
 Output test:
+- Report unico: `tests/results/test_report.md`
 - PyTest: `tests/results/pytest-junit.xml`, `tests/results/coverage.xml`
 - E2E: `tests/results/e2e/…`
 
@@ -150,14 +151,14 @@ Cosa fa:
 1) (Se necessario) Indicizza corpus (profilo FAST); salta se esiste un persist già pronto (es. `data/chroma_new`)
 2) Esegue QUALITY baseline (legacy) e post (current)
 3) (Opzionale info) Esegue qualità FAST legacy/post
-4) Genera A/B report e decisioni
+4) Genera report unico con decisioni incorporate
 
 Output benchmark:
 - Directory: `benchmark/results/`
 - File:  
   - `baseline_quality.json`, `post_quality.json`  
   - `baseline_fast.json`, `post_fast.json`  
-  - `ab_report.md`, `decision_quality.txt`, `decision_fast.txt`
+  - Report unico: `benchmark_report.md`
 
 CLI diretta:
 ```
@@ -185,6 +186,16 @@ Mantenere solo:
 - `benchmark/run_all.bat`
 - `benchmark/results/*`
 - `benchmark/test_data/*`
+
+## Run query (script)
+
+- Posizione: tutti gli script sono in `run_query/`
+- Output: salvati in `run_query/results`
+- Esecuzioni:
+  - `python run_query/run_queries.py`
+  - `python run_query/run_queries_V2.py --config quality.custom --format jsonl`
+  - `python run_query/run_queries_light.py --config fast`
+- Backward compatibility: i file di comodo `run_queries*.py` al root sono wrapper deprecati che delegano a `run_query/*`.
 
 ## Changelog machine‑parsable
 

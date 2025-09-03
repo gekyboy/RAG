@@ -6,6 +6,20 @@ order: desc  # newest first
 
 # Changelog
 
+## 2025-09-03T19:43:57Z
+
+- Summary: Removed obsolete temp helper/summary files from repo root; verified zero references; ran full test suite with consolidated report
+- Files: temp_gen_mistral.py, temp_gen_qwen.py, temp_patch.py, temp_script.py, summary.json, summary_debug.json, CHANGELOG.md, changes/CHANGELOG.ndjson
+- Components: housekeeping
+- Tags: housekeeping, cleanup, tests
+
+## 2025-09-03T18:31:30Z
+
+- Summary: Repository compliance with test/benchmark/run_query rules; single consolidated reports; moved run_query scripts; README and requirements updates
+- Files: scripts/run_all_tests.py, benchmark/suite/gen_reports.py, benchmark/run_all.py, benchmark/run_all.bat, run_query/__init__.py, run_query/run_queries.py, run_query/run_queries_V2.py, run_query/run_queries_light.py, run_queries.py, run_queries_V2.py, run_queries_light.py, README.md, requirements.txt
+- Components: bench, server, rag, ui
+- Tags: compliance, tests, benchmarks, docs, housekeeping
+
 ## 2025-09-03T17:48:20Z
 
 - Summary: Merge 'eulog' into 'prima-del-main'; fix Windows benchmark runner; verified tests and benchmarks, generated consolidated reports

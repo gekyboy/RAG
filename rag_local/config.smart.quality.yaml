@@ -1,0 +1,122 @@
+context:
+  dedup_jaccard_threshold: 0.85
+  deduplicate: true
+  max_contexts: 20
+  min_relevance_threshold: 0.1
+embedding:
+  backend: ollama
+  concurrency: 4
+  model_name: embeddinggemma:latest
+  prefix_passage: 'title: none | text: '
+  prefix_query: 'task: search result | query: '
+  retries: 3
+  retry_base_sleep_s: 0.4
+generator:
+  backend: ollama
+  citation_style: title_page
+  fast_mode: false
+  max_tokens: 1024
+  model: llama3.1:8b-instruct-q4_K_M
+  stream: true
+  system_prompt: 'Sei un assistente in italiano. Rispondi citando le fonti come (Titolo,
+    p.X).
+
+    Se incerto, chiedi chiarimenti e non inventare dati.
+
+    Devi essere conciso e diretto e rispondere unicamente con le informazioni contenute
+    nei documenti.
+
+    '
+  temperature: 0.2
+index:
+  batch_size: 96
+  collection_name: docs_pc_gemma
+  distance: cosine
+  vector_store: chroma
+ingest:
+  chunk_overlap: 150
+  chunk_size: 600
+  ocr_scanned_pdfs: false
+  parent_child:
+    enabled: true
+  tokenizer:
+    boundary_pattern: (?i)\b(articolo|art\.|artt\.|capitolo|capo|sezione|paragrafo|titolo|allegato|comma|scopo|campo
+      di applicazione|riferimenti|termini e definizioni|responsabilita|responsabilità|modulistica|registrazioni|premessa|considerando|visto|requisiti|disposizioni|
+      prescrizioni|nota|avvertenza|tabella|figura|schema|procedure|norme|linee guida|appendice|introduzione|conclusioni|punto|obiettivo|rif\.|all\.|esempio)\b|
+      art\.?\s*\d+|capo\s+[IVXLC]+|\d+\.\d+\s+[A-Z]|^\d+\.\s+[A-Z]|\n\s*\d+\.\s+[A-Z]
+    child_overlap_tokens: 34
+    child_target_tokens: 300
+    heuristic_chars_per_token: 4.0
+    model_path: ''
+    parent_target_tokens: 900
+logging:
+  level: INFO
+metrics:
+  emit_timings: true
+ollama:
+  host: http://localhost
+  port: 11434
+  timeout_s: 600
+paths:
+  corpus_jsonl: data/corpus.jsonl
+  pdf_dir: data/pdfs
+  persist_dir: data/chroma_new
+reranker:
+  backend: cross-encoder
+  debug: false
+  device: cuda
+  doc_char_limit: 1200
+  final_sort_only: true
+  local_model_path: rag_local/models/bge-reranker-v2-m3
+  mix_with_retrieval:
+    alpha: 0.4
+    enabled: true
+  model_name: BAAI/bge-reranker-base
+  score_norm: true
+  top_k: 10
+retrieval:
+  bm25_min_df: 1
+  fuse_top_k: 32
+  fusion_weights:
+    bm25: 0.4
+    dense: 0.6
+  mmr:
+    enabled: true
+    k: 32
+    lambda: 0.2
+  rrf:
+    k: 60
+    use_rrf: true
+  score_fusion_mode: zscore
+  top_k_bm25: 40
+  top_k_dense: 50
+retriever:
+  mmr:
+    enable: true
+    lambda: 0.15
+  top_k_bm25: 50
+  top_k_dense: 60
+
+# Nuove sezioni per smart chunking e metadata
+splitter:
+  mode: "smart"  # Attivazione smart chunking
+  params:
+    chunk_size_base: 600  # Dimensione base dei chunk in token
+    overlap_default: 150  # Overlap standard (token)
+    overlap_if_table_or_numbers: 200  # Overlap aumentato per tabelle o valori numerici
+    overlap_if_plain: 100  # Overlap ridotto per testo semplice
+  smart_patterns:
+    table_pattern: "\\|[-+|]+\\|"  # Regex per rilevare tabelle
+    number_pattern: "\\b\\d+(?:[,.](\\d+))?\\s*(?:[a-zA-Z]{1,3}|%|°C|lx|m²|mm|cm)\\b"  # Regex per valori numerici con unità
+    heading_pattern: "^\\s*(?:\\d+(?:\\.\\d+)*\\s+)?[A-Z][\\w\\s]+\\s*$"  # Pattern per intestazioni
+
+metadata:
+  enabled: true  # Attivazione dell'estrazione metadata
+  llm: "qwen2.5:7b-instruct"  # Modello da utilizzare
+  temperature: 0.1  # Temperatura bassa per output deterministico
+  max_tokens: 512  # Token massimi per la risposta
+  retries: 1  # Tentativi in caso di errore
+  timeout_s: 30  # Timeout in secondi
+  schema:
+    output_path: "data/metadata_enriched.jsonl"  # Path relativo al JSON di output
+    format_version: "1.0"  # Versione del formato per future compatibilità

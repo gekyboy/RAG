@@ -1,0 +1,82 @@
+---
+alwaysApply: true
+---
+# Registro delle Attività OVV_RAG
+
+Questo registro tiene traccia di tutte le modifiche apportate al progetto RAG Local Monorepo, documentando le motivazioni e i possibili miglioramenti futuri.
+
+## Formato del registro
+
+Ogni entry del registro segue questo formato:
+```
+### [YYYY-MM-DD] - Titolo della modifica
+
+**File modificati/creati:**
+- `percorso/al/file1.ext` - Breve descrizione della modifica
+- `percorso/al/file2.ext` - Breve descrizione della modifica
+
+**Motivazione:**
+Spiegazione dettagliata del perché è stata fatta questa modifica.
+
+**Risultati:**
+Quali risultati sono stati ottenuti con questa modifica.
+
+**Miglioramenti futuri:**
+- Suggerimento per miglioramento 1
+- Suggerimento per miglioramento 2
+```
+
+## Modifiche Recenti
+
+### [2025-09-25] - Implementazione Smart Chunking e Metadata Extraction
+
+**File modificati/creati:**
+- `rag_local/config.smart.quality.yaml` - Nuova configurazione estesa basata su quality con smart chunking e metadata abilitati
+- `rag_local/config.smart.fast.yaml` - Nuova configurazione estesa basata su fast con solo smart chunking abilitato
+- `tools/metadata_enricher.py` - Nuovo tool per l'estrazione di metadati via qwen2.5:7b-instruct
+- `scripts/enrich_metadata.py` - Nuovo script per l'arricchimento dei metadati
+- `reports/report_configurazione.md` - Documentazione delle modifiche e configurazioni
+
+**Motivazione:**
+Migliorare la qualità del retrieval per valori numerici e riferimenti normativi presenti nei PDF PS*/IL* attraverso un chunking più intelligente e l'estrazione di metadati strutturati. L'approccio adottato è non invasivo, attivabile tramite flag e senza modificare il comportamento esistente quando disattivato.
+
+**Risultati:**
+- Implementato sistema di smart chunking con pattern specifici per riconoscere tabelle, valori numerici e intestazioni
+- Creato sistema di estrazione metadata tramite qwen2.5:7b-instruct per estrarre informazioni strutturate
+- Mantenuta completa retrocompatibilità con il sistema esistente
+- Documentata configurazione e modalità di utilizzo
+
+**Miglioramenti futuri:**
+- Integrare i metadati estratti direttamente nella fase di retrieval per migliorare il ranking
+- Aggiungere ulteriori pattern per riconoscere strutture specifiche nei documenti tecnici
+- Implementare cache condivisa per i metadati estratti per ridurre le chiamate LLM
+
+### [2025-09-25] - Impostazione profilo QUALITY come predefinito
+
+**File modificati:**
+- `apps\ui\app\page.tsx` - Modificato il profilo predefinito da "FAST" a "QUALITY" per migliorare la qualità delle risposte
+
+**Motivazione:**
+Necessità di privilegiare la qualità delle risposte rispetto alla velocità nelle sessioni di default.
+
+**Risultati:**
+L'interfaccia utente ora si avvia con il profilo QUALITY selezionato, garantendo risposte di maggiore qualità senza necessità di selezione manuale.
+
+**Miglioramenti futuri:**
+- Implementare un sistema di salvataggio delle preferenze utente per il profilo
+- Aggiungere ulteriori opzioni di configurazione nel pannello impostazioni
+
+### [2025-09-25] - Avvio automatico di Ollama nello script RAG mode
+
+**File modificati:**
+- `avvia_rag_mode.bat` - Aggiunto comando per avviare Ollama automaticamente prima di eseguire i controlli
+
+**Motivazione:**
+Semplificare il processo di avvio eliminando la necessità di avviare Ollama manualmente prima di eseguire lo script.
+
+**Risultati:**
+Lo script ora avvia automaticamente Ollama in una nuova finestra e attende 5 secondi per permettere l'inizializzazione prima di procedere con le verifiche.
+
+**Miglioramenti futuri:**
+- Aggiungere controllo più sofisticato per verificare quando Ollama è effettivamente pronto
+- Aggiungere supporto per avvio automatico dei modelli se non sono già caricati

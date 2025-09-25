@@ -1,14 +1,14 @@
 context:
   dedup_jaccard_threshold: 0.85
   deduplicate: true
-  max_contexts: 10
+  max_contexts: 20
   min_relevance_threshold: 0.1
 embedding:
   backend: ollama
   concurrency: 6
-  model_name: bge-m3
-  prefix_passage: 'passage: '
-  prefix_query: 'query: '
+  model_name: embeddinggemma:latest
+  prefix_passage: 'title: none | text: '
+  prefix_query: 'task: search result | query: '
   retries: 3
   retry_base_sleep_s: 0.4
 generator:
@@ -30,23 +30,25 @@ generator:
   temperature: 0.2
 index:
   batch_size: 96
-  collection_name: docs_pc
+  collection_name: docs_pc_gemma
   distance: cosine
   vector_store: chroma
 ingest:
-  chunk_overlap: 200
-  chunk_size: 1200
+  chunk_overlap: 150
+  chunk_size: 600
   ocr_scanned_pdfs: false
   parent_child:
     enabled: true
   tokenizer:
-    boundary_pattern: (?i)\\b(articolo|art\\.|artt\\.|capitolo|capo|sezione|paragrafo|titolo|allegato|comma|scopo|campo
-      di applicazione|riferimenti|termini e definizioni|responsabilita|responsabilità|modulistica|registrazioni)\\b|art\\.?\\s*\\d+|capo\\s+[IVXLC]+
-    child_overlap_tokens: 68
-    child_target_tokens: 512
+    boundary_pattern: (?i)\b(articolo|art\.|artt\.|capitolo|capo|sezione|paragrafo|titolo|allegato|comma|scopo|campo
+      di applicazione|riferimenti|termini e definizioni|responsabilita|responsabilità|modulistica|registrazioni|premessa|considerando|visto|requisiti|disposizioni|
+      prescrizioni|nota|avvertenza|tabella|figura|schema|procedure|norme|linee guida|appendice|introduzione|conclusioni|punto|obiettivo|rif\.|all\.|esempio)\b|
+      art\.?\s*\d+|capo\s+[IVXLC]+|\d+\.\d+\s+[A-Z]|^\d+\.\s+[A-Z]|\n\s*\d+\.\s+[A-Z]
+    child_overlap_tokens: 34
+    child_target_tokens: 300
     heuristic_chars_per_token: 4.0
     model_path: ''
-    parent_target_tokens: 1500
+    parent_target_tokens: 900
 logging:
   level: INFO
 metrics:
@@ -67,8 +69,8 @@ reranker:
   final_sort_only: true
   local_model_path: rag_local/models/bge-reranker-v2-m3
   mix_with_retrieval:
-    alpha: 0.3
-    enabled: false
+    alpha: 0.4
+    enabled: true
   model_name: BAAI/bge-reranker-base
   score_norm: true
   top_k: 10

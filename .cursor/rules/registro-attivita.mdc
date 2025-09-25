@@ -28,6 +28,44 @@ Quali risultati sono stati ottenuti con questa modifica.
 
 ## Modifiche Recenti
 
+### [2025-09-25] - Aggiunta script per indicizzazione automatica di entrambe le configurazioni
+
+**File modificati/creati:**
+- `scripts/smart_index_both.py` - Nuovo script per automatizzare la creazione di vettorializzazioni parallele (fast e quality)
+
+**Motivazione:**
+Semplificare il processo di creazione e confronto di vettorializzazioni separate con configurazioni diverse. Facilitare i test comparativi tra le configurazioni fast e quality con smart chunking.
+
+**Risultati:**
+- Automatizzazione completa del processo di indicizzazione per entrambe le configurazioni
+- Gestione di collection_name diverse per evitare sovrapposizioni
+- Opzioni di configurabilità (skip-fast, skip-quality, skip-original, no-metadata)
+- Documentazione chiara del processo e delle collection generate
+
+**Miglioramenti futuri:**
+- Aggiungere supporto per benchmark comparativi tra le diverse collection
+- Integrare con sistema di reporting per visualizzare le differenze di performance
+- Migliorare la gestione degli errori con retry automatici
+
+### [2025-09-25] - Aggiunta script per Smart Process in sequenza al sistema esistente
+
+**File modificati/creati:**
+- `scripts/smart_process.py` - Nuovo script per smart chunking e metadata extraction in modalità non invasiva
+
+**Motivazione:**
+Implementare le funzionalità di smart chunking e estrazione metadati senza modificare il codice esistente, creando uno script che lavora in sequenza al sistema standard. Questo permette di sperimentare le nuove funzionalità senza rischiare di compromettere il sistema attuale.
+
+**Risultati:**
+- Script che legge un corpus JSONL esistente e applica smart chunking secondo le configurazioni
+- Supporto per diversi tipi di contenuto (tabelle, numeri, intestazioni) con overlap dinamico
+- Integrazione con metadata_enricher per l'estrazione di metadati strutturati
+- Generazione di un nuovo corpus arricchito in formato JSONL
+
+**Miglioramenti futuri:**
+- Integrare lo script nel sistema principale quando le funzionalità saranno validate
+- Aggiungere supporto per l'indicizzazione diretta del corpus smart
+- Implementare test comparativi per misurare il miglioramento della qualità del retrieval
+
 ### [2025-09-25] - Implementazione Smart Chunking e Metadata Extraction
 
 **File modificati/creati:**

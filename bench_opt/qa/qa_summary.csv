@@ -1,0 +1,11 @@
+backend,test_id,query,all_terms_present,n_citations,t_dense_ms,t_rerank_ms,t_generate_ms,t_total_ms
+qdrant,"IL-08_21_scope","Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",0,1,21.50,395.29,0.01,4647.33
+qdrant,"IL-08_21_lux","Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?",0,1,25.23,386.51,0.01,2770.34
+qdrant,"IL-08_22_range","Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",0,1,25.26,247.77,0.01,2650.53
+qdrant,"IL-08_12_lab","Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?",0,1,8.63,272.70,0.01,2726.55
+qdrant,"IL-08_01_code","Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",1,1,9.26,336.76,0.02,476.36
+qdrant,"IL-08_10_wip","Nel controllo in produzione, cosa succede ai prodotti non conformi rilevati in processo?",0,1,18.37,241.65,0.01,2878.37
+qdrant,"IL-08_06_vendor","Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",0,1,15.07,277.93,0.01,416.85
+qdrant,"IL-08_17_holes","Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",0,1,17.50,279.34,0.02,415.18
+qdrant,"IL-08_18_tube","Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",0,1,16.06,432.34,0.02,582.40
+qdrant,"IL-08_03_classes","Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",0,1,16.28,240.64,0.01,2423.16

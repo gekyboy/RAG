@@ -1,0 +1,74 @@
+{
+  "query": "Nel controllo in produzione, cosa succede ai prodotti non conformi rilevati in processo?",
+  "backend": "qdrant",
+  "must_include": [
+    "magazzino WIP",
+    "magazzino 01"
+  ],
+  "must_include_hit": {
+    "magazzino WIP": false,
+    "magazzino 01": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Nel controllo in produzione, cosa succede ai prodotti non conformi rilevati in processo?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": "Procedura Sistema \nPS-10_01 \nTitolo procedura: \nMiglioramento \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n3/6 \n \n5) NON CONFORMITÀ E AZIONI CORRETTIVE \nI sistemi di gestione prevedono l’attuazione di azioni volte ad eliminare le cause che hanno permesso il \ngenerarsi di anomalie di sistema, processo o di prodotto. L’obiettivo delle azioni correttive è evitare che le \nanomalie e le non conformità possano ripetersi. \nLa raccolta dei dati permette di pianificare con frequenze stabilite l’analisi delle cause sistematiche delle \nanomalie rilevate. Individuate tali cause vengono pianificate le azioni, le responsabilità e le tempistiche \nattraverso le quali possano essere eliminate. \n5.1) Non conformità di prodotto/processo \nLa non conformità di prodotto/processo viene gestita seguendo le indicazioni esposte nella Procedura PS-\n08_08_u.r. (Controllo degli output non conformi). Qualora l’anomalia riscontrata sia tale da non poter essere \nimmediatamente risolta oppure comporti rischi legati alla sicurezza, idoneità di future produzioni o \neconomicità del prodotto, si provvede alla opportuna compilazione del modulo MR-08_76 (Rapporto di non \nconformità). Il modulo compilato viene inviato al r",
+      "metadata": {
+        "doc_id": "1b7fcac584a39e5e",
+        "source": "data\\pdfs\\PS-10_01_Rev02_Miglioramento.pdf",
+        "title": "PS-10_01_Rev02_Miglioramento",
+        "page": 3,
+        "section": "",
+        "pdf_file": ""
+      },
+      "score": 0.6390419
+    },
+    {
+      "text": "Istruzione Di Lavoro \n \nIL-08_10 \nTitolo procedura: \nControllo del prodotto in produzione \nRevisione \nData emiss: \n03 \n22/11/22 \n \n \n9/9 \n \n08_48. Al termine delle operazioni di fabbricazione e controllo la produzione riconsegna gli strumenti \neventualmente resi disponibili dall’Ente Qualità. \n \nIl materiale viene quindi identificato e reso disponibile per le successive lavorazioni secondo le disposizioni \ncontenute nella Procedura PS-08_07 u.r. (Protezione e gestione dei materiali e dei prodotti).  \nNel caso in cui gli operatori dovessero riscontrare dubbi circa la conformità dei prodotti, gli stessi verranno \nportati all’attenzione del Controllo Qualità.  \nNel caso l’operatore rilevi una non conformità, si procede all’isolamento del materiale ed all’identificazione \ndello stesso secondo la procedura PS-08_08 u.r. (Controllo degli output non conformi). \n \n3.5 AUDIT prodotto \nL’ente Qualità interviene eseguendo ulteriori controlli sul prodotto durante il processo produttivo, secondo \nquanto stabilito dal Control Plan MR-08_62, effettuando “Audit di prodotto” presso le postazioni di lavoro. \nI controlli effettuati dall’ente Qualità vengono registrati sul cartellino identificativo de",
+      "metadata": {
+        "doc_id": "3fbf32a2fa1b02a1",
+        "source": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+        "title": "IL-08_10_Rev03_Controllo del prodotto in produzione",
+        "page": 9,
+        "section": "",
+        "pdf_file": ""
+      },
+      "score": 0.6327549
+    },
+    {
+      "text": "Procedura Sistema \nPS-08_08 \nTitolo procedura: \nControllo degli output non conformi \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n2/6 \n \n1) SCOPO E GENERALITÀ \nLo scopo della Procedura è definire le modalità di gestione delle non conformità affinché venga impedito che il \nprodotto non conforme ai requisiti cogenti o specificati e la sicurezza/salubrità degli ambienti di lavoro \nvengano involontariamente prodotto e/o utilizzato. \nVengono definite le autorità e le responsabilità organizzative nell’eventualità in cui venga rilevata una non \nconformità durante l’intero ciclo produttivo OVV e/o presso il cliente.  \nLe non conformità di prodotto rilevate nei reparti OVV vengono gestite seguendo le medesime modalità \nadottate per la gestione delle non conformità dei prodotti acquistati dalla sub-fornitura in quanto OVV \nconsidera i reparti produttivi interni all’azienda come fornitori dell’organizzazione. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001  \n▪ \nUNI ISO 45001  \n3) CAMPO D’APPLICAZIONE \nLe disposizioni contenute nella presente Procedura si applicano a: \n▪ \ntutte le fasi del processo di sviluppo e produttivo (dal ricevimento",
+      "metadata": {
+        "doc_id": "1fa36d95a636cbb4",
+        "source": "data\\pdfs\\PS-08_08_Rev02_Controllo degli output non conformi.pdf",
+        "title": "PS-08_08_Rev02_Controllo degli output non conformi",
+        "page": 2,
+        "section": "",
+        "pdf_file": ""
+      },
+      "score": 0.66597766
+    }
+  ],
+  "sources": [
+    "(, p. 3)",
+    "(, p. 9)",
+    "(, p. 2)",
+    "(, p. 4)",
+    "(, p. 5)"
+  ],
+  "t_dense_ms": 18.37379999778932,
+  "t_rerank_ms": 241.6534999938449,
+  "t_generate_ms": 0.012299999070819467,
+  "t_total_ms": 2878.3720999999787,
+  "missing_terms": [
+    "magazzino WIP",
+    "magazzino 01"
+  ],
+  "test_id": "IL-08_10_wip"
+}

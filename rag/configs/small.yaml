@@ -1,0 +1,109 @@
+# Configurazione SMALL (FAISS-HNSW) - Ottimizzata per performance
+profile: fast
+
+embedding:
+  model: "bge-m3:latest"
+  dimension: 1024
+  normalize: true
+  batch_size: 64
+  cache_dir: "data/embeddings/bge_m3"
+  cache_enabled: true
+
+ollama:
+  host: "http://localhost"
+  port: 11434
+  timeout: 30
+  retry_count: 2
+  retry_delay: 1
+
+vectorstore:
+  type: "faiss"
+  collection_name: "docs_pc_optimized_fast"
+  persist_directory: "data/indices/faiss_optimized"
+  hnsw_m: 16
+  hnsw_ef_construction: 100
+  hnsw_ef_search: 50
+  store_specific:
+    metric_type: "inner_product"
+    nprobe: 8
+    use_gpu: false
+
+ingest:
+  chunk_size: 600
+  chunk_overlap: 150
+  semantic_chunking: false
+  hybrid_chunking: false
+  pdf_ocr_enabled: false
+  min_chunk_size: 100
+  max_chunk_size: 1000
+  chunking_strategy: "recursive"
+  chunking_params:
+    semantic_model: "phi3:mini"
+    semantic_prompt_template: "chunk_semantic.txt"
+    fallback_enabled: true
+
+enrichment:
+  ner_enabled: true
+  knowledge_graph_enabled: false
+  metadata_enrichment_enabled: true
+  ner_strategy: "regex"
+  ner_params:
+    model: "phi3:mini"
+    prompt_template: "ner_extraction.txt"
+    max_input_length: 8000
+    fallback_enabled: true
+  kg_params:
+    relation_types: ["hierarchical"]
+    visualization_enabled: false
+  metadata_params:
+    extract_doc_structure: true
+    extract_doc_type: true
+    extract_doc_code: true
+    extract_revision: true
+    normalize_doc_id: true
+
+retrieval:
+  top_k_dense: 5
+  top_k_sparse: 3
+  top_k_rerank: 5
+  hybrid_search_enabled: true
+  hybrid_alpha: 0.8
+  sparse_params:
+    algorithm: "tfidf"
+    k1: 1.5
+    b: 0.75
+  rerank_params:
+    strategy: "simple"
+    semantic_model: "phi3:mini"
+
+generation:
+  model: "phi3:mini"
+  temperature: 0.3
+  max_tokens: 768
+  prompt_template: "prompt_fast_enhanced.txt"
+  validation_enabled: true
+  validation_params:
+    max_attempts: 1
+    min_similarity: 0.7
+    strategy: "term"
+
+chat:
+  history_enabled: true
+  max_history_messages: 5
+  archive_enabled: true
+  archive_directory: "chat_results"
+  format_params:
+    show_sources: true
+    show_scores: false
+    max_sources_displayed: 2
+    citation_format: "(${source}, p.${page})"
+
+paths:
+  pdf_dir: "data/pdfs"
+  corpus_jsonl: "data/corpus.enriched.jsonl"
+  templates_dir: "templates"
+  output_dir: "results_optimized"
+  logs_dir: "logs"
+
+log_level: "INFO"
+debug: false

@@ -1,0 +1,9 @@
+{
+  "timestamp": 1758952429.2022483,
+  "vec_dim": 1024,
+  "n_vectors": 712,
+  "t_embed_s": 102.47687949999818,
+  "batch_size": 64,
+  "concurrency": 4,
+  "errors": 0
+}

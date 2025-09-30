@@ -1,0 +1,48 @@
+{
+  "timestamp": 1758920872.9011736,
+  "backends": {
+    "chroma": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 10,
+      "t_upsert_s": 0.0848854000000756,
+      "t_query_s": 0.018330999999989217,
+      "size_disk_mb": 121.73734664916992,
+      "top1_id": "a57ab81e880294b7c825409cb1ad0ed2ded497e3",
+      "top1_score": -7.152557373046875e-07
+    },
+    "faiss_flat": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 10,
+      "t_upsert_s": 5.160000000614673e-05,
+      "t_query_s": 4.2499999835854396e-05,
+      "size_disk_mb": 0.03910541534423828,
+      "top1_idx": 0,
+      "top1_score": 0.9999998807907104,
+      "reload_consistent": "True"
+    },
+    "faiss_hnsw": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 10,
+      "t_upsert_s": 0.00010950000000775617,
+      "t_query_s": 3.510000010464864e-05,
+      "size_disk_mb": 0.04183387756347656,
+      "top1_idx": 0,
+      "top1_score": 0.0,
+      "reload_consistent": "True"
+    },
+    "qdrant": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 10,
+      "t_upsert_s": 0.030126099999961298,
+      "t_query_s": 0.016467800000100397,
+      "size_disk_mb": "N/A",
+      "top1_id": "6bf1f2e2-5518-54be-8045-762081cfe0f2",
+      "top1_score": 1.0,
+      "doc_id_in_payload": "a57ab81e880294b7c825409cb1ad0ed2ded497e3"
+    }
+  }
+}

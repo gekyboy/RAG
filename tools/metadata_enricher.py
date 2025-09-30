@@ -1,446 +1,366 @@
-"""
-Metadata Enricher Tool - Estrazione di metadati strutturati da testi tramite LLM.
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
-Questo modulo fornisce funzionalità per arricchire i chunk di testo con metadati 
-estratti tramite un LLM (qwen2.5:7b-instruct), salvandoli in formato JSONL parallelo
-al corpus originale.
+"""
+Arricchimento dei metadati per documenti tecnici.
+Questo script arricchisce i metadati dei documenti tecnici combinando informazioni
+strutturali, entità estratte e relazioni tra documenti.
 """
 
-import json
-import time
-import logging
-import re
 import os
-from typing import Dict, Any, List, Optional, Tuple
-import requests
-import backoff
-import hjson  # pip install hjson
+import re
+import json
+import logging
+import argparse
+from tqdm import tqdm
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+# Importa i moduli personalizzati
+try:
+    from ner_extraction import NERExtractor
+    from document_graph import DocumentGraphBuilder
+except ImportError:
+    import sys
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from ner_extraction import NERExtractor
+    from document_graph import DocumentGraphBuilder
 
 # Configurazione logging
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("metadata_enricher.log"),
+        logging.StreamHandler()
+    ]
 )
-logger = logging.getLogger("metadata_enricher")
-
-# Template per il prompt di estrazione metadata
-METADATA_PROMPT_TEMPLATE = """
-[INST]
-Analizza il seguente testo estratto da documentazione tecnica e genera metadati in JSON.
-Estrai SOLO i seguenti elementi se presenti:
-1. Un titolo conciso che descrive il contenuto
-2. Parole chiave rilevanti (max 5)
-3. Riferimenti a norme/standard (es. UNI/ISO, EN)
-4. Valori numerici con unità di misura (es. "500 lx", "+0,1 mm")
-5. Coppie domanda/risposta che potrebbero essere utili per la ricerca
-
-REGOLE:
-- Restituisci SOLO JSON valido
-- Usa solo campi presenti nello schema, senza modificarlo
-- Se un campo non ha informazioni, usa array vuoto [] o null
-- Non inventare informazioni non presenti nel testo
-- Estrai TUTTI i valori numerici con unità di misura
-
-TESTO:
-{chunk_text}
-
-Genera un JSON secondo questo schema esatto:
-{
-  "title": "string",
-  "keywords": ["string"],
-  "norms": ["string"],
-  "values": [{"key": "string", "value": "string"}],
-  "qa": [{"question": "string", "answer": "string"}]
-}
-[/INST]
-"""
-
-METADATA_SCHEMA = {
-    "title": str,
-    "keywords": list,
-    "norms": list,
-    "values": list,
-    "qa": list
-}
-
-DEFAULT_METADATA = {
-    "title": None,
-    "keywords": [],
-    "norms": [],
-    "values": [],
-    "qa": []
-}
-
-class OllamaClient:
-    """Client per interagire con Ollama API."""
-    
-    def __init__(self, host: str = "http://localhost", port: int = 11434, 
-                 timeout_s: int = 30):
-        """Inizializzazione client Ollama.
-        
-        Args:
-            host: Host Ollama (default: http://localhost)
-            port: Porta Ollama (default: 11434)
-            timeout_s: Timeout in secondi per le richieste (default: 30)
-        """
-        self.base_url = f"{host}:{port}/api"
-        self.timeout = timeout_s
-        self._session = requests.Session()
-    
-    def check_model_availability(self, model_name: str) -> bool:
-        """Verifica se un modello è disponibile in Ollama.
-        
-        Args:
-            model_name: Nome del modello da verificare
-            
-        Returns:
-            True se il modello è disponibile, False altrimenti
-        """
-        try:
-            response = self._session.get(
-                f"{self.base_url}/tags", 
-                timeout=self.timeout
-            )
-            if response.status_code != 200:
-                logger.warning(f"Errore nella verifica del modello: {response.status_code}")
-                return False
-            
-            models = response.json().get("models", [])
-            return any(m.get("name") == model_name for m in models)
-        except Exception as e:
-            logger.error(f"Errore nella verifica del modello: {str(e)}")
-            return False
-    
-    @backoff.on_exception(
-        backoff.expo,
-        (requests.exceptions.RequestException, json.JSONDecodeError),
-        max_tries=3,
-        max_time=60
-    )
-    def generate(self, 
-                prompt: str, 
-                model: str, 
-                temperature: float = 0.1, 
-                max_tokens: int = 512) -> Tuple[str, bool]:
-        """Genera una risposta dal modello.
-        
-        Args:
-            prompt: Prompt da inviare al modello
-            model: Nome del modello da utilizzare
-            temperature: Temperatura (default: 0.1)
-            max_tokens: Numero massimo di token da generare (default: 512)
-            
-        Returns:
-            Tuple[str, bool]: (Testo generato, Success flag)
-        """
-        payload = {
-            "model": model,
-            "prompt": prompt,
-            "temperature": temperature,
-            "num_predict": max_tokens,
-            "raw": False,
-            "system": ""  # Il sistema è già incluso nel prompt INST
-        }
-        
-        try:
-            response = self._session.post(
-                f"{self.base_url}/generate",
-                json=payload,
-                timeout=self.timeout
-            )
-            
-            if response.status_code != 200:
-                logger.error(f"Errore nella generazione: {response.status_code}")
-                return "", False
-            
-            return response.json().get("response", ""), True
-        except Exception as e:
-            logger.error(f"Errore nella generazione: {str(e)}")
-            return "", False
-
+logger = logging.getLogger(__name__)
 
 class MetadataEnricher:
-    """Classe per l'arricchimento dei metadati tramite LLM."""
+    """
+    Classe per l'arricchimento dei metadati dei documenti tecnici.
+    """
     
-    def __init__(self, config: Dict[str, Any]):
-        """Inizializzazione dell'arricchitore di metadati.
+    def __init__(self, model="llama3:8b", ollama_host="http://localhost:11434"):
+        """
+        Inizializza l'arricchitore di metadati.
         
         Args:
-            config: Dizionario con la configurazione
+            model (str): Nome del modello Ollama da utilizzare
+            ollama_host (str): URL dell'host Ollama
         """
-        self.config = config
-        self.metadata_config = config.get("metadata", {})
-        self.ollama_config = config.get("ollama", {})
-        
-        # Configurazione del client Ollama
-        host = self.ollama_config.get("host", "http://localhost")
-        port = int(self.ollama_config.get("port", 11434))
-        timeout_s = int(self.metadata_config.get("timeout_s", 30))
-        self.client = OllamaClient(host, port, timeout_s)
-        
-        # Modello e parametri
-        self.model = self.metadata_config.get("llm", "qwen2.5:7b-instruct")
-        self.temperature = float(self.metadata_config.get("temperature", 0.1))
-        self.max_tokens = int(self.metadata_config.get("max_tokens", 512))
-        self.retries = int(self.metadata_config.get("retries", 1))
-        
-        # Output path
-        schema_config = self.metadata_config.get("schema", {})
-        self.output_path = schema_config.get("output_path", "data/metadata_enriched.jsonl")
-        
-        # Verifica che la cartella esista
-        os.makedirs(os.path.dirname(self.output_path), exist_ok=True)
+        self.ner_extractor = NERExtractor(model=model, ollama_host=ollama_host)
+        self.graph_builder = DocumentGraphBuilder()
     
-    def check_llm_availability(self) -> bool:
-        """Verifica disponibilità del modello configurato.
-        
-        Returns:
-            bool: True se il modello è disponibile, False altrimenti
+    def extract_structural_metadata(self, file_path):
         """
-        return self.client.check_model_availability(self.model)
-    
-    def _parse_json_response(self, response: str) -> Tuple[Dict[str, Any], bool]:
-        """Analizza la risposta JSON dal LLM.
+        Estrae metadati strutturali dal percorso del file.
         
         Args:
-            response: Risposta dal LLM
+            file_path (str): Percorso del file
             
         Returns:
-            Tuple[Dict[str, Any], bool]: (Metadati estratti, Success flag)
+            dict: Metadati strutturali
         """
-        # Cerca di estrarre un blocco JSON dalla risposta
-        json_match = re.search(r'(?s)\{.*\}', response)
-        if not json_match:
-            logger.warning("Nessun JSON trovato nella risposta")
-            return DEFAULT_METADATA, False
+        filename = os.path.basename(file_path)
+        directory = os.path.dirname(file_path)
         
-        json_str = json_match.group(0)
+        # Estrai capitolo dalla struttura delle directory
+        chapter_match = re.search(r'Cap\. (\d+)', directory)
+        chapter = chapter_match.group(1) if chapter_match else None
         
-        # Prova prima con json standard
-        try:
-            metadata = json.loads(json_str)
-            return metadata, True
-        except json.JSONDecodeError:
-            pass
-        
-        # Se fallisce, prova con hjson (più permissivo)
-        try:
-            metadata = hjson.loads(json_str)
-            return metadata, True
-        except Exception:
-            logger.warning("Impossibile parsare il JSON dalla risposta")
-            return DEFAULT_METADATA, False
-    
-    def _validate_metadata(self, metadata: Dict[str, Any]) -> Dict[str, Any]:
-        """Valida e normalizza i metadati estratti.
-        
-        Args:
-            metadata: Metadati estratti
+        # Estrai tipo di documento dal nome file
+        doc_type_match = re.search(r'^(PS|IL|MR|WO)[-_](\d+)[-_](\d+)', filename)
+        if doc_type_match:
+            doc_type_code = doc_type_match.group(1)
+            doc_type_chapter = doc_type_match.group(2)
+            doc_type_number = doc_type_match.group(3)
             
-        Returns:
-            Dict[str, Any]: Metadati validati e normalizzati
-        """
-        validated = DEFAULT_METADATA.copy()
-        
-        # Validazione e normalizzazione dei campi
-        if "title" in metadata and metadata["title"]:
-            validated["title"] = str(metadata["title"]).strip()
-        
-        # Liste
-        for list_field in ["keywords", "norms"]:
-            if list_field in metadata and isinstance(metadata[list_field], list):
-                validated[list_field] = [str(item).strip() for item in metadata[list_field] if item]
-        
-        # Valori
-        if "values" in metadata and isinstance(metadata["values"], list):
-            validated["values"] = []
-            for item in metadata["values"]:
-                if isinstance(item, dict) and "key" in item and "value" in item:
-                    validated["values"].append({
-                        "key": str(item["key"]).strip(),
-                        "value": str(item["value"]).strip()
-                    })
-        
-        # QA
-        if "qa" in metadata and isinstance(metadata["qa"], list):
-            validated["qa"] = []
-            for item in metadata["qa"]:
-                if isinstance(item, dict) and "question" in item and "answer" in item:
-                    validated["qa"].append({
-                        "question": str(item["question"]).strip(),
-                        "answer": str(item["answer"]).strip()
-                    })
-        
-        return validated
-    
-    def extract_metadata(self, chunk_id: str, chunk_text: str, 
-                      doc_id: str = None, page: int = None) -> Dict[str, Any]:
-        """Estrae metadati da un chunk di testo.
-        
-        Args:
-            chunk_id: ID del chunk
-            chunk_text: Testo del chunk
-            doc_id: ID del documento (opzionale)
-            page: Numero di pagina (opzionale)
+            doc_types = {
+                "PS": "Procedura Sistema",
+                "IL": "Istruzione Lavoro",
+                "MR": "Modulo Registrazione",
+                "WO": "Workplace Organization"
+            }
             
-        Returns:
-            Dict[str, Any]: Record completo dei metadati
-        """
-        # Prepara il prompt
-        prompt = METADATA_PROMPT_TEMPLATE.format(chunk_text=chunk_text)
+            doc_type = doc_types.get(doc_type_code, "Altro")
+            doc_id = f"{doc_type_code}-{doc_type_chapter}-{doc_type_number}"
+        else:
+            doc_type_code = None
+            doc_type = "Sconosciuto"
+            doc_id = None
         
-        # Inizializza il record risultato
-        result = {
-            "chunk_id": chunk_id,
+        # Estrai revisione
+        rev_match = re.search(r'Rev(\d+)', filename)
+        revision = rev_match.group(1) if rev_match else None
+        
+        # Determina il tipo di contenuto
+        extension = os.path.splitext(filename)[1].lower()
+        content_types = {
+            '.doc': 'application/msword',
+            '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            '.pdf': 'application/pdf',
+            '.txt': 'text/plain',
+            '.xls': 'application/vnd.ms-excel',
+            '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        }
+        content_type = content_types.get(extension, 'application/octet-stream')
+        
+        return {
+            "filename": filename,
+            "directory": directory,
+            "chapter": chapter,
+            "doc_type_code": doc_type_code,
+            "doc_type": doc_type,
             "doc_id": doc_id,
-            "page": page,
-            "metadata": DEFAULT_METADATA,
-            "extraction_ts": int(time.time()),
-            "extraction_status": "error"
+            "revision": revision,
+            "extension": extension,
+            "content_type": content_type,
+            "file_path": file_path
+        }
+    
+    def enrich_metadata(self, file_path, content=None):
+        """
+        Arricchisce i metadati di un documento.
+        
+        Args:
+            file_path (str): Percorso del file
+            content (str, optional): Contenuto del file, se disponibile
+        
+        Returns:
+            dict: Metadati arricchiti
+        """
+        # Estrai metadati strutturali
+        structural_metadata = self.extract_structural_metadata(file_path)
+        
+        # Se non è stato fornito il contenuto, prova a leggerlo dal file
+        if content is None and os.path.exists(file_path):
+            try:
+                with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    content = f.read()
+            except Exception as e:
+                logger.warning(f"Impossibile leggere il contenuto di {file_path}: {e}")
+                content = ""
+        
+        # Estrai entità dal contenuto
+        entities = self.ner_extractor.extract_entities(content) if content else {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "valori_numerici": [],
+            "riferimenti_documenti": []
         }
         
-        # Estrai metadati con retry
-        for attempt in range(self.retries + 1):
-            response, success = self.client.generate(
-                prompt=prompt,
-                model=self.model,
-                temperature=self.temperature,
-                max_tokens=self.max_tokens
-            )
+        # Aggiungi il documento al grafo
+        doc_id = structural_metadata.get("doc_id")
+        if doc_id:
+            self.graph_builder.add_document(file_path, content)
             
-            if success:
-                metadata, json_ok = self._parse_json_response(response)
-                if json_ok:
-                    validated_metadata = self._validate_metadata(metadata)
-                    result["metadata"] = validated_metadata
-                    result["extraction_status"] = "success"
-                    break
+            # Costruisci relazioni implicite
+            self.graph_builder.build_implicit_relations()
             
-            if attempt < self.retries:
-                logger.info(f"Tentativo {attempt+1} fallito, riprovo...")
-                time.sleep(2 ** attempt)  # Backoff esponenziale
+            # Ottieni metadati dal grafo
+            graph_metadata = self.graph_builder.get_document_metadata(doc_id)
+        else:
+            graph_metadata = {}
         
-        return result
+        # Unisci tutti i metadati
+        enriched_metadata = {
+            **structural_metadata,
+            "entities": entities,
+            "graph": graph_metadata
+        }
+        
+        return enriched_metadata
     
-    def save_metadata(self, metadata_record: Dict[str, Any]) -> None:
-        """Salva un record di metadati nel file JSONL.
-        
-        Args:
-            metadata_record: Record di metadati da salvare
+    def process_file(self, file_path):
         """
-        with open(self.output_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(metadata_record, ensure_ascii=False) + "\n")
-    
-    def process_chunk(self, chunk_id: str, chunk_text: str, 
-                     doc_id: str = None, page: int = None) -> Dict[str, Any]:
-        """Processa un singolo chunk ed estrae i metadati.
+        Elabora un singolo file e arricchisce i suoi metadati.
         
         Args:
-            chunk_id: ID del chunk
-            chunk_text: Testo del chunk
-            doc_id: ID del documento (opzionale)
-            page: Numero di pagina (opzionale)
+            file_path (str): Percorso del file
             
         Returns:
-            Dict[str, Any]: Record dei metadati estratti
+            dict: Metadati arricchiti
         """
-        metadata_record = self.extract_metadata(chunk_id, chunk_text, doc_id, page)
-        self.save_metadata(metadata_record)
-        return metadata_record
+        try:
+            logger.info(f"Elaborazione di {file_path}")
+            return self.enrich_metadata(file_path)
+        except Exception as e:
+            logger.error(f"Errore nell'elaborazione di {file_path}: {e}")
+            return {
+                "file_path": file_path,
+                "error": str(e)
+            }
     
-    def process_corpus(self, corpus_jsonl: str, limit: int = None, 
-                      skip_existing: bool = True) -> int:
-        """Processa un intero corpus JSONL ed estrae metadati.
+    def process_directory(self, directory_path, output_file=None, extensions=None, max_workers=4):
+        """
+        Elabora tutti i file in una directory e arricchisce i loro metadati.
         
         Args:
-            corpus_jsonl: Percorso al file corpus JSONL
-            limit: Limite di chunk da processare (opzionale)
-            skip_existing: Se True, salta i chunk già processati
+            directory_path (str): Percorso della directory da elaborare
+            output_file (str, optional): File di output per i risultati
+            extensions (list, optional): Lista di estensioni di file da elaborare
+            max_workers (int): Numero massimo di thread paralleli
             
         Returns:
-            int: Numero di chunk processati
+            list: Lista di risultati per ciascun file elaborato
         """
-        # Carica eventuali ID già processati
-        processed_ids = set()
-        if os.path.exists(self.output_path) and skip_existing:
-            with open(self.output_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    try:
-                        record = json.loads(line)
-                        processed_ids.add(record.get("chunk_id"))
-                    except:
-                        continue
+        if not os.path.isdir(directory_path):
+            logger.error(f"La directory {directory_path} non esiste")
+            return []
         
-        # Processa il corpus
-        count = 0
-        with open(corpus_jsonl, "r", encoding="utf-8") as f:
-            for line in f:
+        if extensions is None:
+            extensions = ['.txt', '.doc', '.docx', '.pdf', '.xls', '.xlsx']
+        
+        # Trova tutti i file con le estensioni specificate
+        files_to_process = []
+        for root, _, files in os.walk(directory_path):
+            for file in files:
+                if any(file.lower().endswith(ext) for ext in extensions):
+                    files_to_process.append(os.path.join(root, file))
+        
+        logger.info(f"Trovati {len(files_to_process)} file da elaborare in {directory_path}")
+        
+        results = []
+        
+        # Elabora i file in parallelo
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            future_to_file = {executor.submit(self.process_file, file_path): file_path 
+                             for file_path in files_to_process}
+            
+            for future in tqdm(as_completed(future_to_file), total=len(files_to_process), desc="Elaborazione file"):
+                file_path = future_to_file[future]
                 try:
-                    chunk = json.loads(line)
-                    chunk_id = chunk.get("id")
-                    
-                    if skip_existing and chunk_id in processed_ids:
-                        continue
-                    
-                    chunk_text = chunk.get("text", "")
-                    metadata = chunk.get("metadata", {})
-                    doc_id = metadata.get("doc_id")
-                    page = metadata.get("page")
-                    
-                    self.process_chunk(chunk_id, chunk_text, doc_id, page)
-                    count += 1
-                    
-                    if limit and count >= limit:
-                        break
-                    
-                    # Log progress every 10 chunks
-                    if count % 10 == 0:
-                        logger.info(f"Processati {count} chunk")
-                        
+                    result = future.result()
+                    results.append(result)
                 except Exception as e:
-                    logger.error(f"Errore nel processare un chunk: {str(e)}")
-                    continue
+                    logger.error(f"Errore nell'elaborazione di {file_path}: {e}")
         
-        return count
-
-# Esempio di utilizzo
-if __name__ == "__main__":
-    import argparse
+        # Salva i risultati se richiesto
+        if output_file:
+            try:
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    json.dump(results, f, ensure_ascii=False, indent=2)
+                logger.info(f"Risultati salvati in {output_file}")
+            except Exception as e:
+                logger.error(f"Errore nel salvataggio dei risultati: {e}")
+        
+        return results
     
-    parser = argparse.ArgumentParser(description="Metadata Enricher Tool")
-    parser.add_argument("--config", type=str, required=True, help="Path to config YAML")
-    parser.add_argument("--limit", type=int, help="Limit the number of chunks to process")
-    parser.add_argument("--force", action="store_true", help="Process all chunks, including existing ones")
+    def enrich_corpus_jsonl(self, input_file, output_file):
+        """
+        Arricchisce i metadati di un corpus in formato JSONL.
+        
+        Args:
+            input_file (str): File di input (JSONL)
+            output_file (str): File di output (JSONL)
+            
+        Returns:
+            int: Numero di documenti elaborati
+        """
+        if not os.path.exists(input_file):
+            logger.error(f"Il file {input_file} non esiste")
+            return 0
+        
+        try:
+            # Leggi il corpus
+            documents = []
+            with open(input_file, 'r', encoding='utf-8') as f:
+                for line in f:
+                    documents.append(json.loads(line.strip()))
+            
+            logger.info(f"Letti {len(documents)} documenti da {input_file}")
+            
+            # Arricchisci i metadati di ciascun documento
+            enriched_documents = []
+            for doc in tqdm(documents, desc="Arricchimento metadati"):
+                file_path = doc.get("metadata", {}).get("source")
+                if file_path and os.path.exists(file_path):
+                    # Estrai metadati strutturali
+                    structural_metadata = self.extract_structural_metadata(file_path)
+                    
+                    # Estrai entità dal testo
+                    entities = self.ner_extractor.extract_entities(doc.get("text", ""))
+                    
+                    # Aggiungi il documento al grafo
+                    doc_id = structural_metadata.get("doc_id")
+                    if doc_id:
+                        self.graph_builder.add_document(file_path, doc.get("text", ""))
+                    
+                    # Arricchisci i metadati
+                    enriched_metadata = {
+                        **doc.get("metadata", {}),
+                        "structural": structural_metadata,
+                        "entities": entities
+                    }
+                    
+                    # Aggiorna il documento
+                    enriched_doc = {
+                        **doc,
+                        "metadata": enriched_metadata
+                    }
+                    
+                    enriched_documents.append(enriched_doc)
+                else:
+                    # Mantieni il documento originale
+                    enriched_documents.append(doc)
+            
+            # Costruisci relazioni implicite nel grafo
+            self.graph_builder.build_implicit_relations()
+            
+            # Aggiungi metadati dal grafo
+            for doc in enriched_documents:
+                file_path = doc.get("metadata", {}).get("source")
+                if file_path:
+                    structural_metadata = doc.get("metadata", {}).get("structural", {})
+                    doc_id = structural_metadata.get("doc_id")
+                    if doc_id and self.graph_builder.graph.has_node(doc_id):
+                        graph_metadata = self.graph_builder.get_document_metadata(doc_id)
+                        doc["metadata"]["graph"] = graph_metadata
+            
+            # Salva il corpus arricchito
+            with open(output_file, 'w', encoding='utf-8') as f:
+                for doc in enriched_documents:
+                    f.write(json.dumps(doc, ensure_ascii=False) + '\n')
+            
+            logger.info(f"Corpus arricchito salvato in {output_file}")
+            return len(enriched_documents)
+            
+        except Exception as e:
+            logger.error(f"Errore nell'arricchimento del corpus: {e}")
+            return 0
+
+def main():
+    parser = argparse.ArgumentParser(description='Arricchimento dei metadati per documenti tecnici')
+    parser.add_argument('--input', '-i', required=True, help='File o directory di input')
+    parser.add_argument('--output', '-o', required=True, help='File di output per i risultati')
+    parser.add_argument('--model', '-m', default='llama3:8b', help='Modello Ollama da utilizzare')
+    parser.add_argument('--host', default='http://localhost:11434', help='Host Ollama')
+    parser.add_argument('--extensions', '-e', nargs='+', default=['.txt', '.doc', '.docx', '.pdf', '.xls', '.xlsx'], 
+                        help='Estensioni dei file da elaborare')
+    parser.add_argument('--workers', '-w', type=int, default=4, help='Numero di worker paralleli')
+    parser.add_argument('--jsonl', action='store_true', help='Input è un file JSONL')
+    
     args = parser.parse_args()
     
-    # Carica configurazione
-    from rag_local.rag.config import load_config
-    cfg = load_config(args.config)
+    enricher = MetadataEnricher(model=args.model, ollama_host=args.host)
     
-    # Verifica se metadata è abilitato
-    if not getattr(cfg, "metadata", {}).get("enabled", False):
-        logger.error("Metadata extraction is not enabled in config")
-        exit(1)
-    
-    # Crea enricher
-    enricher = MetadataEnricher(cfg)
-    
-    # Verifica disponibilità LLM
-    if not enricher.check_llm_availability():
-        logger.error(f"LLM {enricher.model} non disponibile in Ollama")
-        exit(1)
-    
-    # Processa corpus
-    corpus_path = cfg.paths.get("corpus_jsonl")
-    if not corpus_path or not os.path.exists(corpus_path):
-        logger.error(f"Corpus JSONL non trovato: {corpus_path}")
-        exit(1)
-    
-    # Processa corpus
-    count = enricher.process_corpus(
-        corpus_path, 
-        limit=args.limit,
-        skip_existing=not args.force
-    )
-    
-    logger.info(f"Processati {count} chunk. Metadati salvati in {enricher.output_path}")
+    if args.jsonl:
+        num_processed = enricher.enrich_corpus_jsonl(args.input, args.output)
+        print(f"Elaborati {num_processed} documenti")
+    elif os.path.isdir(args.input):
+        results = enricher.process_directory(
+            args.input, 
+            output_file=args.output, 
+            extensions=args.extensions,
+            max_workers=args.workers
+        )
+        print(f"Elaborati {len(results)} file")
+    else:
+        result = enricher.process_file(args.input)
+        with open(args.output, 'w', encoding='utf-8') as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
+        print(f"Risultati salvati in {args.output}")
+
+if __name__ == "__main__":
+    main()

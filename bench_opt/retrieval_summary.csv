@@ -1,0 +1,21 @@
+backend,query,runs,total_ms_median,total_ms_mean,total_ms_p95,dense_ms_median,terms_found,coverage_docs_median
+chroma,Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?,5,3.8593999979639193,3.9860599994426593,4.4250999999349006,3.793099998802063,True,8
+faiss_flat,Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?,5,0.14540000120177865,0.1640000002225861,0.27150000096298754,0.12510000124166254,True,8
+faiss_hnsw,Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?,5,0.11100000119768083,0.1212600003782427,0.17040000057022553,0.09440000030735973,True,8
+qdrant,Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?,5,16.816800000015064,14.514140000392217,19.55620000080671,16.778100000010454,True,8
+chroma,Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?,5,2.808899998854031,2.8628199997910997,3.1779000000824453,2.784599999358761,True,8
+faiss_flat,Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?,5,0.10629999997036066,0.13485999988915864,0.24250000024039764,0.09499999941908754,True,8
+faiss_hnsw,Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?,5,0.0777000004745787,0.0893600004928885,0.1346000008197734,0.06810000013501849,True,8
+qdrant,Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?,5,9.417399998710607,11.875420000069425,23.55329999954847,9.384199998748954,True,8
+chroma,"Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",5,2.6467000006960006,2.851340000779601,3.418299998884322,2.6259999995090766,True,8
+faiss_flat,"Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",5,0.10199999996984843,0.14520000040647574,0.282599999991362,0.09200000022246968,True,8
+faiss_hnsw,"Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",5,0.09979999958886765,0.111599999218015,0.137099998028134,0.0884000000951346,True,8
+qdrant,"Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",5,16.374300001189113,17.233860000851564,23.975600000994746,16.342300001269905,True,8
+chroma,Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?,5,2.9230000018287683,2.9090600008203182,2.9523000011977274,2.887499998905696,True,8
+faiss_flat,Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?,5,0.10920000022451859,0.1436200000171084,0.27520000003278255,0.09620000128052197,True,8
+faiss_hnsw,Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?,5,0.0886999987415038,0.10216000009677373,0.15500000154133886,0.07639999967068434,True,8
+qdrant,Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?,5,18.116699999154662,18.260199999713222,24.607100000139326,18.07860000008077,True,8
+chroma,"Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",5,2.685100000235252,2.66676000028383,2.9661999997188104,2.6572000006126473,True,8
+faiss_flat,"Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",5,0.12389999938022811,0.14561999996658415,0.2395999999862397,0.11359999916749075,True,8
+faiss_hnsw,"Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",5,0.08030000026337802,0.09360000003653113,0.146399999721325,0.06949999988137279,True,8
+qdrant,"Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",5,16.939400000410387,14.348180000160937,21.90359999985958,16.876600000614417,True,8

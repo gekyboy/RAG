@@ -1,0 +1,424 @@
+{
+  "question": "Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",
+  "answer": "Secondo il Contesto 3 - IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf, pagina 5, OVV ha stabilito un criterio generale dei livelli di controllo da assegnare per quanto riguarda le verifiche \"dimensionali\", alle classi d'importanza e ad alle tipologie di prodotto. Le classi d'importanza sono:\n\n* Critico (R) per le caratteristiche che possono compromettere la sicurezza, l'affidabilità o la corretta funzionalità del prodotto in esercizio.\n* Importante (C) per le caratteristiche identificate a disegno dal Cliente.\n* Secondaria (R) per le caratteristiche non critiche ma ancora importanti per il funzionamento del prodotto.\n* Tolleranze, quote riquadrate ecc. (Importante - R) per le caratteristiche che richiedono una maggiore precisione.\n\nQuesto criterio è riportato nel Contesto 3 e utilizzato per definire i livelli di controllo da assegnare alle verifiche \"dimensionali\" in funzione della classificazione delle caratteristiche del prodotto.\n\nInformazioni aggiuntive:\n\n- Rintracciabile: Le informazioni specifiche relative a \"Rintracciabile\" sono:\n\n* Contesto 3: Tutti i prodotti commerciali o realizzati su specifica sono considerati \"Rintracciabile\".\n* Contesto 4: Non ci sono ulteriori menzioni specifiche relative a \"Rintracciabile\" in questo contesto.\n* Contesto 5: Non ci sono ulteriori menzioni specifiche relative a \"Rintracciabile\" in questo contesto.\n",
+  "contexts": [
+    {
+      "id": "1e9574e15a43645bff45a7f22596d9950bf4f150",
+      "text": "nte. \n \n4) RESPONSABILITÀ \nLa responsabilità di definire la classificazione delle caratteristiche di prodotto, in fase di analisi FMEA (MR-\n08_07), è dell’ente Tecnico. \nL’ente Qualità ha la responsabilità di recepire tale classificazione elaborata in sede di sviluppo FMEA e di \nredigere adeguati Control Plan (MR-08_62) dove tali caratteristiche verranno adeguatamente identificate. \nL’ente Qualità ha, inoltre, la responsabilità di vigilare sul rispetto della suddetta classificazione in tutte le fasi \ndei flussi di produzione, incluse le fasi di verifica del prodotto in accettazione e delibera del prodotto finito in \nspedizione. \n \n5) MODALITÀ OPERATIVE                                                               \n5.1 Generalità                                                                  \nLa classificazione delle caratteristiche consiste nella valutazione tecnica dei requisiti indicati dalla \ndocumentazione di riferimento normativa internazionale, del cliente con conseguente assegnazione di una \nclasse di importanza ad ogni caratteristica del prodotto. Le classi di importanza si differenziano in funzione \ndelle conseguenze che un eventuale scostamento rispetto alle specifiche ",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "page": 2,
+        "span": {
+          "start_char": 1064,
+          "end_char": 2264
+        },
+        "doc_id": "184f1984992603d3",
+        "parent_group": 0,
+        "child_index": 2,
+        "source_normalized": "IL_08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-03",
+            "normalized_doc_id": "IL_08_03",
+            "revision": "05",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": null,
+            "date": null,
+            "text_doc_type": null,
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "MR-08_07",
+              "MR-08_62"
+            ],
+            "valori_numerici": [],
+            "classi_importanza": [
+              "Secondaria",
+              "Importante",
+              "Critico",
+              "Rintracciabile"
+            ]
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "03",
+            "revision": "05",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-03",
+              "MR-08-62"
+            ],
+            "referenced_by": [
+              "IL-08-03"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "produzione",
+              "qualità",
+              "Critico",
+              "Secondaria",
+              "Importante",
+              "Rintracciabile",
+              "normativa"
+            ]
+          }
+        }
+      },
+      "score": 7.45234785443059
+    },
+    {
+      "id": "054c20c07e23780f02e93c4d0dc55bb8d9d34168",
+      "text": "Istruzione Di Lavoro \n \nIL-08_03 \nTitolo procedura: \nClassificazione delle caratteristiche di prodotto \nRevisione \nData emiss: \n05 \n30/09/24 \n \n \n6/8 \n \n \n \n5.4 Pianificazione dei controlli  \nTerminata la fase di industrializzazione del prodotto, l’ente Tecnico provvede a rendere disponibile all’interno \ndell’azienda (intranet aziendale) le P-FMEA (MR-08_07) ed i disegni completi delle necessarie indicazioni \nrelative alla classificazione delle caratteristiche di prodotto.  \nÈ responsabilità dell’ente Qualità tradurre le suddette indicazioni in altrettante prescrizioni di controllo sulla \nseguente documentazione: \n- \ncontrol Plan MR-08_62 (per famiglia di prodotto); \n- \ncicli di controllo sui singoli prodotti che entrano nel flusso di produzione e nelle fasi di verifica in \naccettazione e di delibera prodotto in spedizione. \nDi seguito il process flow che riassume il processo di definizione dei criteri di controllo: \n \n \n \nIn funzione della storicità (esperienza), criticità dei prodotti, classificazione delle caratteristiche OVV ha \nstabilito un criterio generale dei livelli di controllo da assegnare, per quanto riguarda le verifiche “dimensionali”, \nalle classi d’importanza e ad a",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "page": 6,
+        "span": {
+          "start_char": 0,
+          "end_char": 1200
+        },
+        "doc_id": "184f1984992603d3",
+        "parent_group": 3,
+        "child_index": 11,
+        "source_normalized": "IL_08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-03",
+            "normalized_doc_id": "IL_08_03",
+            "revision": "05",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": "Classificazione delle caratteristiche di prodotto",
+            "date": null,
+            "text_doc_type": "Istruzione Di Lavoro",
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "MR-08_07",
+              "IL-08_03",
+              "MR-08_62"
+            ],
+            "valori_numerici": [],
+            "classi_importanza": [
+              "Critico",
+              "Rintracciabile"
+            ]
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "03",
+            "revision": "05",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-03",
+              "MR-08-62",
+              "MR-08-07"
+            ],
+            "referenced_by": [
+              "IL-08-03"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "istruzione",
+              "produzione",
+              "controllo",
+              "qualità",
+              "Critico",
+              "procedura",
+              "Rintracciabile"
+            ]
+          }
+        }
+      },
+      "score": 7.1359284348873695
+    },
+    {
+      "id": "a024f62f07804c07f3d76169daa0d13896c327f6",
+      "text": "Istruzione Di Lavoro \n \nIL-08_03 \nTitolo procedura: \nClassificazione delle caratteristiche di prodotto \nRevisione \nData emiss: \n05 \n30/09/24 \n \n \n5/8 \n \nImportante \nIndicazione secondo \nprocedure \ncliente/normativa \nTolleranze, \nquote riquadrate \necc. \n+ \n/ \nSecondaria \nIndicazione secondo \nprocedure \ncliente/normativa \n/ \n- \n/ \n \nAl fine di definire criteri standard per l’attribuzione della classificazione alle caratteristiche di prodotto identificate \ncome significative da OVV, si rilasciano i seguenti esempi a mezzo di un quadro che costituisce un riferimento ma \nnon riveste carattere esaustivo: \n \nCLASSE DI \nIMPORTANZA \nMaterie prime \nSemilavorati \nComponenti \nProdotto finito \nLamierati in genere \nParticolari stampati, \ntranciati, piegati, \nsaldati, verniciati, \ncon prot. superf. \nProdotti commerciali \no realizzati su \nspecifica \nTutti \n“Report” o \nRintracciabile \nProprietà dei \nmateriali richiamate \nspecificatamente a \ndisegno \n \nSaldature con \ncaratteristiche \nstrutturali che \npossono \npregiudicare la \nsicurezza (in genere \nclassificate ISO5817 \n- B) \nCaratteristiche \nidentificate a \ndisegno dal Cliente \nCaratteristiche \nidentificate a \ndisegno dal Cliente  \nCritico \nPropriet",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "page": 5,
+        "span": {
+          "start_char": 0,
+          "end_char": 1200
+        },
+        "doc_id": "184f1984992603d3",
+        "parent_group": 2,
+        "child_index": 9,
+        "source_normalized": "IL_08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-03",
+            "normalized_doc_id": "IL_08_03",
+            "revision": "05",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": "Classificazione delle caratteristiche di prodotto",
+            "date": null,
+            "text_doc_type": "Istruzione Di Lavoro",
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [
+              "ISO5817"
+            ],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "IL-08_03"
+            ],
+            "valori_numerici": [],
+            "classi_importanza": [
+              "Secondaria",
+              "Importante",
+              "Critico",
+              "Rintracciabile"
+            ]
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "03",
+            "revision": "05",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-03",
+              "MR-08-62"
+            ],
+            "referenced_by": [
+              "IL-08-03"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "istruzione",
+              "ISO5817",
+              "Critico",
+              "sicurezza",
+              "Secondaria",
+              "Importante",
+              "procedura",
+              "Rintracciabile",
+              "normativa"
+            ]
+          }
+        }
+      },
+      "score": 5.766778446861626
+    },
+    {
+      "id": "a8120dc32b1e290bfa0186b93da61842dde45fb7",
+      "text": "requisiti del prodotto richiesti dal Cliente e ritenuti necessari in funzione del processo produttivo definito. \nL’ente Tecnico definisce inoltre le caratteristiche critiche (vedere IL-08_03 Classificazione delle \ncaratteristiche del prodotto) del prodotto, in funzione dell’impatto che potrebbero avere sulla sicurezza, \nsull’affidabilità, sulla corretta funzionalità del prodotto in esercizio. \nI cicli di controllo, quindi, sono direttamente legati alla definizione delle caratteristiche critiche effettuata \ndall’ente Tecnico e dalla compilazione della griglia di controllo presente nel sistema informatico aziendale \nControl Plan (MR-08_62). \n \n3.2) Cicli di controllo \nL’addetto al Controllo Qualità, (vedere PS-08_01 u.r. Pianificazione dei processi di realizzazione del \nprodotto), in in funzione della definizione delle caratteristiche critiche, precedentemente effettuata dall’ente \nTecnico (vedere paragrafo 3.1) e del processo produttivo definito Control Plan MR-08_62 provvede alla \ncreazione del Ciclo di Controllo di Produzione MR-08_63 specifico per ogni singolo codice. \nI cicli di controllo vengono creati secondo dei criteri standardizzati, in funzione delle criticità delle lavorazioni, \nriportat",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+        "title": "IL-08_10_Rev03_Controllo del prodotto in produzione",
+        "page": 2,
+        "span": {
+          "start_char": 1048,
+          "end_char": 2264
+        },
+        "doc_id": "3fbf32a2fa1b02a1",
+        "parent_group": 0,
+        "child_index": 2,
+        "boundary_label": "requisiti",
+        "source_normalized": "IL_08_10_Rev03_Controllo del prodotto in produzione.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-10",
+            "normalized_doc_id": "IL_08_10",
+            "revision": "03",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": null,
+            "date": null,
+            "text_doc_type": null,
+            "file_path": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "PS-08_01",
+              "IL-08_03",
+              "MR-08_63",
+              "MR-08_62"
+            ],
+            "valori_numerici": [],
+            "classi_importanza": []
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+            "filename": "IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "10",
+            "revision": "03",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-10",
+              "PS-08-01",
+              "MR-08-62",
+              "MR-08-63",
+              "IL-08-03"
+            ],
+            "referenced_by": [
+              "IL-08-10"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "qualità",
+              "produzione",
+              "sicurezza",
+              "controllo"
+            ]
+          }
+        }
+      },
+      "score": 5.5582757187124905
+    },
+    {
+      "id": "b9545d697aa41fe75b54b7f1d75a705f70f933f9",
+      "text": "iterio generale dei livelli di controllo da assegnare, per quanto riguarda le verifiche “dimensionali”, \nalle classi d’importanza e ad alle tipologie di prodotto realizzate dalle OVV:",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "page": 6,
+        "span": {
+          "start_char": 1064,
+          "end_char": 1247
+        },
+        "doc_id": "184f1984992603d3",
+        "parent_group": 3,
+        "child_index": 12,
+        "source_normalized": "IL_08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-03",
+            "normalized_doc_id": "IL_08_03",
+            "revision": "05",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": null,
+            "date": null,
+            "text_doc_type": null,
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "MR-08_45",
+              "PS-08_06",
+              "IL-08_01"
+            ],
+            "valori_numerici": [],
+            "classi_importanza": [
+              "Secondaria",
+              "Importante",
+              "Critico",
+              "Rintracciabile"
+            ]
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "filename": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "03",
+            "revision": "05",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-03",
+              "MR-08-62",
+              "MR-08-07"
+            ],
+            "referenced_by": [
+              "IL-08-03"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "controllo",
+              "Critico",
+              "Secondaria",
+              "Importante",
+              "Rintracciabile"
+            ]
+          }
+        }
+      },
+      "score": 5.528744108314138
+    }
+  ],
+  "metadata": {
+    "question_id": "q_20250928155144",
+    "must_include": [
+      "Rintracciabile",
+      "Critico",
+      "Importante",
+      "Secondaria",
+      "R",
+      "C"
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "missing_terms": [],
+    "enhanced": true
+  },
+  "timestamp": "2025-09-28T15:52:11.904755"
+}

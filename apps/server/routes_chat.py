@@ -44,12 +44,24 @@ def _fixture_path(name: str) -> Path:
 
 
 def _profile_to_alias(profile: Optional[str]) -> str:
-    p = (profile or "FAST").strip().lower()
-    if p in ("fast", "f", "quick"):
-        return "fast"
-    if p in ("quality", "q", "best"):
-        return "quality"
-    return "fast"
+    p = (profile or "HIGH").strip()
+    
+    # Mappatura dei profili UI ai file di configurazione
+    if p == "HIGH":
+        return "rag_local/config.high_chroma.yaml"
+    if p == "HIGH Gemma":
+        return "rag_local/config.high_chroma_gemma.yaml"
+    if p == "MEDIUM":
+        return "rag_local/config.medium_qdrant.yaml"
+    if p == "MEDIUM Gemma":
+        return "rag_local/config.medium_qdrant_gemma.yaml"
+    if p == "SMALL":
+        return "rag_local/config.small_faiss_hnsw.yaml"
+    if p == "SMALL Gemma":
+        return "rag_local/config.small_faiss_hnsw_gemma.yaml"
+    
+    # Default
+    return "rag_local/config.high_chroma.yaml"
 
 
 def _serialize_sources(selected: List[Dict[str, Any]], limit: int = 5) -> List[Dict[str, Any]]:

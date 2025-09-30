@@ -1,0 +1,24 @@
+{
+  "ollama_models": [
+    "embeddinggemma:latest",
+    "qwen2.5:7b-instruct",
+    "bge-m3:latest",
+    "nomic-embed-text:latest",
+    "embeddinggemma-q8hf:latest",
+    "embeddinggemma-q4hf:latest",
+    "embeddinggemma-q8:latest",
+    "embeddinggemma-q4:latest",
+    "embeddinggemma:300m",
+    "mistral:latest",
+    "gemma2:9b-instruct-q4_K_M",
+    "gemma3:4b-it-qat",
+    "llama3.1:8b-instruct-q4_K_M",
+    "tinyllama:1.1b-chat",
+    "gemma2:2b-instruct-q4_K_M",
+    "mistral:7b-instruct-v0.2-q4_K_M",
+    "qwen2.5:1.5b-instruct-q4_K_M",
+    "qwen2.5:3b-instruct-q4_K_M",
+    "phi3:mini"
+  ],
+  "qdrant": "ok"
+}

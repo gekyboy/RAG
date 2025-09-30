@@ -1,0 +1,54 @@
+---
+alwaysApply: true
+---
+# Struttura del Progetto RAG
+
+Il progetto OVV_RAG è organizzato secondo una struttura modulare che separa chiaramente le diverse componenti del sistema RAG (Retrieval-Augmented Generation).
+
+## Struttura principale
+
+- `rag/`: Package principale contenente tutti i moduli del sistema
+  - `core/`: Componenti fondamentali (config, embedder, logger)
+  - `ingest/`: Elaborazione documenti e chunking
+  - `enrichment/`: Arricchimento dati (NER, metadati, grafo)
+  - `retrieval/`: Recupero documenti e reranking
+  - `generation/`: Generazione risposte e validazione
+  - `vectorstores/`: Implementazioni vector store
+  - `chat/`: Interfaccia chat e archiviazione
+  - `pipeline/`: Pipeline RAG complete
+
+- `configs/`: File di configurazione YAML
+- `scripts/`: Script di utilità
+- `tools/`: Strumenti avanzati
+- `data/`: Directory dati (corpus, embeddings, indici)
+- `tests/`: Test automatici
+- `examples/`: Esempi di utilizzo
+- `docs/`: Documentazione
+
+## Convenzioni di codice
+
+1. **Importazioni**: Organizzare le importazioni in ordine: standard library, librerie esterne, moduli interni
+2. **Documentazione**: Ogni modulo, classe e funzione deve avere docstring in formato Google
+3. **Logging**: Utilizzare il sistema di logging centralizzato in `rag.core.logger`
+4. **Configurazione**: Caricare configurazioni tramite `rag.core.config`
+5. **Gestione errori**: Catturare eccezioni specifiche e fornire messaggi di errore chiari
+
+## Flusso di lavoro RAG
+
+Il flusso di lavoro RAG completo segue questi passaggi:
+
+1. **Ingestione**: Estrazione testo da PDF con chunking ibrido
+2. **Arricchimento**: NER, metadati strutturali, grafo conoscenza
+3. **Vettorializzazione**: Calcolo embedding con normalizzazione
+4. **Indicizzazione**: Popolamento vector store con parametri ottimizzati
+5. **Retrieval**: Ricerca ibrida (dense + sparse) con reranking
+6. **Generazione**: Prompt ottimizzati con validazione risposte
+7. **Archiviazione**: Salvataggio risposte in formato JSON standardizzato
+
+## Parametri ottimali
+
+- **ChromaDB**: HNSW M=32, efConstruction=200, efSearch=64
+- **FAISS-HNSW**: M=16, efConstruction=100, efSearch=50
+- **Qdrant**: M=16, efConstruction=100, efSearch=40
+- **Chunking**: dimensione=800, overlap=200
+- **Retrieval**: top_k_dense=10, top_k_sparse=5, top_k_rerank=5

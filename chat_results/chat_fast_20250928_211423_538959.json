@@ -1,0 +1,6 @@
+{
+  "question": "Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",
+  "answer": "Lo scopo del controllo visivo delle saldature è verificare l'integrità e l'efficacia della saldatura stessa, in modo da assicurarsi che non ci siano difetti o imperfezioni che possano compromettere la sicurezza e il funzionamento dell'impianto.\n\nLa procedura di controllo visivo delle saldature si riferisce alle norme UNI EN ISO 13920:2010 \"Saldatura - Controllo visivo delle saldature\" e al Regolamento (UE) n. 1290/2013 della Commissione europea, concernente la sicurezza e la salute nel lavoro.\n\nIn particolare, il controllo visivo delle saldature è finalizzato a verificare la mancanza di difetti visibili sulla superficie della saldatura, come ad esempio:\n\n* Imperfezioni superficiali\n* Piccole bolle d'aria o inclusioni\n* Crecce irregolari o assenze di metallo\n\nLa procedura prevede la visualizzazione della saldatura con l'aiuto di attrezzature specializzate, come ad esempio le lampade UV, e la valutazione del grado di rifinità e dell'integrità superficiale.",
+  "timestamp": "2025-09-28T21:14:23.538959",
+  "model": "llama3:8b"
+}

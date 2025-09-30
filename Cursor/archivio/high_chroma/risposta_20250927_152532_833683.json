@@ -1,0 +1,60 @@
+{
+  "timestamp": "2025-09-27T15:25:32.833683",
+  "question": "Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?",
+  "answer": "Il limite di luminosità ambiente per il controllo visivo non è specificato esplicitamente nei documenti forniti. Tuttavia, possiamo fare alcune considerazioni basate sulle informazioni disponibili.\n\nSecondo la norma ISO 5817 (che sembra essere citata nella scheda d'accettabilità aziendale), il controllo visivo delle saldature deve essere effettuato in condizioni di illuminazione che non influenzino negativamente la qualità della saldatura. Non è specificato un limite di luminosità, ma si suggerisce che le condizioni di illuminazione debbano essere idonee per rilievi affidabili e significativi.\n\nInoltre, il documento PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova (p. 8) menziona la necessità di condizioni ambientali idonee per la taratura e il controllo degli strumenti. Tuttavia, non specifica un limite di luminosità.\n\nIn assenza di informazioni più specifiche, potremmo considerare che il limite di luminosità ambiente debba essere tale da garantire una visione chiara e nitida dei dettagli della saldatura, senza influenzare negativamente la qualità del lavoro. Tuttavia, questo è solo un'ipotesi e non un limite specifico.\n\nFonti:\n- IL-08-21_Rev01_Controllo visivo delle saldature (p. 3)\n- PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova (p. 8)\n\nNota: Se desiderate ulteriori informazioni o chiarimenti, vi preghiamo di fornire altre indicazioni o domande specifiche.",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "c7e10543a65fbe3c7b847020c122bdd5383e1fde_smart_0_a5417f2c",
+      "text": "i accettabilità vanno considerati difetti tutte le discontinuità; i criteri di accettabilità devono essere \nvalutati in funzione della normativa di riferimento ISO 5817 e/o rispetto alle schede d’accettabilità aziendale a \ndisposizione degli addetti alla saldatura. \nOgni indicazione che eccede dai criteri descritti dalla norma di riferimento/schede d’accettabilità, ma che si crede \nrilevante o dubbia, deve essere riverificata al fine di confermare o meno l’entità come discontinuità da parte di \npersonale opportunamente qualificato (livello qualifica superiore). \n \n6.8 Registrazione delle indicazioni  \nLe indicazioni accettabili vanno registrate solo se considerate rilevanti in accordo ai criteri di norma.   \n \n7) REDAZIONE DEL RAPPORTO DI PROVA FINALE  \nPer ogni test eseguito viene redatto un report (rif. MR-08_66_u.r.) nel quale vanno riportati i seguenti dati:  \n- informazioni relative al pezzo;  \n- numero e revisione di questa istruzione operativa; \n- riferimenti dei materiali utilizzati (penetrante, rilevatore, pulitore); \n- tempo di penetrazione e sviluppo;  \n- strumentazione utilizzata e condizioni di illuminazione con registro dei valori lux rilevati; \n- risultato dell’esame",
+      "metadata": {
+        "smart_metadata_smart_chunked": true,
+        "parent_group": 1,
+        "page": 3,
+        "source": "data\\pdfs\\IL-08-21_Rev01_Controllo visivo delle saldature.pdf",
+        "smart_metadata_chunk_index": 0,
+        "span_end_char": 2264,
+        "smart_metadata_content_type": "numbers",
+        "span_start_char": 1064,
+        "title": "IL-08-21_Rev01_Controllo visivo delle saldature",
+        "doc_id": "fa382cdbb830ab23",
+        "smart_metadata_total_chunks": 1,
+        "child_index": 4,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.014084507042253521,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "8dfc833d2b2fab8b256ed1a3e3dce3366919b1ba_smart_0_6895d6ee",
+      "text": "Procedura Sistema \nPS-07_02 \nTitolo procedura: \nGestione delle apparecchiature di misurazione e prova \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n8/10 \n \n5.7.1) Condizioni ambientali per la taratura e il controllo \nLa verifica dello stato di taratura degli strumenti di controllo, misura e/o collaudo deve sempre \navvenire in condizioni ambientali idonee, ovvero che permettano rilievi affidabili e significativi in \nfunzione dei limiti di accettabilità che OVV attribuisce allo strumento. \nLa sala controllo in cui vengono effettuate le verifiche tarature ha una temperatura variabile tra i 20°C-\n25°C. Questi valori di temperatura non influenzano in modo rilevante le attività di verifica taratura \n(vengono tuttavia considerati nel calcolo delle incertezze di misura degli strumenti per i quali è prevista \ntale rilevazione). \nGli strumenti che non alloggiano all’interno della sala controllo tarature, prima della loro verifica, \nvengono depositati all’interno della sala controllo per almeno 2 ore in modo da raggiungere la \ntemperatura sopraindicata. \n5.8) Periodicità delle verifiche dello stato di taratura e della manutenzione  \nLa periodicità della verifica dello stato di taratura è determi",
+      "metadata": {
+        "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+        "doc_id": "dd2afab179511147",
+        "span_start_char": 0,
+        "parent_group": 6,
+        "page": 8,
+        "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+        "child_index": 19,
+        "smart_metadata_content_type": "numbers",
+        "smart_metadata_smart_chunked": true,
+        "smart_metadata_total_chunks": 1,
+        "span_end_char": 1200,
+        "smart_metadata_chunk_index": 0,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.014285714285714285,
+      "score_rerank": 0.5309048891067505,
+      "_gate_raw": 0.5309048891067505,
+      "_gate_score": 0.5307824793606382
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_152532_833683",
+    "question_id": "IL-08_21_lux"
+  }
+}

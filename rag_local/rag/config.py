@@ -17,6 +17,9 @@ class AppConfig:
     index: Dict[str, Any] = field(default_factory=dict)
     context: Dict[str, Any] = field(default_factory=dict)
     metrics: Dict[str, Any] = field(default_factory=dict)
+    # Sezioni per smart chunking e metadata
+    splitter: Dict[str, Any] = field(default_factory=dict)
+    metadata: Dict[str, Any] = field(default_factory=dict)
     # Qualsiasi altra chiave non prevista finisce qui
     extras: Dict[str, Any] = field(default_factory=dict)
 
@@ -75,10 +78,11 @@ def load_config(path: str = "fast") -> AppConfig:
     with open(chosen, "r", encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
 
-    # chiavi “note” con default vuoti se mancanti
+    # chiavi "note" con default vuoti se mancanti
     known_keys = [
         "paths", "ingest", "embedding", "retrieval",
-        "reranker", "generator", "logging", "ollama", "index", "context", "metrics"
+        "reranker", "generator", "logging", "ollama", "index", "context", "metrics",
+        "splitter", "metadata"
     ]
     cfg = {k: data.get(k, {}) for k in known_keys}
     extras = {k: v for k, v in data.items() if k not in known_keys}
@@ -191,5 +195,7 @@ def load_config(path: str = "fast") -> AppConfig:
         index=cfg.get("index", {}),
         context=cfg.get("context", {}),
         metrics=cfg.get("metrics", {}),
+        splitter=cfg.get("splitter", {}),
+        metadata=cfg.get("metadata", {}),
         extras=extras,
     )

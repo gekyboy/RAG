@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-09-27T16:07:44.078792",
+  "question": "Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?",
+  "answer": "La conservazione dei provini di saldatura nel laboratorio di analisi è disciplinata dalla procedura \"IL-08_12_Rev03_Gestione del laboratorio di analisi\" (p. 10).\n\nI provini utilizzati per l'esecuzione delle prove vengono conservati in modalità \"elettronica\", ad eccezione dei provini di saldatura, che vengono conservati fisicamente per un periodo standard di **1 mese**.\n\nFonti:\n- IL-08_12_Rev03_Gestione del laboratorio di analisi (p. 10)",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "8b57b65552b8442392e1aaae1fd6a961197c18ca",
+      "text": "engono registrati nel sistema informatico aziendale. \n7) CONSERVAZIONE DEI PROVINI \nI provini utilizzati per l’esecuzione delle prove, vengono conservati in modalità “elettronica”; esclusivamente \nper i provini di saldatura viene conservato fisicamente per un periodo standard di 1 mese. Qualora fosse \ndiversamente richiesto si provvederà di conseguenza. \n8) DOCUMENTI DI SISTEMA RICHIAMATI \nLa presente procedura è correlata ai seguenti documenti facenti parte del Sistema di gestione per la Qualità \nOVV: \nDocum. \nTitolo \nPS-07_04 \nGestione dei documenti di registrazione \nPS-08_08 \nControllo degli output non conformi \nIL-08_21 \nControllo con liquidi penetranti \nIL-08_22 \nControllo visivo delle saldature \n9) DOCUMENTI DI REGISTRAZIONE RICHIAMATI \nDocum. \nTitolo",
+      "metadata": {
+        "child_index": 44,
+        "source_normalized": "IL-08_12_Rev03_Gestione del laboratorio di analisi.pdf",
+        "span_start_char": 1650,
+        "document_type": "istruzione_lavoro",
+        "keywords": "[\"saldatura\", \"controllo\", \"visivo\", \"penetranti\", \"qualit\\u00e0\", \"procedura\", \"standard\"]",
+        "title": "IL-08_12_Rev03_Gestione del laboratorio di analisi",
+        "source": "data\\pdfs\\IL-08_12_Rev03_Gestione del laboratorio di analisi.pdf",
+        "span_end_char": 2417,
+        "parent_group": 6,
+        "doc_id": "36409d9fb96c0757",
+        "page": 10,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_160744_078792",
+    "question_id": "IL-08_12_lab"
+  }
+}

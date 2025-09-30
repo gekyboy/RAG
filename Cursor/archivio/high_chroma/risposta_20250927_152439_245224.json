@@ -1,0 +1,84 @@
+{
+  "timestamp": "2025-09-27T15:24:39.245224",
+  "question": "Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",
+  "answer": "La domanda richiede informazioni sulla procedura di controllo visivo delle saldature e le norme a cui si riferisce. Tuttavia, non sono state fornite informazioni specifiche su questa procedura o norma.\n\nTuttavia, posso suggerire alcune possibili risposte basate sulle informazioni disponibili:\n\n* La procedura di controllo visivo delle saldature potrebbe essere riferita alla UNI EN ISO 3834 (Norma per la qualità nella fonderia e nella saldatura), che fornisce requisiti per la qualità della fonderia e della saldatura.\n* La norma UNI EN ISO 9001 (capitolo 8) potrebbe essere riferita alla procedura di controllo visivo delle saldature, in quanto richiede l'implementazione di un sistema di gestione della qualità che include la valutazione e il miglioramento continuo dei processi.\n* La norma UNI EN ISO 45001 (capitolo 8) potrebbe essere riferita alla procedura di controllo visivo delle saldature, in quanto richiede l'implementazione di un sistema di gestione della sicurezza e della salute sul luogo di lavoro.\n\nPer fornire una risposta più precisa, è necessario avere ulteriori informazioni sulla procedura di controllo visivo delle saldature e le norme a cui si riferisce.\n\nFonti:\n- IL-08_04_Rev02_Analisi FMEA (p.2)\n- UNI EN ISO 9001 (capitolo 8)\n- UNI EN ISO 45001 (capitolo 8)",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "f9e716e5f68519f5ce48da7018ff8e4420367b58_smart_0_35129b70",
+      "text": "Istruzione Di Lavoro \n \nIL-08_04 \nTitolo procedura: \nAnalisi metodi ed effetti potenziali anomalie (FMEA) \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n2/5 \n \n1) SCOPO  \nLa presente Istruzione di Lavoro definisce le modalità operative per l’applicazione della tecnica di processo \nFMEA (Failure Mode and Effect Analysis).  \nLo scopo è quello di individuare, fra le caratteristiche significative dei nuovi prodotti, quelle che richiedono una \nparticolare attenzione durante la fase di controllo e miglioramento del processo. \n2) RIFERIMENTI \nQuesta procedura fa riferimento a: \n▪ \nUNI EN ISO 9001 (capitolo 8) \n▪ \nUNI EN ISO 14001 \n▪ \nUNI ISO 45001 \n3) CAMPO DI APPLICAZIONE \nLa presente Istruzione di Lavoro si applica a: \n▪ \nnuovi prodotti durante la fase di sviluppo prodotto  \n▪ \nprodotti in gestione in fase di verifica e miglioramento del processo. \n4) RESPONSABILITÀ \nL’ente Tecnico ha la responsabilità di supervisionare la corretta applicazione della tecnica FMEA. \nL’ente Qualità collabora per la determinazione delle caratteristiche storiche dei prodotti similari. \nL’ente Produzione collabora durante la fase di applicazione della tecnica FMEA. \n5) MODALITÀ OPERATIVE \n5.1) operazioni prelimi",
+      "metadata": {
+        "child_index": 1,
+        "page": 2,
+        "doc_id": "9496bf73d1020a7a",
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_total_chunks": 1,
+        "smart_metadata_content_type": "heading",
+        "source": "data\\pdfs\\IL-08_04_Rev02_Analisi FMEA.pdf",
+        "title": "IL-08_04_Rev02_Analisi FMEA",
+        "parent_group": 0,
+        "smart_metadata_smart_chunked": true,
+        "span_end_char": 1200,
+        "span_start_char": 0,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.01639344262295082,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "130d8a2b7ab10487e365fc4ba6f0d65b3a34f303_smart_0_7314118e",
+      "text": "Istruzione Di Lavoro \n \nIL-08_06 \nTitolo procedura: \nQualificazione e Valutazione periodica performance dei fornitori \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n5/8 \n \n4) \nPortafoglio Clienti \n10) \nApparecchiature di controllo misura e prova \n5) \nPortafoglio Prodotti \n11) \nInformazioni di carattere generale \n6) \nCertificazioni di sistema \n12)  \nStato Sicurezza/Ambienti di lavoro \n \nLe sezioni 1, 2, 3, 4, 5, 6, 11 e 12 hanno lo scopo di fornire un quadro complessivo in termini strutturali, \norganizzativi e finanziari. \nLe rimanenti sezioni, dalla 7 alla 10, contribuiscono a determinare il punteggio totale da attribuire \nall’azienda; ogni domanda può assumere il valore 0 nel caso di risposta negativa, 1 nel caso di risposta \naffermativa e nullo nel caso di risposta non applicabile. \nAd ogni domanda delle sezioni 7, 8, 9 e 10 è associato un peso predefinito che può variare da 1 a 3; \nmoltiplicando il punteggio ottenuto di ogni singola domanda per il peso ad essa associato, si ricava il \npunteggio ottenuto dalla domanda. \nIl punteggio totale è rappresentato dalla sommatoria dei punteggi ottenuti alle singole domande. \nAl termine della visita verrà analizzato il punteggio assegnato al f",
+      "metadata": {
+        "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+        "smart_metadata_content_type": "numbers",
+        "smart_metadata_total_chunks": 1,
+        "doc_id": "5427271e04a1a4ab",
+        "smart_metadata_smart_chunked": true,
+        "parent_group": 3,
+        "smart_metadata_chunk_index": 0,
+        "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "span_end_char": 1200,
+        "child_index": 9,
+        "span_start_char": 0,
+        "page": 5,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.013888888888888888,
+      "score_rerank": 0.5379327535629272,
+      "_gate_raw": 0.5379327535629272,
+      "_gate_score": 0.5264769741465292
+    },
+    {
+      "id": "4371a3c048ec37b44242ea4a597ea3e994e3dfa0_smart_0_1362be66",
+      "text": "i di riferimento; \n▪ \ngarantire l’archiviazione delle specifiche per la verifica dello stato di taratura; \n▪ \ncurare la compilazione, l'aggiornamento e l'archiviazione del programma temporale delle verifiche \nsullo stato di taratura degli strumenti (eseguite internamente o da laboratori esterni);  \n▪ \ncontrollare l'esecuzione di quanto pianificato, nonché curare la conservazione delle registrazioni; \n▪ \nidentificare gli strumenti di misura; \n▪ \ngestire gli strumenti ritenuti difettosi.",
+      "metadata": {
+        "smart_metadata_smart_chunked": true,
+        "child_index": 4,
+        "span_end_char": 2618,
+        "smart_metadata_total_chunks": 1,
+        "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_content_type": "plain",
+        "span_start_char": 2128,
+        "parent_group": 1,
+        "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+        "page": 2,
+        "doc_id": "dd2afab179511147",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 0.4669974148273468,
+      "_gate_raw": 0.4669974148273468,
+      "_gate_score": 0.4537829745241443
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_152439_245224",
+    "question_id": "IL-08_21_scope"
+  }
+}

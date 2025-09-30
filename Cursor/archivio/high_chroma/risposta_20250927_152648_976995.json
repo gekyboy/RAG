@@ -1,0 +1,36 @@
+{
+  "timestamp": "2025-09-27T15:26:48.976995",
+  "question": "Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?",
+  "answer": "Mi dispiace, ma non ho trovato informazioni specifiche sul tempo di conservazione dei provini di saldatura nel laboratorio di analisi nei documenti forniti. Tuttavia, posso suggerire di consultare la sezione 5.8 del documento \"PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova\" (p. 9) per informazioni sulla periodicità delle verifiche dello stato di taratura.\n\nInoltre, potresti cercare ulteriori informazioni nel documento stesso o in altri documenti pertinenti per trovare la risposta alla tua domanda.\n\nFonti:\nPS-07_02_Rev02_Gestione delle apparecchiature di misura e prova (p. 8-9)",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "8dfc833d2b2fab8b256ed1a3e3dce3366919b1ba_smart_0_6895d6ee",
+      "text": "Procedura Sistema \nPS-07_02 \nTitolo procedura: \nGestione delle apparecchiature di misurazione e prova \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n8/10 \n \n5.7.1) Condizioni ambientali per la taratura e il controllo \nLa verifica dello stato di taratura degli strumenti di controllo, misura e/o collaudo deve sempre \navvenire in condizioni ambientali idonee, ovvero che permettano rilievi affidabili e significativi in \nfunzione dei limiti di accettabilità che OVV attribuisce allo strumento. \nLa sala controllo in cui vengono effettuate le verifiche tarature ha una temperatura variabile tra i 20°C-\n25°C. Questi valori di temperatura non influenzano in modo rilevante le attività di verifica taratura \n(vengono tuttavia considerati nel calcolo delle incertezze di misura degli strumenti per i quali è prevista \ntale rilevazione). \nGli strumenti che non alloggiano all’interno della sala controllo tarature, prima della loro verifica, \nvengono depositati all’interno della sala controllo per almeno 2 ore in modo da raggiungere la \ntemperatura sopraindicata. \n5.8) Periodicità delle verifiche dello stato di taratura e della manutenzione  \nLa periodicità della verifica dello stato di taratura è determi",
+      "metadata": {
+        "doc_id": "dd2afab179511147",
+        "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+        "page": 8,
+        "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+        "smart_metadata_smart_chunked": true,
+        "child_index": 19,
+        "span_end_char": 1200,
+        "smart_metadata_total_chunks": 1,
+        "smart_metadata_content_type": "numbers",
+        "parent_group": 6,
+        "smart_metadata_chunk_index": 0,
+        "span_start_char": 0,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012048192771084338,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_152648_976995",
+    "question_id": "IL-08_12_lab"
+  }
+}

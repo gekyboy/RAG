@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 
-export type Profile = "FAST" | "QUALITY";
+export type Profile = "HIGH" | "HIGH Gemma" | "MEDIUM" | "MEDIUM Gemma" | "SMALL" | "SMALL Gemma";
 export type Scenario = "ok" | "with_sources" | "controlled_error";
 
 export type SourceItem = {

@@ -1,5 +1,5 @@
 from typing import List, Dict, Tuple, Optional
-import os, json, hashlib
+import os, json, hashlib, re
 from pathlib import Path
 import fitz  # PyMuPDF
 from tqdm import tqdm
@@ -137,16 +137,46 @@ def build_corpus(
         return []
 
     ingest_cfg = ingest_cfg or {}
-    tok_cfg = ingest_cfg.get("tokenizer", {}) or {}
-    # Tokenizer params
-    model_path = tok_cfg.get("model_path")
-    heur_cpt = float(tok_cfg.get("heuristic_chars_per_token", 4.0))
-    child_target_tokens = int(tok_cfg.get("child_target_tokens", 450))
-    default_overlap = int(round(child_target_tokens * 0.15))
-    child_overlap_tokens = int(tok_cfg.get("child_overlap_tokens", default_overlap))
-    parent_target_tokens = int(tok_cfg.get("parent_target_tokens", 1300))
-    boundary_pattern = tok_cfg.get("boundary_pattern", DEFAULT_BOUNDARY_PATTERN)
-    boundary_re = build_boundary_regex(boundary_pattern)
+    
+    # Verifica se esiste la sezione splitter nella configurazione
+    splitter_cfg = ingest_cfg.get("splitter", {})
+    smart_mode = False
+    
+    if splitter_cfg and splitter_cfg.get("mode") == "smart":
+        print("[INGEST] Usando modalità smart chunking")
+        smart_mode = True
+        smart_params = splitter_cfg.get("params", {})
+        smart_patterns = splitter_cfg.get("smart_patterns", {})
+        
+        # Parametri smart chunking
+        child_target_tokens = int(smart_params.get("chunk_size_base", 450))
+        default_overlap = int(smart_params.get("overlap_default", round(child_target_tokens * 0.15)))
+        child_overlap_tokens = default_overlap
+        
+        # Pattern per tabelle e numeri
+        table_pattern = smart_patterns.get("table_pattern")
+        number_pattern = smart_patterns.get("number_pattern")
+        heading_pattern = smart_patterns.get("heading_pattern")
+        
+        # Combina i pattern in un unico boundary pattern
+        custom_boundary = heading_pattern if heading_pattern else DEFAULT_BOUNDARY_PATTERN
+        
+        print(f"[INGEST] Smart chunking: size={child_target_tokens}, overlap={default_overlap}")
+    else:
+        # Fallback ai parametri tradizionali
+        tok_cfg = ingest_cfg.get("tokenizer", {}) or {}
+        child_target_tokens = int(tok_cfg.get("child_target_tokens", 450))
+        default_overlap = int(round(child_target_tokens * 0.15))
+        child_overlap_tokens = int(tok_cfg.get("child_overlap_tokens", default_overlap))
+        custom_boundary = tok_cfg.get("boundary_pattern", DEFAULT_BOUNDARY_PATTERN)
+    
+    # Parametri comuni
+    model_path = ingest_cfg.get("tokenizer", {}).get("model_path")
+    heur_cpt = float(ingest_cfg.get("tokenizer", {}).get("heuristic_chars_per_token", 4.0))
+    parent_target_tokens = int(ingest_cfg.get("tokenizer", {}).get("parent_target_tokens", 1300))
+    
+    # Costruisci il regex per i confini semantici
+    boundary_re = build_boundary_regex(custom_boundary)
 
     # Backward-compatible legacy character chunking (if no tokenizer settings present)
     legacy_mode = (
@@ -198,13 +228,38 @@ def build_corpus(
                     )
             else:
                 # Token-based splitting with semantic boundaries
-                spans = _split_token_based(
-                    text=text,
-                    child_target_tokens=child_target_tokens,
-                    child_overlap_tokens=child_overlap_tokens,
-                    boundary_re=boundary_re,
-                    tk_adapter=tk_adapter,
-                )
+                if smart_mode:
+                    # Analisi del contenuto per overlap dinamico
+                    overlap_to_use = default_overlap
+                    
+                    # Verifica presenza di tabelle
+                    if table_pattern and re.search(table_pattern, text):
+                        overlap_to_use = int(smart_params.get("overlap_if_table_or_numbers", default_overlap))
+                        print(f"[INGEST] Rilevata tabella, overlap aumentato a {overlap_to_use}")
+                    # Verifica presenza di numeri con unità di misura
+                    elif number_pattern and re.search(number_pattern, text):
+                        overlap_to_use = int(smart_params.get("overlap_if_table_or_numbers", default_overlap))
+                        print(f"[INGEST] Rilevati valori numerici, overlap aumentato a {overlap_to_use}")
+                    # Testo semplice
+                    else:
+                        overlap_to_use = int(smart_params.get("overlap_if_plain", default_overlap))
+                        
+                    spans = _split_token_based(
+                        text=text,
+                        child_target_tokens=child_target_tokens,
+                        child_overlap_tokens=overlap_to_use,
+                        boundary_re=boundary_re,
+                        tk_adapter=tk_adapter,
+                    )
+                else:
+                    # Modalità standard
+                    spans = _split_token_based(
+                        text=text,
+                        child_target_tokens=child_target_tokens,
+                        child_overlap_tokens=child_overlap_tokens,
+                        boundary_re=boundary_re,
+                        tk_adapter=tk_adapter,
+                    )
 
             # Emit child chunks with metadata
             for seg in spans:
@@ -245,4 +300,21 @@ def build_corpus(
     print(
         f"[INGEST] PDF: {len(pdfs)} | pagine utili: {nonempty_pages}/{total_pages} | chunk figli: {len(corpus)}"
     )
+    
+    # Gestione metadati arricchiti (se abilitato)
+    metadata_cfg = ingest_cfg.get("metadata", {})
+    if metadata_cfg and metadata_cfg.get("enabled", False):
+        try:
+            print("[INGEST] Elaborazione metadati arricchiti...")
+            metadata_llm = metadata_cfg.get("llm")
+            metadata_output_path = metadata_cfg.get("schema", {}).get("output_path", "data/metadata_enriched.jsonl")
+            
+            if metadata_llm and metadata_output_path:
+                # In una implementazione completa, qui andrebbe il codice per
+                # l'arricchimento dei metadati tramite LLM
+                print(f"[INGEST] Metadati: LLM={metadata_llm}, output={metadata_output_path}")
+                print("[INGEST] Funzionalità metadati arricchiti rilevata ma non implementata completamente")
+        except Exception as e:
+            print(f"[INGEST] Errore durante elaborazione metadati: {str(e)}")
+    
     return corpus

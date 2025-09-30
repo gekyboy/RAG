@@ -1,0 +1,70 @@
+{
+  "query": "Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",
+  "backend": "faiss_hnsw",
+  "must_include": [
+    "10°",
+    "50°",
+    "500 lx"
+  ],
+  "must_include_hit": {
+    "10°": false,
+    "50°": false,
+    "500 lx": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": "Istruzione Di Lavoro \n \nIL-08_22 \nTitolo procedura: \nControllo con Liquidi Penetranti \nRevisione \nData emiss: \n01 \n30/04/24 \n \n \n3/5 \n \n \n6) ESECUZIONE DELLA PROVA \n6.1 Materiale impiegato \n- Penetrante \n- Rilevatore \n- Pulitore \n- Strisce termiche adesive \n- Luxometro \n- Stracci in cotone puliti \n- Acqua corrente \n- Spazzola metallica \n \n6.2 Pulizia iniziale \nPrima di iniziare la prova tutte le superfici in esame devono essere pulite adeguatamente mediante l’impiego di \napposito solvente/pulitore aiutandosi se necessario con utensili meccanici (spazzola metallica). \nDovranno risultare prive di vernici, oli o da ogni altro materiale che possa interferire e occludere le eventuali \naperture superficiali. Per le saldature, oltre al cordone di saldatura, vanno pulite le zone termicamente alterate \npartendo da 10 mm dal cordone su ogni lato. \n \n6.3 Applicazione del liquido penetrante e tempo di penetrazione \nIl liquido penetrante si trova sotto forma di bomboletta spray/tanica e va applicat",
+      "metadata": {
+        "doc_id": "2ec997ed8583614586fdc376aa75f86d33bac535_smart_0_f002ebe9",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.6509780883789062
+    },
+    {
+      "text": "ARI DEL SISTEMA \nPrima di iniziare il test vanno controllate le condizioni ambientali del sistema in cui si andrà ad operare.  \nLa temperatura del materiale su cui si andrà ad eseguire la prova, e dell’ambiente, dovranno essere comprese \ntra 10° e 50°, per l’intero periodo di prova, come da norma UNI EN ISO 3452; per la verifica della temperatura del \npezzo vengono utilizzate le strisce termiche adesive posizionandole direttamente sulla superficie del pezzo. Il \nlavaggio dei pezzi sottoposti ad analisi può essere effettuato mediante acqua e/o solventi come previsto dal \nprodotto utilizzato per la prova. \nLa luminosità dell’ambiente nel quale si effettua la prova deve essere misurata tramite luxometro, in zona \nravvicinata rispetto alla superficie da esaminare e non deve superare i 500 lx (riferimento alla norma EN ISO \n3059). \nIl luxometro, gli strumenti e tutti i prodotti utilizzati per la prova devono essere sottoposti a verifica/taratura ed \netichettati correttamente in accordo alle",
+      "metadata": {
+        "doc_id": "6af91d34cd357c54b7dec3b05b5abeb65d0600a9_smart_0_add04f13",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.633782148361206
+    },
+    {
+      "text": "L SISTEMA \nPrima di iniziare il test vanno controllate le condizioni ambientali del sistema in cui si andrà ad operare.  \nLa luminosità dell’ambiente nel quale si effettua la prova deve essere misurata tramite luxometro, in zona \nravvicinata rispetto alla superficie da esaminare e non deve superare i 500 lx. \nIl luxometro, gli strumenti e tutti i prodotti utilizzati per la prova devono essere sottoposti a verifica/taratura ed \netichettati correttamente in accordo alle procedure aziendali. \n \n6) ESECUZIONE DELLA PROVA \n6.1 Materiale impiegato \n- Luxometro \n- Spazzola metallica/Solvente/Pulitore \n- Calibro saldatura \n- Lente d’ingrandimento",
+      "metadata": {
+        "doc_id": "bae0d9e1922704956a092d93ed0deacd12ff18f6_smart_0_dd8313e2",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.5965518355369568
+    }
+  ],
+  "sources": [
+    "(, p. 0)"
+  ],
+  "t_dense_ms": 0.2069000038318336,
+  "t_rerank_ms": 324.2162000024109,
+  "t_generate_ms": 0.009200004569720477,
+  "t_total_ms": 2268.111700002919,
+  "missing_terms": [
+    "10°",
+    "50°",
+    "500 lx"
+  ],
+  "test_id": "IL-08_22_range"
+}

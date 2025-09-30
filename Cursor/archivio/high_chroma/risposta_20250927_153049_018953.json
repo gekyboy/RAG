@@ -1,0 +1,60 @@
+{
+  "timestamp": "2025-09-27T15:30:49.018953",
+  "question": "Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",
+  "answer": "Gentile utente, sono qui per aiutarti.\n\nSecondo le informazioni contenute nei documenti forniti, OVV utilizza le seguenti classi di importanza per le caratteristiche del prodotto:\n\n* Classe A: Fornitore BUONO/DA SVILUPPARE (GROWTH) - idoneo alle forniture sia correnti che a nuove assegnazioni (PS-08_04_Rev02_Gestione dell'approvvigionamento, p.4)\n\nLe classi di importanza sono associate ai processi di gestione della OVV e sono rappresentate graficamente attraverso i moduli process-flow PS-08_01.\n\nLe informazioni pertinenti sono state tratte dai seguenti documenti:\n\n* (PS-08_04_Rev02_Gestione dell'approvvigionamento, p.4)\n* (PS-08_01_Rev02_Pianificazione dei processi, p.8)\n\nSe hai bisogno di ulteriori chiarimenti o informazioni, non esitare a chiedere!",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "78e1fd54a48b2b94816a5da993e3a867201ff970_smart_0_b19e28e8",
+      "text": "truzione di Lavoro IL-08_06 u.r. (Qualificazione e valutazione dei fornitori). \n5.1.1) Definizione classi dei fornitori \nLa presente procedura viene applicata a tutti i fornitori OVV, sia in corrente fornitura che \nnuovi/potenziali, attribuendo loro una delle quattro classi di merito di seguito specificate: \n▪ Classe A ➔ Fornitore BUONO/DA SVILUPPARE (GROWTH) \n idoneo alle forniture sia correnti che a nuove assegnazioni",
+      "metadata": {
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_content_type": "plain",
+        "span_start_char": 2128,
+        "source": "data\\pdfs\\PS-08_04_Rev02_Gestione dell'approvvigionamento.pdf",
+        "child_index": 9,
+        "title": "PS-08_04_Rev02_Gestione dell'approvvigionamento",
+        "page": 4,
+        "parent_group": 3,
+        "doc_id": "c71df829f6a38d83",
+        "smart_metadata_smart_chunked": true,
+        "span_end_char": 2551,
+        "smart_metadata_total_chunks": 1,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.011764705882352941,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "9af24196476e110e0f5a44c6be7744794546a1e5_smart_0_7988a154",
+      "text": " i vari responsabili \n▪ assicurare la salubrità e sostenibilità degli ambienti di lavoro \n▪ garantire la sicurezza delle aree di lavoro e l’accessibilità ai DPI previsti dal DVR \n▪ designare i lavoratori incaricati all’attuazione delle misure di prevenzione incendi, lotta antincendio, \nevacuazione, primo soccorso e intervento in caso di emergenza ambientale \n \n7) SCHEDA DEL PROCESSO \nI processi definiti per la gestione della OVV sono tenuti sotto controllo attraverso schede nelle quali sono \nriportate le informazioni peculiari del processo di seguito elencate: \n▪ team leader \n▪ obiettivo \n▪ indicatore (KPI) \n▪ INPUT \n▪ OUTPUT \n▪ funzioni partecipanti \n▪ interconnessioni con altri processi \n \nLa rappresentazione grafica della mappatura progettata da OVV e dei flussi di interconnessione fra di essi è \nformalizzata attraverso i modulo process-Flow PS-08_01. \n8) INTERCONNESSIONI DEI PROCESSI LEGATI ALLA REALIZZAZIONE DEL PRODOTTO \nLe fasi che si alternano per l’esecuzione dei processi sono legate l’una all’altra in una catena di INPUT ad \nOUTPUT.  \nOgni processo in sostanza elabora degli INPUT e produce degli OUTPUT che a loro volta alimentano il \nprocesso o la fase successiva.",
+      "metadata": {
+        "span_start_char": 1064,
+        "parent_group": 7,
+        "title": "PS-08_01_Rev02_Pianificazione dei processi",
+        "doc_id": "45dd861850ba0d08",
+        "smart_metadata_content_type": "heading",
+        "source": "data\\pdfs\\PS-08_01_Rev02_Pianificazione dei processi.pdf",
+        "child_index": 21,
+        "span_end_char": 2256,
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_total_chunks": 1,
+        "smart_metadata_smart_chunked": true,
+        "page": 8,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.014084507042253521,
+      "score_rerank": 0.3727285861968994,
+      "_gate_raw": 0.3727285861968994,
+      "_gate_score": 0.3727145462888841
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_153049_018953",
+    "question_id": "IL-08_03_classes"
+  }
+}

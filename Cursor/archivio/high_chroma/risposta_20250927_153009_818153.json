@@ -1,0 +1,36 @@
+{
+  "timestamp": "2025-09-27T15:30:09.818153",
+  "question": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+  "answer": "Il software citato per adeguare i raggi a 3D dei tubi è VGP3D (NOMEFILE.pdf, p.2).\n\nI file vengono salvati nella directory \\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE.\n\nFonti:\n- IL-08_18_Rev01_Realizzazione tubi (p. 2)",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "233becb04d36a3b7fb63725aa1b8551dccd5d99a_smart_0_c9615f8a",
+      "text": "ture. \n▪ adeguamento del 3D cliente, usando software VGP3D, inserendo raggi di curvatura che realizzeremo. \n \n4) MODALITÀ OPERATIVE \nDi seguito la sequenza delle attività operative da seguire per la realizzazione di componenti realizzati mediante \nlavorazione del tubo: \n \n▪ Acquisire i file inviati dal cliente o richiederli in uno dei seguenti formati: \n▪ Paradolid.x_t – Acis.sat – Step.step – Iges.igs \n▪ Definire a 3D le tolleranze per fori e le asole così come da parametri OVV, +0.1 al netto della tolleranza \nmassima indicata in fase di progettazione, facendo attenzione che se il foro/asola si trova in un tratto \npiegato il programma ARTUBE non lo riconosce e non lo riporta in fase di sviluppo. \n▪ Immettere \nin \nrete \nil \nfile \nche \nla \nlasertube \ndovra \nleggere \nnella \nseguente \ndirectory: \n\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE \n▪ Mettere in tavola e fare i disegni dei tubi, se non resi disponibili dal cliente. \nSe il raggio medio a disegno non coincide con il raggio medio imposto dall’utensile si dovrà utilizzare il \nraggio medio dell’utensile prossimo a quello di progettazione, aggiungendo a disegno la nota di modifica \ndello stesso.  \n▪ Quote p",
+      "metadata": {
+        "parent_group": 0,
+        "source": "data\\pdfs\\IL-08_18_Rev01_Realizzazione tubi.pdf",
+        "smart_metadata_smart_chunked": true,
+        "smart_metadata_content_type": "numbers",
+        "span_end_char": 2264,
+        "title": "IL-08_18_Rev01_Realizzazione tubi",
+        "span_start_char": 1064,
+        "child_index": 2,
+        "doc_id": "10eeace50fe82cf4",
+        "smart_metadata_total_chunks": 1,
+        "page": 2,
+        "smart_metadata_chunk_index": 0,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.01639344262295082,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_153009_818153",
+    "question_id": "IL-08_18_tube"
+  }
+}

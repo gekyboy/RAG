@@ -1,0 +1,32 @@
+{
+  "ollama": {
+    "status": true,
+    "info": "Ollama raggiungibile e modello bge-m3:latest presente"
+  },
+  "qdrant": {
+    "status": true,
+    "info": "Qdrant in salute (versione 1.15.4)"
+  },
+  "corpus_path": "D:\\OVV_RAG\\data\\corpus.jsonl",
+  "n_docs": 698,
+  "device_info": {
+    "os": "Windows 10.0.26100",
+    "python": "3.12.10",
+    "cpu": {
+      "cores": 16,
+      "model": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel"
+    },
+    "ram": {
+      "total_gb": 31.78
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "memory_total": "6144 MiB",
+      "driver_version": "576.02"
+    }
+  },
+  "corpus": {
+    "status": true,
+    "info": "Corpus trovato con 698 documenti"
+  }
+}

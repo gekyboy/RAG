@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-09-27T19:18:26.914097",
+  "question": "Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",
+  "answer": "Sulla base delle informazioni riportate nel file \"IL-08_17_Rev01_Creazione file di taglio\" (p.3), quando il disegno non riporta tolleranze per i fori/asole, questi devono essere dimensionati applicando il criterio della massima tolleranza indicata sui disegni costruttivi o del cliente.\n\nSe la dimensione del foro o dello scasso/asola non ha alcuna tolleranza indicata a disegno, gli stessi saranno incrementati di 0,1mm rispetto al valore nominale indicato in tavola.\n\nEcco le fonti pertinenti:\n\n- IL-08_17_Rev01_Creazione file di taglio (p.3)",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "9b4f05e3109f6abf805f174e6343586b43455595",
+      "text": "Istruzione Di Lavoro \nIL-08_17 \nTitolo procedura: \nCreazione file di taglio per macchine laser \nRevisione \nData emiss: \n01 \n06/04/21 \n \n \n3/16 \n \nI fori o asole devono essere creati applicando il criterio della massima tolleranza indicata sui disegni \ncostruttivi o del cliente.  \nSe la dimensione del foro o dello scasso/asola non dovesse avere alcuna tolleranza indicata a disegno, \ngli stessi saranno incrementati di 0,1mm rispetto al valore nominale indicato in tavola. \n \n \n \n \nIl foro Ø8 0/+0.3 sul DXF sarà Ø8.3 (valore max della tolleranza riportata a disegno) \n \n \n \nIl foro Ø8.5 sul DXF sarà da Ø8.6 (nessuna nota a disegno) \n \n \n• \nFori per accoppiamenti con elementi normalizzati  \nPer dimensionare i fori dove saranno montati elementi normalizzati (viti, dadi, rivetti etc.), andare sul ",
+      "metadata": {
+        "source_normalized": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "span_end_char": 800,
+        "source": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "title": "IL-08_17_Rev01_Creazione file di taglio",
+        "keywords": "[\"procedura\", \"norma\", \"tolleranza\", \"valore\", \"fori\", \"asole\", \"file\", \"taglio\"]",
+        "page": 3,
+        "document_type": "istruzione_lavoro",
+        "parent_group": 0,
+        "span_start_char": 0,
+        "child_index": 6,
+        "doc_id": "1546f69e6ab4ba69",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_191826_914097",
+    "question_id": "IL-08_17_holes"
+  }
+}

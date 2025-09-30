@@ -1,0 +1,16 @@
+Sei un esperto di analisi documentale. Il tuo compito è dividere il seguente testo in chunk semanticamente coerenti.
+Per ogni chunk, identifica un titolo rappresentativo e i concetti chiave.
+
+TESTO:
+{{text}}
+
+Fornisci il risultato in formato JSON:
+{
+  "chunks": [
+    {
+      "text": "testo del chunk",
+      "title": "titolo rappresentativo",
+      "key_concepts": ["concetto1", "concetto2", "..."]
+    }
+  ]
+}

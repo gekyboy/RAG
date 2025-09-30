@@ -1,0 +1,42 @@
+{
+  "timestamp": 1758921480.9117692,
+  "backends": {
+    "chroma": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 698,
+      "t_upsert_s": 0.8089562999998634,
+      "t_query_s": 0.03032729999995354,
+      "size_disk_mb": 91.09052276611328
+    },
+    "faiss_flat": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 698,
+      "t_upsert_s": 0.0007748000002720801,
+      "t_query_s": 0.00021110000034241239,
+      "size_disk_mb": 3.5060291290283203
+    },
+    "faiss_hnsw": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 698,
+      "t_upsert_s": 0.022846999999728723,
+      "t_query_s": 0.0002424999997856503,
+      "size_disk_mb": 3.6864309310913086
+    },
+    "qdrant": {
+      "status": "OK",
+      "vec_dim": 1024,
+      "n_vectors": 698,
+      "t_upsert_s": 0.5747157999999217,
+      "t_query_s": 0.009917599999880622,
+      "size_disk_mb": "N/A"
+    }
+  },
+  "system_info": {
+    "cpu_count": 16,
+    "memory_gb": 31.78447723388672,
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  }
+}

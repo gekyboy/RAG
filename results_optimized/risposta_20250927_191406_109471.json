@@ -1,0 +1,104 @@
+{
+  "timestamp": "2025-09-27T19:14:06.109471",
+  "question": "Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",
+  "answer": "Il controllo visivo delle saldature è una procedura tecnica utilizzata per verificare la qualità delle saldature. Lo scopo di questo controllo è quello di evidenziare la presenza di discontinuità e difetti affioranti in superficie nelle saldature.\n\nLa procedura del controllo visivo delle saldature è descritta nella istruzione IL-08_21 (Rev01) \"Controllo visivo delle saldature\" (fonte [1], p. 1). La procedura prevede la preparazione della superficie da esaminare, pulendola da oli, grassi, ossidazioni, ecc.\n\nIl controllo visivo delle saldature è anche menzionato nella istruzione IL-08_12 (Rev03) \"Gestione del laboratorio di analisi\" (fonte [2], p. 2), dove si specifica che la prova serve per evidenziare la presenza di discontinuità e difetti affioranti in superficie nelle saldature.\n\nLa normativa UNI EN ISO non è menzionata esplicitamente in questi documenti, ma potrebbe essere rilevante per la procedura del controllo visivo delle saldature. Tuttavia, senza ulteriori informazioni, non posso fornire una risposta più specifica.\n\nIn sintesi, il controllo visivo delle saldature è una procedura tecnica utilizzata per verificare la qualità delle saldature e prevede la preparazione della superficie da esaminare e l'esecuzione di un controllo visivo per evidenziare la presenza di discontinuità e difetti affioranti in superficie.\n\nFonti:\n\n* [1] IL-08-21_Rev01_Controllo visivo delle saldature, p. 1\n* [2] IL-08_12_Rev03_Gestione del laboratorio di analisi, p. 2",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "0b7ef2afe8a9d52719b5a4d9bff03afaa4fecee6",
+      "text": "Istruzione Di Lavoro \n \nIL-08_21 \nTitolo procedura: \nControllo visivo delle saldature \nRevisione \nData emiss: \n01 \n30/04/24 \n \n \n1/4 \n \nINDICE \n1) SCOPO DEL CONTROLLO E CAMPO DI APPLICAZIONE \n2) DOCUMENTI DI RIFERIMENTO \n3) QUALIFICAZIONE E CERTIFICAZIONE DEL PERSONALE \n4) PRECAUZIONI SICUREZZA E AMBIENTE \n5) VERIFICHE PRELIMINARI DEL SISTEMA \n6) ESECUZIONE DELLA PROVA \n7) REDAZIONE DEL RAPPORTO DI PROVA FINALE  \n8) MODULI DI REGISTRAZIONE RICHIAMATI \n \n \n \n \n \n \n \n \nNome/Ente \nFirma \nEmesso da: \nEnte Qualità \n---------------------------------------- \nVerificato da: \nEnte Tecnico \n---------------------------------------- \nApprovato da: \nAmm. delegato \n---------------------------------------- \n \n \n \nNUMERO COPIA \n-------------------------- \n \nCOPIA CONTROLLATA \n❑ \nSI \n❑ \nNO \nLIVELLO DI PROT",
+      "metadata": {
+        "page": 1,
+        "keywords": "[\"controllo\", \"visivo\", \"qualit\\u00e0\", \"procedura\", \"certificazione\"]",
+        "child_index": 0,
+        "source": "data\\pdfs\\IL-08-21_Rev01_Controllo visivo delle saldature.pdf",
+        "title": "IL-08-21_Rev01_Controllo visivo delle saldature",
+        "span_end_char": 800,
+        "span_start_char": 0,
+        "doc_id": "fa382cdbb830ab23",
+        "parent_group": 0,
+        "source_normalized": "IL_08_21_Rev01_Controllo visivo delle saldature.pdf",
+        "document_type": "istruzione_lavoro",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "02b52e84ffb6161ff81ec7d3db063a0e99aca24e",
+      "text": "ico e “ provini fisici” per 1 mese (solo saldatura) \n5) MODALITÀ OPERATIVE \n5.1) Controllo visivo delle saldature \nQuesta prova serve per evidenziare la presenza di discontinuità e difetti affioranti in superficie nelle \nsaldature. \nLa prova viene eseguita secondo le seguenti modalità meglio definite all’interno dell’istruzione IL-08_21_u.r.: \n▪ preparare la superficie da esaminare pulendola da oli, grassi, ossidazioni, ecc.",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_12_Rev03_Gestione del laboratorio di analisi.pdf",
+        "document_type": "istruzione_lavoro",
+        "title": "IL-08_12_Rev03_Gestione del laboratorio di analisi",
+        "keywords": "[\"saldatura\", \"controllo\", \"visivo\"]",
+        "parent_group": 0,
+        "source_normalized": "IL-08_12_Rev03_Gestione del laboratorio di analisi.pdf",
+        "span_start_char": 1650,
+        "span_end_char": 2078,
+        "page": 2,
+        "child_index": 6,
+        "doc_id": "36409d9fb96c0757",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.011904761904761904,
+      "score_rerank": 0.9523033499717712,
+      "_gate_raw": 0.9523033499717712,
+      "_gate_score": 0.9522781000361258
+    },
+    {
+      "id": "6bd541f2b475dc23814052622f2182d2491f8c5f",
+      "text": "o secondo la procedura IL-08_03_u.r \n▪ \nVerificare che tutte le quote di forma e posizione possono essere rispettate \nUtilizzare come supporto il Vademecum per Disegnatori e Tecnici, norme indicata nella tavola cliente e \nnorme internazionali \n▪ \nVerificare che tutte le note a disegno possano essere rispettate mediante l’impiego delle \nattrezzature/processi di OVV \n▪ \nVerificare che tutte le pieghe siano fattibili \nUtilizzare come supporto per la verifica il file \"Utensili per Piegatrici\" \n▪ \nVerificare che le indicazioni di saldatura siano corrette e le saldature siano fattibili \nUtilizzare come supporto per la verifica le norme indicate nei disegni cliente e/o le norme internazionali di \nriferimento \n▪ \nVerificare la mancanza di viste / viste non corrette \nSe necessario, inserire nei dis",
+      "metadata": {
+        "source_normalized": "IL-08_16_Rev01_Documentazione tecnica.pdf",
+        "title": "IL-08_16_Rev01_Documentazione tecnica",
+        "parent_group": 1,
+        "page": 4,
+        "source": "data\\pdfs\\IL-08_16_Rev01_Documentazione tecnica.pdf",
+        "child_index": 12,
+        "document_type": "istruzione_lavoro",
+        "span_end_char": 1350,
+        "span_start_char": 550,
+        "keywords": "[\"saldatura\", \"procedura\", \"file\"]",
+        "doc_id": "3a00f16f1a34113d",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.010638297872340425,
+      "score_rerank": 0.07889970391988754,
+      "_gate_raw": 0.07889970391988754,
+      "_gate_score": 0.07841208637892325
+    },
+    {
+      "id": "ef62db25b2d387f007f400545d3de067400908f7",
+      "text": "fica del risultato ottenuto mediante confronto a campione. \n \n3.4.6 Controlli standard in assemblaggio (saldatura) \nIn fase di assemblaggio è sempre necessario controllare: \n▪ \nAssenza schizzi di saldatura  \n▪ \nAspetto estetico del cordone \n▪ \nPresenza di tutti i componenti \n▪ \nQuote critiche \n3.4.6.1 Assenza schizzi di saldatura \nIl controllo viene eseguito mediante controllo visivo. Eventuali schizzi presenti devono essere rimossi \nmeccanicamente  \n3.4.6.2 Aspetto estetico del cordone \nIl controllo viene eseguito mediante controllo visivo riferito alle schede di accettabilità prodotto MR-08_65 \nStandard Accettabile. Il cordone deve essere disposto visivamente in mezzaria rispetto ai lembi saldati.  \n3.4.6.3 Presenza di tutti i componenti \nL’operatore, durante il processo produttivo, è ch",
+      "metadata": {
+        "title": "IL-08_10_Rev03_Controllo del prodotto in produzione",
+        "page": 7,
+        "span_end_char": 1900,
+        "child_index": 31,
+        "keywords": "[\"saldatura\", \"controllo\", \"visivo\", \"standard\"]",
+        "parent_group": 4,
+        "source_normalized": "IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+        "document_type": "istruzione_lavoro",
+        "doc_id": "3fbf32a2fa1b02a1",
+        "span_start_char": 1100,
+        "source": "data\\pdfs\\IL-08_10_Rev03_Controllo del prodotto in produzione.pdf",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.01,
+      "score_rerank": 0.2577041983604431,
+      "_gate_raw": 0.2577041983604431,
+      "_gate_score": 0.2573112374038524
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_191406_109471",
+    "question_id": "IL-08_21_scope"
+  }
+}

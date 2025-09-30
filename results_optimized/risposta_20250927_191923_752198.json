@@ -1,0 +1,58 @@
+{
+  "timestamp": "2025-09-27T19:19:23.752198",
+  "question": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+  "answer": "Il software citato per adeguare i raggi a 3D dei tubi è ARTUBE. Tuttavia, come riportato nel documento [1] (IL-08_18_Rev01_Realizzazione tubi, p.2), il programma non riconosce i tratti piegati.\n\nPer salvare i file per la lasertube, si deve immettere in rete il file che la lasertube dovrà leggere nella directory: \\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE.\n\nPer quanto riguarda i file DXF, STP e IGS, le istruzioni sono riportate nel documento [2] (IL-08_16_Rev01_Documentazione tecnica, p.7):\n\n* Creare file .dxf per le Macchine Taglio Laser: salvare il file .dxf come 'cod, OVV_SpX_Materiale' nella cartella Teorici.\n* Creare file .x_t per la Macchina Lasertube: salvare il file .x_t con il codice OVV nella cartella Cad Cam.\n* Creare file .stp per la Macchina Piega Tubi: salvare il file .stp con il codice OVV nella cartella Cad Cam.\n* Creare file .igs per le macchine Piegatrici solo su richiesta reparto: salvare il file .igs con il codice OVV nella cartella Cad Cam.\n\nFonti:\n[1] IL-08_18_Rev01_Realizzazione tubi, p.2\n[2] IL-08_16_Rev01_Documentazione tecnica, p.7",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "a08a04b8c1b514ee0f9b538ce1c43b7d0778e594",
+      "text": "il foro/asola si trova in un tratto \npiegato il programma ARTUBE non lo riconosce e non lo riporta in fase di sviluppo. \n▪ Immettere \nin \nrete \nil \nfile \nche \nla \nlasertube \ndovra \nleggere \nnella \nseguente \ndirectory: \n\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE \n▪ Mettere in tavola e fare i disegni dei tubi, se non resi disponibili dal cliente. \nSe il raggio medio a disegno non coincide con il raggio medio imposto dall’utensile si dovrà utilizzare il \nraggio medio dell’utensile prossimo a quello di progettazione, aggiungendo a disegno la nota di modifica \ndello stesso.  \n▪ Quote per il Controllo del particolare curvato \n▪ Eventuali tolleranze richiamate a disegno oppure necessarie per la realizzazione dei particolari \n▪ Matrici per piegatubi ad oggi a disposizion",
+      "metadata": {
+        "keywords": "[\"controllo\", \"file\"]",
+        "page": 2,
+        "source_normalized": "IL-08_18_Rev01_Realizzazione tubi.pdf",
+        "doc_id": "10eeace50fe82cf4",
+        "title": "IL-08_18_Rev01_Realizzazione tubi",
+        "parent_group": 0,
+        "source": "data\\pdfs\\IL-08_18_Rev01_Realizzazione tubi.pdf",
+        "span_end_char": 2450,
+        "span_start_char": 1650,
+        "child_index": 5,
+        "document_type": "istruzione_lavoro",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "c683513634f69c442d9c7c11c47dce821a246313",
+      "text": " dxf finale \n▪ \nCreare file .dxf per le Macchine Taglio Laser \nSalvare il file .dxf come 'cod, OVV_SpX_Materiale' nella cartella Teorici \n▪ \nCreare file .x_t per la Macchina Lasertube \nSalvare il file .x_t con il codice OVV nella cartella Cad Cam \n▪ \nCreare file .stp per la Macchina Piega Tubi \nSalvare il file .stp con il codice OVV nella cartella Cad Cam \n▪ \nCreare file .igs per le macchine Piegatrici solo su richiesta reparto \nSalvare il file .igs con il codice OVV nella cartella Cad Cam",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_16_Rev01_Documentazione tecnica.pdf",
+        "doc_id": "3a00f16f1a34113d",
+        "keywords": "[\"codice\", \"file\", \"taglio\"]",
+        "child_index": 25,
+        "span_start_char": 1650,
+        "title": "IL-08_16_Rev01_Documentazione tecnica",
+        "document_type": "istruzione_lavoro",
+        "span_end_char": 2144,
+        "parent_group": 3,
+        "page": 7,
+        "source_normalized": "IL-08_16_Rev01_Documentazione tecnica.pdf",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012195121951219513,
+      "score_rerank": 0.5393919944763184,
+      "_gate_raw": 0.5393919944763184,
+      "_gate_score": 0.5393919900181369
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_191923_752198",
+    "question_id": "IL-08_18_tube"
+  }
+}

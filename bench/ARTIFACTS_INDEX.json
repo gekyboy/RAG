@@ -1,0 +1,61 @@
+{
+  "timestamp": "2025-09-26T15:30:00",
+  "artifacts": {
+    "reports": {
+      "bench_report": "bench/BENCH_REPORT.md",
+      "eval_checklist": "bench/EVAL_CHECKLIST.md"
+    },
+    "preflight": {
+      "preflight_ok": "bench/preflight_ok.json"
+    },
+    "embeddings": {
+      "embeddings_cache": "bench/embeddings_bge_m3.npy",
+      "ids_cache": "bench/ids.json",
+      "metadata_cache": "bench/metadata_cache.json",
+      "embed_stats": "bench/embed_stats.json"
+    },
+    "ingest": {
+      "ingest_results_json": "bench/ingest_results.json",
+      "ingest_results_csv": "bench/ingest_results.csv"
+    },
+    "smoke_validation": {
+      "smoke_validation": "bench/smoke_validation.json"
+    },
+    "qa_results": {
+      "chroma": {
+        "IL-08_21_scope": "bench/qa_simple/IL-08_21_scope.md",
+        "IL-08_21_lux": "bench/qa_simple/IL-08_21_lux.md"
+      },
+      "faiss_hnsw": {
+        "IL-08_21_scope": "bench/qa_faiss/IL-08_21_scope.md",
+        "IL-08_21_lux": "bench/qa_faiss/IL-08_21_lux.md"
+      },
+      "qdrant": {
+        "IL-08_21_scope": "bench/qa_qdrant/IL-08_21_scope.md",
+        "IL-08_21_lux": "bench/qa_qdrant/IL-08_21_lux.md"
+      }
+    },
+    "indexes": {
+      "chroma": "bench/chroma",
+      "faiss": {
+        "flat": {
+          "index": "bench/faiss/full_m3_faiss_flat.index",
+          "docmap": "bench/faiss/full_m3_faiss_flat_docmap.json"
+        },
+        "hnsw": {
+          "index": "bench/faiss/full_m3_faiss_hnsw.index",
+          "docmap": "bench/faiss/full_m3_faiss_hnsw_docmap.json"
+        }
+      },
+      "qdrant": "localhost:6333/collections/full_m3_qdrant"
+    },
+    "scripts": {
+      "preflight_check": "tools/preflight_check.py",
+      "full_vectorization": "tools/full_vectorization.py",
+      "smoke_validation": "tools/smoke_validation.py",
+      "qa_test_simple": "tools/qa_test_simple.py",
+      "qa_test_faiss": "tools/qa_test_faiss.py",
+      "qa_test_qdrant": "tools/qa_test_qdrant.py"
+    }
+  }
+}

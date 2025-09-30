@@ -6,6 +6,20 @@ order: desc  # newest first
 
 # Changelog
 
+## 2025-09-27T17:45:00Z
+
+- Summary: Implementazione RAG diretto con EmbeddingGemma e Llama per domande di test
+- Files: tools/rag_qa_direct.py, tools/full_vectorization_gemma.py, avvia_rag_qa.bat, tests/qa_il_suite.json
+- Components: rag, qa, archiving
+- Tags: embeddings, llama, gemma, qa, direct-rag
+
+## 2025-09-27T15:30:00Z
+
+- Summary: Implementazione completa dello script unificato per vettorializzazione multi-backend con parametri HNSW ottimizzati
+- Files: tools/full_vectorization_new.py
+- Components: rag, vectorization, benchmark
+- Tags: vectorization, optimization, hnsw, chroma, faiss, qdrant
+
 ## 2025-09-03T19:43:57Z
 
 - Summary: Removed obsolete temp helper/summary files from repo root; verified zero references; ran full test suite with consolidated report

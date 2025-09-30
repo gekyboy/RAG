@@ -1,0 +1,132 @@
+{
+  "query": "Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",
+  "backend": "chroma",
+  "must_include": [
+    "60 punti",
+    "ulteriori 10 punti",
+    "ISO 9001",
+    "ISO 14001",
+    "ISO 45001"
+  ],
+  "must_include_hit": {
+    "60 punti": false,
+    "ulteriori 10 punti": false,
+    "ISO 9001": false,
+    "ISO 14001": false,
+    "ISO 45001": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": "cesso di \n“sourcing” efficiente tramite la gestione dinamica dell’anagrafica fornitore. \n \nIl risultato finale consiste nell’identificazione di una lista di fornitori maggiormente competitivi sui quali fare \nriferimento sia per definire le politiche d’acquisto a medio termine che per lo sviluppo di nuovi prodotti. \nIl sistema si basa su due tipi di valutazione: \n- \n“statica”, ossia basata sulla verifica preliminare delle capacità tecnico-organizzative e produttive \n- \n“dinamica”, ossia basata sulla verifica periodica delle prestazioni delle forniture assegnate \n \n5.2 Valutazione “statica” \nLa valutazione prevede un punteggio massimo assegnato di 60 punti; tale punteggio viene attribuito a fronte \ndella storicità del fornitore e/o attraverso specifici Audit. \nI fornitori vengono suddivisi in due tipologie: \n▪ \nfornitori potenziali \n▪ \nfornitori attivi \nI fornitori saranno oggetto di Audit se ritenuti “potenziali nuovi fornitori” oppure se oggetto di “decadimento \nimportante del livello qualitativo” o di Sicurezza/Ambiente. \nIl Fornitore viene considerato qualificato anche sulla base di documenti di accreditamento e/o certificazione \ne/o qualificazione. I casi previsti sono i seguent",
+      "metadata": {
+        "smart_metadata_total_chunks": 1,
+        "enriched": true,
+        "structure_has_list": false,
+        "entities_norme": "",
+        "span_end_char": 2264,
+        "structure_has_table": false,
+        "section": "",
+        "span_start_char": 1064,
+        "doc_id": "5427271e04a1a4ab",
+        "page": 3,
+        "structure_has_numbers": false,
+        "entities_unita_misura": "",
+        "child_index": 4,
+        "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+        "parent_group": 1,
+        "entities_numeri": "",
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_smart_chunked": true,
+        "keywords": "fornitori, fornitore, valutazione, dinamica, nuovi, due, statica, ossia, basata, verifica",
+        "smart_metadata_content_type": "plain",
+        "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "structure_has_sections": true
+      },
+      "score": 0.29894304275512695
+    },
+    {
+      "text": "Istruzione Di Lavoro \n \nIL-08_06 \nTitolo procedura: \nQualificazione e Valutazione periodica performance dei fornitori \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n7/8 \n \n \nAl termine della valutazione, che verrà eseguita dall’ente Acquisti, verrà analizzato il punteggio ottenuto dal \nfornitore e verrà attribuita la classe di merito nell’anagrafica fornitori.  \n \n6.2) Modalità di Valutazione Vendor Rating \nLa valutazione di vendor rating sarà oggetto di comunicazione periodica trimestrale ai fornitori da parte dell’ente \nAcquisti. Tale comunicazione riporterà il punteggio totale ottenuto dal fornitore, composto dal punteggio statico a \ncui vengono sommate le valutazioni dinamiche del periodo in esame. La valutazione complessiva sarà quindi \nsecondo lo schema di cui sotto: \n \nPUNTEGGIO CLASSE \nValutazione \nda 90 a 100 \nA \n BUONO/DA SVILUPPARE (GROWTH) idoneo alle forniture sia  correnti che \na nuove assegnazioni \nda 70 a 90 \nB \nACCETTABILE/MANTENIMENTO LIVELLO CORRENTE (NNB) idoneo alle \nforniture correnti; per l’assegnazione di  nuove forniture è necessario un piano \ndi  Azioni Correttive positivo \nda 60 a 70 \nC \nINSUFFICIENTE/DA MANTENIMENTO LIVELLO CORRENTE (ON HOLD) \nnon idoneo ad ",
+      "metadata": {
+        "structure_has_numbers": true,
+        "smart_metadata_total_chunks": 1,
+        "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+        "keywords": "valutazione, punteggio, fornitori, verrà, idoneo, forniture, periodica, ente, acquisti, ottenuto",
+        "parent_group": 4,
+        "doc_id": "5427271e04a1a4ab",
+        "structure_has_table": false,
+        "entities_numeri": "",
+        "section": "",
+        "entities_unita_misura": "",
+        "child_index": 14,
+        "span_end_char": 1200,
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_smart_chunked": true,
+        "page": 7,
+        "structure_has_sections": false,
+        "span_start_char": 0,
+        "entities_norme": "",
+        "enriched": true,
+        "structure_has_list": false,
+        "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "smart_metadata_content_type": "numbers"
+      },
+      "score": 0.3508293628692627
+    },
+    {
+      "text": "Istruzione Di Lavoro \n \nIL-08_06 \nTitolo procedura: \nQualificazione e Valutazione periodica performance dei fornitori \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n5/8 \n \n4) \nPortafoglio Clienti \n10) \nApparecchiature di controllo misura e prova \n5) \nPortafoglio Prodotti \n11) \nInformazioni di carattere generale \n6) \nCertificazioni di sistema \n12)  \nStato Sicurezza/Ambienti di lavoro \n \nLe sezioni 1, 2, 3, 4, 5, 6, 11 e 12 hanno lo scopo di fornire un quadro complessivo in termini strutturali, \norganizzativi e finanziari. \nLe rimanenti sezioni, dalla 7 alla 10, contribuiscono a determinare il punteggio totale da attribuire \nall’azienda; ogni domanda può assumere il valore 0 nel caso di risposta negativa, 1 nel caso di risposta \naffermativa e nullo nel caso di risposta non applicabile. \nAd ogni domanda delle sezioni 7, 8, 9 e 10 è associato un peso predefinito che può variare da 1 a 3; \nmoltiplicando il punteggio ottenuto di ogni singola domanda per il peso ad essa associato, si ricava il \npunteggio ottenuto dalla domanda. \nIl punteggio totale è rappresentato dalla sommatoria dei punteggi ottenuti alle singole domande. \nAl termine della visita verrà analizzato il punteggio assegnato al f",
+      "metadata": {
+        "parent_group": 3,
+        "structure_has_list": false,
+        "entities_numeri": "",
+        "enriched": true,
+        "page": 5,
+        "entities_unita_misura": "",
+        "smart_metadata_content_type": "numbers",
+        "smart_metadata_total_chunks": 1,
+        "entities_norme": "",
+        "span_end_char": 1200,
+        "structure_has_sections": false,
+        "structure_has_table": false,
+        "section": "",
+        "structure_has_numbers": true,
+        "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "keywords": "punteggio, domanda, sezioni, ogni, caso, risposta, lavoro, portafoglio, totale, può",
+        "child_index": 9,
+        "span_start_char": 0,
+        "smart_metadata_chunk_index": 0,
+        "smart_metadata_smart_chunked": true,
+        "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+        "doc_id": "5427271e04a1a4ab"
+      },
+      "score": 0.3816617727279663
+    }
+  ],
+  "sources": [
+    "(data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf, p. 3)",
+    "(data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf, p. 7)",
+    "(data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf, p. 5)",
+    "(data\\pdfs\\PS-08_04_Rev02_Gestione dell'approvvigionamento.pdf, p. 5)",
+    "(data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf, p. 1)",
+    "(data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf, p. 6)"
+  ],
+  "t_dense_ms": 6.897100000060163,
+  "t_rerank_ms": 278.6329000009573,
+  "t_generate_ms": 0.021500003640539944,
+  "t_total_ms": 398.75169999868376,
+  "missing_terms": [
+    "60 punti",
+    "ulteriori 10 punti",
+    "ISO 9001",
+    "ISO 14001",
+    "ISO 45001"
+  ],
+  "test_id": "IL-08_06_vendor"
+}

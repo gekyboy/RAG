@@ -1,0 +1,64 @@
+{
+  "query": "Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",
+  "backend": "faiss_hnsw",
+  "must_include": [
+    "+0,1 mm"
+  ],
+  "must_include_hit": {
+    "+0,1 mm": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": "Istruzione Di Lavoro \nIL-08_17 \nTitolo procedura: \nCreazione file di taglio per macchine laser \nRevisione \nData emiss: \n01 \n06/04/21 \n \n \n3/16 \n \nI fori o asole devono essere creati applicando il criterio della massima tolleranza indicata sui disegni \ncostruttivi o del cliente.  \nSe la dimensione del foro o dello scasso/asola non dovesse avere alcuna tolleranza indicata a disegno, \ngli stessi saranno incrementati di 0,1mm rispetto al valore nominale indicato in tavola. \n \n \n \n \nIl foro Ø8 0/+0.3 sul DXF sarà Ø8.3 (valore max della tolleranza riportata a disegno) \n \n \n \nIl foro Ø8.5 sul DXF sarà da Ø8.6 (nessuna nota a disegno) \n \n \n• \nFori per accoppiamenti con elementi normalizzati  \nPer dimensionare i fori dove saranno montati elementi normalizzati (viti, dadi, rivetti etc.), andare sul file \nCOSTI, qui a seconda della tipologia di normalizzato che andremo ad utilizzare si troverà una leggenda \nche specifica la dimensione, con relativa tolleranza del foro da realizzare.  \nAltre indic",
+      "metadata": {
+        "doc_id": "a5b20980fd2f9481f268dd8fffbcb13cac8a9b57_smart_0_cef95bd8",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.7342461347579956
+    },
+    {
+      "text": " nei casi in cui le lamiere da lavorare abbiano spessori \nmaggiori a 8 mm. \nSe la procedura non dovesse essere fattibile a 3D, il file di taglio dovrebbe essere aperto e verificato per \nl’aggiunta.  \n \nN:B: le tab/slot non sono da contemplare per questa ottimizzazione \n \n \n• \nFori e scassi/asole",
+      "metadata": {
+        "doc_id": "b8c0f2fdf46654c6b21513b8bfe6543fad6918c0_smart_0_a17c5c14",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.632875919342041
+    },
+    {
+      "text": "esenti sulle viste, verificare tra le note del disegno)  \n• \nQuote per il Controllo del particolare piegato \n• \nEventuali tolleranze richiamate a disegno oppure necessarie per la realizzazione dei particolri",
+      "metadata": {
+        "doc_id": "0fbb2f91d02d4e5082366461247ced9597d5fafb_smart_0_30df1e95",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.6265369653701782
+    }
+  ],
+  "sources": [
+    "(, p. 0)"
+  ],
+  "t_dense_ms": 0.1773999974830076,
+  "t_rerank_ms": 214.22619999793824,
+  "t_generate_ms": 0.010400006431154907,
+  "t_total_ms": 311.7640000054962,
+  "missing_terms": [
+    "+0,1 mm"
+  ],
+  "test_id": "IL-08_17_holes"
+}

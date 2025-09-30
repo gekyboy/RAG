@@ -1,0 +1,47 @@
+PROMPT PER AGENTE: Creazione di qa_pdf_direct.py per RAG con importazione PDF diretta
+
+CONTESTO E OBIETTIVO:
+Stiamo lavorando su un sistema RAG (Retrieval-Augmented Generation) che attualmente ha un flusso di lavoro in più fasi:
+1. Importazione PDF e chunking (pdf_ingest.py)
+2. Vettorializzazione dei chunk (bench_vectorstores_opt.py)
+3. Query e risposta con citazioni (qa_opt_citations.py)
+
+Vogliamo creare un singolo script unificato (qa_pdf_direct.py) che:
+1. Importi direttamente i PDF dalla cartella data/pdfs
+2. Esegua il chunking con supporto per smart chunking (usando le sezioni splitter e metadata)
+3. Calcoli gli embedding usando bge-m3:latest via Ollama
+4. Crei e popoli i tre database vettoriali ottimizzati (Chroma, FAISS HNSW, Qdrant)
+5. Esegua query su tutti e tre i backend e generi risposte con citazioni
+6. Valuti la qualità delle risposte in base ai termini "must_include" definiti
+
+REQUISITI TECNICI:
+1. Usa la configurazione smart.fast.yaml
+2. Implementa le ottimizzazioni per i tre backend:
+   - Chroma: parametri HNSW (M=32, construction_ef=200, search_ef=64)
+   - FAISS: IndexHNSWFlat con M=32, efConstruction=200, efSearch=64
+   - Qdrant: HNSW con m=32, ef_construct=200, parametri di ricerca ottimizzati
+3. Usa il reranker BAAI/bge-reranker-base
+4. Genera risposte con llama3.1:8b-instruct-q4_K_M
+5. Includi citazioni nel formato (NOME_FILE_PDF_COMPLETO, p.X)
+6. Verifica la presenza dei termini "must_include" nelle risposte
+
+COMPONENTI DA INTEGRARE:
+1. Importazione PDF da pdf_ingest.py (build_corpus)
+2. Ottimizzazioni dei database da bench_vectorstores_opt.py
+3. Pipeline QA da qa_opt_citations.py
+4. Caricamento domande di test da .cursor/rules/test-retrieval.mdc
+
+STRUTTURA SUGGERITA:
+1. Importazioni e configurazione
+2. Classe per l'importazione dei PDF
+3. Classi per i tre database vettoriali ottimizzati
+4. Funzioni per il caricamento delle domande di test
+5. Funzioni per la generazione di risposte con citazioni
+6. Funzioni per la valutazione della qualità
+7. Main con argparse per opzioni CLI
+
+OUTPUT ATTESO:
+Un file qa_pdf_direct.py completo che può essere eseguito con:
+python tools/qa_pdf_direct.py --config rag_local/config.smart.fast.yaml --max-questions 3
+
+Il file deve eliminare tutti i DB esistenti, importare i PDF, creare i DB vettoriali, eseguire le query e salvare i risultati in bench_opt/qa_direct/.

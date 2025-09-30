@@ -26,95 +26,58 @@ Quali risultati sono stati ottenuti con questa modifica.
 - Suggerimento per miglioramento 2
 ```
 
-## Modifiche Recenti
-
-### [2025-09-25] - Aggiunta script per indicizzazione automatica di entrambe le configurazioni
+### [2025-09-27] - Implementazione pipeline vettorializzazione multi-backend completa
 
 **File modificati/creati:**
-- `scripts/smart_index_both.py` - Nuovo script per automatizzare la creazione di vettorializzazioni parallele (fast e quality)
+- `tools/full_vectorization_new.py` - Implementazione completa dello script di vettorializzazione per tutti i backend
+- `scripts/test_full_vectorization.py` - Script di test per verificare la vettorializzazione
+- `bench_opt/run_benchmark.bat` - Script Windows per automazione pipeline completa
+- `bench_opt/run_benchmark.sh` - Script Linux per automazione pipeline completa
+- `tools/README.md` - Documentazione d'uso degli script
 
 **Motivazione:**
-Semplificare il processo di creazione e confronto di vettorializzazioni separate con configurazioni diverse. Facilitare i test comparativi tra le configurazioni fast e quality con smart chunking.
+Era necessario creare uno script unificato per vettorializzare i documenti PDF su tutti e tre i backend (ChromaDB, FAISS-HNSW, Qdrant) con parametri HNSW ottimizzati e gestione coerente dei metadati. Questo consente confronti oggettivi di performance e qualità tra i vari backend. Inoltre, era importante automatizzare l'intera pipeline di benchmark per garantire riproducibilità e facilità d'uso.
 
 **Risultati:**
-- Automatizzazione completa del processo di indicizzazione per entrambe le configurazioni
-- Gestione di collection_name diverse per evitare sovrapposizioni
-- Opzioni di configurabilità (skip-fast, skip-quality, skip-original, no-metadata)
-- Documentazione chiara del processo e delle collection generate
+- Script completo che supporta tutti e tre i backend con configurazione parametrizzabile
+- Implementazione di batch processing ottimizzato per ogni backend
+- Normalizzazione vettori per migliorare precision/recall
+- Sistema di caching per ridurre i tempi di elaborazione
+- Parametri HNSW configurabili per ottimizzazione specifica per backend
+- Gestione errori robusta con logging dettagliato
+- Script di test per verificare rapidamente il funzionamento su subset di dati
+- Pipeline completa automatizzata per l'esecuzione di tutti i passaggi del benchmark
+- Correzione di problemi specifici per ciascun backend (metadati ChromaDB, API Qdrant)
 
 **Miglioramenti futuri:**
-- Aggiungere supporto per benchmark comparativi tra le diverse collection
-- Integrare con sistema di reporting per visualizzare le differenze di performance
-- Migliorare la gestione degli errori con retry automatici
+- Aggiungere progress bar per visualizzare lo stato della vettorializzazione
+- Implementare multi-processing oltre al multi-threading per migliorare le prestazioni
+- Aggiungere supporto per l'estrazione del testo con OCR quando necessario
+- Integrare monitoring e profiling per identificare colli di bottiglia
+- Implementare test di regressione automatici
+- Sviluppare interfaccia web per visualizzazione risultati di benchmark
 
-### [2025-09-25] - Aggiunta script per Smart Process in sequenza al sistema esistente
+### [2025-09-27] - Implementazione RAG diretto con EmbeddingGemma
 
 **File modificati/creati:**
-- `scripts/smart_process.py` - Nuovo script per smart chunking e metadata extraction in modalità non invasiva
+- `tools/rag_qa_direct.py` - Script per eseguire domande dirette sul sistema RAG
+- `tools/full_vectorization_gemma.py` - Script per vettorializzazione con EmbeddingGemma
+- `avvia_rag_qa.bat` - Script batch per automatizzare il flusso completo
+- `tests/qa_il_suite.json` - Suite di domande di test
 
 **Motivazione:**
-Implementare le funzionalità di smart chunking e estrazione metadati senza modificare il codice esistente, creando uno script che lavora in sequenza al sistema standard. Questo permette di sperimentare le nuove funzionalità senza rischiare di compromettere il sistema attuale.
+Era necessario creare uno script dedicato per eseguire domande di test direttamente sul sistema RAG utilizzando EmbeddingGemma e Llama, saltando la fase di testing formale. L'obiettivo era ottenere risposte dirette alle domande fornite, salvandole nel formato richiesto.
 
 **Risultati:**
-- Script che legge un corpus JSONL esistente e applica smart chunking secondo le configurazioni
-- Supporto per diversi tipi di contenuto (tabelle, numeri, intestazioni) con overlap dinamico
-- Integrazione con metadata_enricher per l'estrazione di metadati strutturati
-- Generazione di un nuovo corpus arricchito in formato JSONL
+- Script completo per vettorializzazione con EmbeddingGemma su ChromaDB
+- Sistema di esecuzione domande automatico con salvataggio risposte
+- Formato di risposta standardizzato secondo le specifiche
+- Flusso completo automatizzato con script batch
+- Supporto per domande di test specifiche per i documenti IL-08_*
 
 **Miglioramenti futuri:**
-- Integrare lo script nel sistema principale quando le funzionalità saranno validate
-- Aggiungere supporto per l'indicizzazione diretta del corpus smart
-- Implementare test comparativi per misurare il miglioramento della qualità del retrieval
-
-### [2025-09-25] - Implementazione Smart Chunking e Metadata Extraction
-
-**File modificati/creati:**
-- `rag_local/config.smart.quality.yaml` - Nuova configurazione estesa basata su quality con smart chunking e metadata abilitati
-- `rag_local/config.smart.fast.yaml` - Nuova configurazione estesa basata su fast con solo smart chunking abilitato
-- `tools/metadata_enricher.py` - Nuovo tool per l'estrazione di metadati via qwen2.5:7b-instruct
-- `scripts/enrich_metadata.py` - Nuovo script per l'arricchimento dei metadati
-- `reports/report_configurazione.md` - Documentazione delle modifiche e configurazioni
-
-**Motivazione:**
-Migliorare la qualità del retrieval per valori numerici e riferimenti normativi presenti nei PDF PS*/IL* attraverso un chunking più intelligente e l'estrazione di metadati strutturati. L'approccio adottato è non invasivo, attivabile tramite flag e senza modificare il comportamento esistente quando disattivato.
-
-**Risultati:**
-- Implementato sistema di smart chunking con pattern specifici per riconoscere tabelle, valori numerici e intestazioni
-- Creato sistema di estrazione metadata tramite qwen2.5:7b-instruct per estrarre informazioni strutturate
-- Mantenuta completa retrocompatibilità con il sistema esistente
-- Documentata configurazione e modalità di utilizzo
-
-**Miglioramenti futuri:**
-- Integrare i metadati estratti direttamente nella fase di retrieval per migliorare il ranking
-- Aggiungere ulteriori pattern per riconoscere strutture specifiche nei documenti tecnici
-- Implementare cache condivisa per i metadati estratti per ridurre le chiamate LLM
-
-### [2025-09-25] - Impostazione profilo QUALITY come predefinito
-
-**File modificati:**
-- `apps\ui\app\page.tsx` - Modificato il profilo predefinito da "FAST" a "QUALITY" per migliorare la qualità delle risposte
-
-**Motivazione:**
-Necessità di privilegiare la qualità delle risposte rispetto alla velocità nelle sessioni di default.
-
-**Risultati:**
-L'interfaccia utente ora si avvia con il profilo QUALITY selezionato, garantendo risposte di maggiore qualità senza necessità di selezione manuale.
-
-**Miglioramenti futuri:**
-- Implementare un sistema di salvataggio delle preferenze utente per il profilo
-- Aggiungere ulteriori opzioni di configurazione nel pannello impostazioni
-
-### [2025-09-25] - Avvio automatico di Ollama nello script RAG mode
-
-**File modificati:**
-- `avvia_rag_mode.bat` - Aggiunto comando per avviare Ollama automaticamente prima di eseguire i controlli
-
-**Motivazione:**
-Semplificare il processo di avvio eliminando la necessità di avviare Ollama manualmente prima di eseguire lo script.
-
-**Risultati:**
-Lo script ora avvia automaticamente Ollama in una nuova finestra e attende 5 secondi per permettere l'inizializzazione prima di procedere con le verifiche.
-
-**Miglioramenti futuri:**
-- Aggiungere controllo più sofisticato per verificare quando Ollama è effettivamente pronto
-- Aggiungere supporto per avvio automatico dei modelli se non sono già caricati
+- Aggiungere interfaccia utente per la visualizzazione delle risposte
+- Implementare valutazione automatica delle risposte con metriche di qualità
+- Aggiungere supporto per domande in formato conversazionale
+- Sviluppare frontend web per interagire con il sistema
+- Ottimizzare ulteriormente gli embeddings per migliorare la qualità delle risposte

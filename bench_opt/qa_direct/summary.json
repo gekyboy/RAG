@@ -1,0 +1,343 @@
+{
+  "total_questions": 10,
+  "backends": [
+    "faiss_hnsw",
+    "chroma"
+  ],
+  "results": [
+    {
+      "query": "Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",
+      "backend": "chroma",
+      "time_ms": 28.520100000605453,
+      "citations": 0,
+      "must_include": [
+        "UNI EN ISO 9712",
+        "UNI EN ISO 17637",
+        "UNI EN ISO 5817"
+      ],
+      "passed": false,
+      "missing": [
+        "UNI EN ISO 9712",
+        "UNI EN ISO 17637",
+        "UNI EN ISO 5817"
+      ]
+    },
+    {
+      "query": "Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?",
+      "backend": "chroma",
+      "time_ms": 1.6565000005357433,
+      "citations": 0,
+      "must_include": [
+        "500 lx",
+        "luxometro"
+      ],
+      "passed": false,
+      "missing": [
+        "500 lx",
+        "luxometro"
+      ]
+    },
+    {
+      "query": "Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",
+      "backend": "chroma",
+      "time_ms": 1.4844000015727943,
+      "citations": 0,
+      "must_include": [
+        "10°",
+        "50°",
+        "500 lx"
+      ],
+      "passed": false,
+      "missing": [
+        "10°",
+        "50°",
+        "500 lx"
+      ]
+    },
+    {
+      "query": "Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?",
+      "backend": "chroma",
+      "time_ms": 1.8519999994168757,
+      "citations": 0,
+      "must_include": [
+        "1 mese"
+      ],
+      "passed": false,
+      "missing": [
+        "1 mese"
+      ]
+    },
+    {
+      "query": "Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",
+      "backend": "chroma",
+      "time_ms": 1.622499999939464,
+      "citations": 0,
+      "must_include": [
+        "SS",
+        "Ns",
+        "Np",
+        "AA"
+      ],
+      "passed": false,
+      "missing": [
+        "SS",
+        "Ns",
+        "Np",
+        "AA"
+      ]
+    },
+    {
+      "query": "Nel controllo in produzione, cosa succede ai prodotti non conformi rilevati in processo?",
+      "backend": "chroma",
+      "time_ms": 1.3890999998693587,
+      "citations": 0,
+      "must_include": [
+        "magazzino WIP",
+        "magazzino 01"
+      ],
+      "passed": false,
+      "missing": [
+        "magazzino WIP",
+        "magazzino 01"
+      ]
+    },
+    {
+      "query": "Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",
+      "backend": "chroma",
+      "time_ms": 1.3503999998647487,
+      "citations": 0,
+      "must_include": [
+        "60 punti",
+        "ulteriori 10 punti",
+        "ISO 9001",
+        "ISO 14001",
+        "ISO 45001"
+      ],
+      "passed": false,
+      "missing": [
+        "60 punti",
+        "ulteriori 10 punti",
+        "ISO 9001",
+        "ISO 14001",
+        "ISO 45001"
+      ]
+    },
+    {
+      "query": "Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",
+      "backend": "chroma",
+      "time_ms": 1.3311999991856283,
+      "citations": 0,
+      "must_include": [
+        "+0,1 mm"
+      ],
+      "passed": false,
+      "missing": [
+        "+0,1 mm"
+      ]
+    },
+    {
+      "query": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+      "backend": "chroma",
+      "time_ms": 1.302900000155205,
+      "citations": 0,
+      "must_include": [
+        "VGP3D",
+        "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+      ],
+      "passed": false,
+      "missing": [
+        "VGP3D",
+        "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+      ]
+    },
+    {
+      "query": "Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",
+      "backend": "chroma",
+      "time_ms": 1.3057999985903734,
+      "citations": 0,
+      "must_include": [
+        "Rintracciabile",
+        "Critico",
+        "Importante",
+        "Secondaria",
+        "R",
+        "C"
+      ],
+      "passed": false,
+      "missing": [
+        "Rintracciabile",
+        "Critico",
+        "Importante",
+        "Secondaria",
+        "C"
+      ]
+    },
+    {
+      "query": "Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.1979000007850118,
+      "citations": 0,
+      "must_include": [
+        "UNI EN ISO 9712",
+        "UNI EN ISO 17637",
+        "UNI EN ISO 5817"
+      ],
+      "passed": false,
+      "missing": [
+        "UNI EN ISO 9712",
+        "UNI EN ISO 17637",
+        "UNI EN ISO 5817"
+      ]
+    },
+    {
+      "query": "Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.14770000052521937,
+      "citations": 0,
+      "must_include": [
+        "500 lx",
+        "luxometro"
+      ],
+      "passed": false,
+      "missing": [
+        "500 lx",
+        "luxometro"
+      ]
+    },
+    {
+      "query": "Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.12199999946460593,
+      "citations": 0,
+      "must_include": [
+        "10°",
+        "50°",
+        "500 lx"
+      ],
+      "passed": false,
+      "missing": [
+        "10°",
+        "50°",
+        "500 lx"
+      ]
+    },
+    {
+      "query": "Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.10339999971620273,
+      "citations": 0,
+      "must_include": [
+        "1 mese"
+      ],
+      "passed": false,
+      "missing": [
+        "1 mese"
+      ]
+    },
+    {
+      "query": "Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.10040000051958486,
+      "citations": 0,
+      "must_include": [
+        "SS",
+        "Ns",
+        "Np",
+        "AA"
+      ],
+      "passed": false,
+      "missing": [
+        "SS",
+        "Ns",
+        "Np",
+        "AA"
+      ]
+    },
+    {
+      "query": "Nel controllo in produzione, cosa succede ai prodotti non conformi rilevati in processo?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.0976999999693362,
+      "citations": 0,
+      "must_include": [
+        "magazzino WIP",
+        "magazzino 01"
+      ],
+      "passed": false,
+      "missing": [
+        "magazzino WIP",
+        "magazzino 01"
+      ]
+    },
+    {
+      "query": "Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.08859999979904387,
+      "citations": 0,
+      "must_include": [
+        "60 punti",
+        "ulteriori 10 punti",
+        "ISO 9001",
+        "ISO 14001",
+        "ISO 45001"
+      ],
+      "passed": false,
+      "missing": [
+        "60 punti",
+        "ulteriori 10 punti",
+        "ISO 9001",
+        "ISO 14001",
+        "ISO 45001"
+      ]
+    },
+    {
+      "query": "Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.10819999988598283,
+      "citations": 0,
+      "must_include": [
+        "+0,1 mm"
+      ],
+      "passed": false,
+      "missing": [
+        "+0,1 mm"
+      ]
+    },
+    {
+      "query": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.09700000009615906,
+      "citations": 0,
+      "must_include": [
+        "VGP3D",
+        "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+      ],
+      "passed": false,
+      "missing": [
+        "VGP3D",
+        "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+      ]
+    },
+    {
+      "query": "Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",
+      "backend": "faiss_hnsw",
+      "time_ms": 0.09560000034980476,
+      "citations": 0,
+      "must_include": [
+        "Rintracciabile",
+        "Critico",
+        "Importante",
+        "Secondaria",
+        "R",
+        "C"
+      ],
+      "passed": false,
+      "missing": [
+        "Rintracciabile",
+        "Critico",
+        "Importante",
+        "Secondaria",
+        "C"
+      ]
+    }
+  ]
+}

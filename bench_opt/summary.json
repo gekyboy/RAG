@@ -1,0 +1,32 @@
+{
+  "timestamp": 1758928229.0614617,
+  "machine": {
+    "cpu_count": 16,
+    "gpu": "0",
+    "os": "nt",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "versions": {
+    "faiss": "1.12.0",
+    "qdrant_client": "installed",
+    "chromadb": "project dependency"
+  },
+  "parameters": {
+    "embedding": "bge-m3:latest",
+    "faiss_hnsw": {
+      "M": 32,
+      "efConstruction": 200,
+      "efSearch": 64
+    },
+    "qdrant_hnsw": {
+      "m": 32,
+      "ef_construct": 200,
+      "hnsw_ef": 64
+    },
+    "chroma_hnsw": {
+      "M": 32,
+      "construction_ef": 200,
+      "search_ef": 64
+    }
+  }
+}

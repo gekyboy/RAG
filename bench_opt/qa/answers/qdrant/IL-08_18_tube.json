@@ -1,0 +1,75 @@
+{
+  "query": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+  "backend": "qdrant",
+  "must_include": [
+    "VGP3D",
+    "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+  ],
+  "must_include_hit": {
+    "VGP3D": false,
+    "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": "ture. \n▪ adeguamento del 3D cliente, usando software VGP3D, inserendo raggi di curvatura che realizzeremo. \n \n4) MODALITÀ OPERATIVE \nDi seguito la sequenza delle attività operative da seguire per la realizzazione di componenti realizzati mediante \nlavorazione del tubo: \n \n▪ Acquisire i file inviati dal cliente o richiederli in uno dei seguenti formati: \n▪ Paradolid.x_t – Acis.sat – Step.step – Iges.igs \n▪ Definire a 3D le tolleranze per fori e le asole così come da parametri OVV, +0.1 al netto della tolleranza \nmassima indicata in fase di progettazione, facendo attenzione che se il foro/asola si trova in un tratto \npiegato il programma ARTUBE non lo riconosce e non lo riporta in fase di sviluppo. \n▪ Immettere \nin \nrete \nil \nfile \nche \nla \nlasertube \ndovra \nleggere \nnella \nseguente \ndirectory: \n\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE \n▪ Mettere in tavola e fare i disegni dei tubi, se non resi disponibili dal cliente. \nSe il raggio medio a disegno non coincide con il raggio medio imposto dall’utensile si dovrà utilizzare il \nraggio medio dell’utensile prossimo a quello di progettazione, aggiungendo a disegno la nota di modifica \ndello stesso.  \n▪ Quote p",
+      "metadata": {
+        "doc_id": "10eeace50fe82cf4",
+        "source": "data\\pdfs\\IL-08_18_Rev01_Realizzazione tubi.pdf",
+        "title": "IL-08_18_Rev01_Realizzazione tubi",
+        "page": 2,
+        "section": "",
+        "pdf_file": ""
+      },
+      "score": 0.6459289
+    },
+    {
+      "text": "zione DXF \nLa fase di elaborazione dei file DXF si sviluppa secondo una sequenza di passaggi che devono essere sempre \nverificati; di seguito la sequenza da seguire \n \n▪ \nDXF (Verificare dxf del pezzo nella Versione Precedente / Versione Simile / Versione che Sostituisce / \nprototipi per vedere se sono stati modificati). \nNel dxf in rete potrebbero essere state implementate modifiche non applicabili al 3D es compensazioni \nmateriali, 3D non si apre e quindi è stato fatto il dxf dal flat cliente \nSe ci sono differenze realizzate per migliorare il prodotto, inserirle per averle sul dxf finale \n▪ \nCreare file .dxf per le Macchine Taglio Laser \nSalvare il file .dxf come 'cod, OVV_SpX_Materiale' nella cartella Teorici \n▪ \nCreare file .x_t per la Macchina Lasertube \nSalvare il file .x_t con il codice OVV nella cartella Cad Cam \n▪ \nCreare file .stp per la Macchina Piega Tubi \nSalvare il file .stp con il codice OVV nella cartella Cad Cam \n▪ \nCreare file .igs per le macchine Piegatrici solo su richiesta reparto \nSalvare il file .igs con il codice OVV nella cartella Cad Cam",
+      "metadata": {
+        "doc_id": "3a00f16f1a34113d",
+        "source": "data\\pdfs\\IL-08_16_Rev01_Documentazione tecnica.pdf",
+        "title": "IL-08_16_Rev01_Documentazione tecnica",
+        "page": 7,
+        "section": "",
+        "pdf_file": ""
+      },
+      "score": 0.5327105
+    },
+    {
+      "text": "Istruzione Di Lavoro \nIL-08_17 \nTitolo procedura: \nCreazione file di taglio per macchine laser \nRevisione \nData emiss: \n01 \n06/04/21 \n \n \n9/16 \n \n \n \n \n6 Dopo aver dato l’OK al salvataggio uscirà l’immagine sopra riportata. \n \n \n \n \n7 Dopo aver dato l’OK appare il DXF per il savataggio finale. \n \n4\n5\n6",
+      "metadata": {
+        "doc_id": "1546f69e6ab4ba69",
+        "source": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "title": "IL-08_17_Rev01_Creazione file di taglio",
+        "page": 9,
+        "section": "",
+        "pdf_file": ""
+      },
+      "score": 0.513945
+    }
+  ],
+  "sources": [
+    "(, p. 2)",
+    "(, p. 7)",
+    "(, p. 9)",
+    "(, p. 6)",
+    "(, p. 4)",
+    "(, p. 8)"
+  ],
+  "t_dense_ms": 16.064000003098045,
+  "t_rerank_ms": 432.3359999980312,
+  "t_generate_ms": 0.015000005078036338,
+  "t_total_ms": 582.4045000044862,
+  "missing_terms": [
+    "VGP3D",
+    "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+  ],
+  "test_id": "IL-08_18_tube"
+}

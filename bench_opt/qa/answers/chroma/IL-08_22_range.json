@@ -1,0 +1,126 @@
+{
+  "query": "Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",
+  "backend": "chroma",
+  "must_include": [
+    "10°",
+    "50°",
+    "500 lx"
+  ],
+  "must_include_hit": {
+    "10°": false,
+    "50°": false,
+    "500 lx": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": "iesto. \n \n4) PRECAUZIONI SICUREZZA E AMBIENTE \nDurante l’esecuzione della prova devono essere utilizzati i seguenti DPI:  \n- guanti; \n- mascherina; \nI prodotti utilizzati durante il test devono essere stoccati seguendo le indicazioni del fornitore facendo attenzione \nalle schede di sicurezza fornite con gli stessi.  \nPer lo smaltimento dei residui di pulizia, come acque di lavaggio e stracci contaminati dai liquidi penetranti, vanno \nseguite le indicazioni aziendali per lo smaltimento di rifiuti speciali.  \n \n5) VERIFICHE PRELIMINARI DEL SISTEMA \nPrima di iniziare il test vanno controllate le condizioni ambientali del sistema in cui si andrà ad operare.  \nLa temperatura del materiale su cui si andrà ad eseguire la prova, e dell’ambiente, dovranno essere comprese \ntra 10° e 50°, per l’intero periodo di prova, come da norma UNI EN ISO 3452; per la verifica della temperatura del \npezzo vengono utilizzate le strisce termiche adesive posizionandole direttamente sulla superficie del pezzo. Il \nlavaggio dei pezzi sottoposti ad analisi può essere effettuato mediante acqua e/o solventi come previsto dal \nprodotto utilizzato per la prova. \nLa luminosità dell’ambiente nel quale si effettua la",
+      "metadata": {
+        "structure_has_table": false,
+        "parent_group": 0,
+        "page": 2,
+        "structure_has_numbers": false,
+        "keywords": "prova, ambiente, sicurezza, durante, devono, utilizzati, test, indicazioni, smaltimento, lavaggio",
+        "smart_metadata_total_chunks": 1,
+        "entities_numeri": "",
+        "structure_has_list": true,
+        "title": "IL-08-22_Rev01_Controlli liquidi penetranti",
+        "span_end_char": 2264,
+        "section": "",
+        "doc_id": "883e01fe6ddc31a0",
+        "smart_metadata_smart_chunked": true,
+        "smart_metadata_content_type": "heading",
+        "child_index": 2,
+        "structure_has_sections": false,
+        "span_start_char": 1064,
+        "entities_unita_misura": "",
+        "smart_metadata_chunk_index": 0,
+        "enriched": true,
+        "entities_norme": "UNI EN ISO 3452",
+        "source": "data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf"
+      },
+      "score": 0.4165290594100952
+    },
+    {
+      "text": "o mediante acqua e/o solventi come previsto dal \nprodotto utilizzato per la prova. \nLa luminosità dell’ambiente nel quale si effettua la prova deve essere misurata tramite luxometro, in zona \nravvicinata rispetto alla superficie da esaminare e non deve superare i 500 lx (riferimento alla norma EN ISO \n3059). \nIl luxometro, gli strumenti e tutti i prodotti utilizzati per la prova devono essere sottoposti a verifica/taratura ed \netichettati correttamente in accordo alle procedure aziendali.",
+      "metadata": {
+        "doc_id": "883e01fe6ddc31a0",
+        "entities_unita_misura": "lx",
+        "title": "IL-08-22_Rev01_Controlli liquidi penetranti",
+        "smart_metadata_chunk_index": 0,
+        "source": "data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf",
+        "smart_metadata_smart_chunked": true,
+        "structure_has_numbers": true,
+        "entities_norme": "EN ISO \n3059",
+        "enriched": true,
+        "structure_has_list": false,
+        "smart_metadata_total_chunks": 1,
+        "child_index": 3,
+        "structure_has_table": false,
+        "keywords": "prova, deve, luxometro, mediante, acqua, solventi, previsto, prodotto, utilizzato, luminosità",
+        "smart_metadata_content_type": "numbers",
+        "structure_has_sections": false,
+        "section": "",
+        "span_end_char": 2621,
+        "span_start_char": 2128,
+        "entities_numeri": "500",
+        "parent_group": 1,
+        "page": 2
+      },
+      "score": 0.35610294342041016
+    },
+    {
+      "text": "Istruzione Di Lavoro \n \nIL-08_22 \nTitolo procedura: \nControllo con Liquidi Penetranti \nRevisione \nData emiss: \n01 \n30/04/24 \n \n \n3/5 \n \n \n6) ESECUZIONE DELLA PROVA \n6.1 Materiale impiegato \n- Penetrante \n- Rilevatore \n- Pulitore \n- Strisce termiche adesive \n- Luxometro \n- Stracci in cotone puliti \n- Acqua corrente \n- Spazzola metallica \n \n6.2 Pulizia iniziale \nPrima di iniziare la prova tutte le superfici in esame devono essere pulite adeguatamente mediante l’impiego di \napposito solvente/pulitore aiutandosi se necessario con utensili meccanici (spazzola metallica). \nDovranno risultare prive di vernici, oli o da ogni altro materiale che possa interferire e occludere le eventuali \naperture superficiali. Per le saldature, oltre al cordone di saldatura, vanno pulite le zone termicamente alterate \npartendo da 10 mm dal cordone su ogni lato. \n \n6.3 Applicazione del liquido penetrante e tempo di penetrazione \nIl liquido penetrante si trova sotto forma di bomboletta spray/tanica e va applicato direttamente sulla superficie da \nesaminare ad una distanza tale per cui si eviti la formazione di gocce o depositi localizzati. \nIl tempo di penetrazione dovrà essere compreso tra 5 e 60 min in fun",
+      "metadata": {
+        "child_index": 4,
+        "entities_unita_misura": "mm",
+        "structure_has_sections": true,
+        "title": "IL-08-22_Rev01_Controlli liquidi penetranti",
+        "smart_metadata_smart_chunked": true,
+        "span_end_char": 1200,
+        "source": "data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf",
+        "structure_has_numbers": true,
+        "smart_metadata_total_chunks": 1,
+        "entities_numeri": "10",
+        "span_start_char": 0,
+        "structure_has_table": false,
+        "parent_group": 1,
+        "page": 3,
+        "doc_id": "883e01fe6ddc31a0",
+        "entities_norme": "",
+        "smart_metadata_chunk_index": 0,
+        "section": "",
+        "keywords": "penetrante, prova, materiale, pulitore, spazzola, metallica, pulite, ogni, cordone, liquido",
+        "enriched": true,
+        "structure_has_list": true,
+        "smart_metadata_content_type": "numbers"
+      },
+      "score": 0.34224212169647217
+    }
+  ],
+  "sources": [
+    "(data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf, p. 2)",
+    "(data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf, p. 3)",
+    "(data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf, p. 4)",
+    "(data\\pdfs\\IL-08-22_Rev01_Controlli liquidi penetranti.pdf, p. 1)",
+    "(data\\pdfs\\IL-08_12_Rev03_Gestione del laboratorio di analisi.pdf, p. 1)",
+    "(data\\pdfs\\IL-08-21_Rev01_Controllo visivo delle saldature.pdf, p. 2)"
+  ],
+  "t_dense_ms": 7.9307999985758215,
+  "t_rerank_ms": 243.5066000034567,
+  "t_generate_ms": 0.015899997379165143,
+  "t_total_ms": 2719.521300001361,
+  "missing_terms": [
+    "10°",
+    "50°",
+    "500 lx"
+  ],
+  "test_id": "IL-08_22_range"
+}

@@ -1,0 +1,36 @@
+{
+  "timestamp": "2025-09-27T15:29:10.540830",
+  "question": "Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",
+  "answer": "La valutazione statica dei fornitori prevede la classificazione dei fornitori in base a criteri di merito. Le classi di merito sono le seguenti:\n\n* Classe B: Fornitore ACCETTABILE/MANTENIMENTO LIVELLO CORRENTE (NNB), idoneo alle forniture correnti.\n* Classe C: Fornitore INSUFFICIENTE/DA MANTENEMENTO LIVELLO CORRENTE (ON HOLD), non idoneo ad assegnazione nuove forniture, potenzialmente da eliminare.\n* Classe D: Fornitore NON ADEGUATO/DA ELIMINARE (TBE).\n\nIl punteggio massimo per la valutazione statica dei fornitori non è specificato nella documentazione fornita. Tuttavia, si può dedurre che il punteggio massimo sia relativo alla classifica di merito assegnata al fornitore.\n\nLe certificazioni possono incidere sulla valutazione statica dei fornitori, ma la documentazione non fornisce informazioni specifiche su come le certificazioni siano considerate nella valutazione.\n\nFonti:\n- PS-08_04_Rev02_Gestione dell'approvvigionamento (p. 5)",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "769e993fa6d08bfdbba00d381ff6d9ca30cab0cb_smart_0_209c28c0",
+      "text": "Procedura Sistema \nPS08_04 \nTitolo procedura: \nGestione dell’approvvigionamento \nRevisione \nData emiss: \n02 \n30/04/19 \n \n \n5/9 \n \n▪ Classe B ➔ Fornitore ACCETTABILE/MANTENIMENTO LIVELLO CORRENTE (NNB) \n idoneo alle forniture correnti; per l’assegnazione di  nuove forniture è necessario un piano di  \nAzioni Correttive positivo \n▪ Classe C ➔ Fornitore INSUFFICIENTE/DA MANTENIMENTO LIVELLO CORRENTE (ON \nHOLD) non idoneo ad assegnazione nuove forniture, potenzialmente da eliminare \n▪ \nClasse D ➔ Fornitore NON ADEGUATO/DA ELIMINARE (TBE)  \n5.1.2) Qualificazione e valutazione fornitori  \nLa valutazione iniziale dei fornitori si sviluppa attraverso la gestione delle fasi sottoelencate: \n▪ \nidentificazione delle famiglie di prodotto/servizi di fornitura (es. plastiche, lavorazioni meccaniche, \netc.) \n▪ \nqualificazione dei nuovi/potenziali fornitori \n▪ \nri-qualificazione dei fornitori correnti \n▪ \nattribuzione delle classi di merito ai singoli fornitori \n▪ \ngestione del questionario di valutazione fornitori  \n▪ \nattribuzione dei punteggi Vendor Rating e relative classi di merito  \n▪ \nazioni e disposizioni conseguenti alle qualificazioni/valutazioni  \n▪ \ngestione dell'anagrafica fornitori e ",
+      "metadata": {
+        "span_end_char": 1200,
+        "doc_id": "c71df829f6a38d83",
+        "smart_metadata_content_type": "heading",
+        "parent_group": 3,
+        "smart_metadata_smart_chunked": true,
+        "span_start_char": 0,
+        "title": "PS-08_04_Rev02_Gestione dell'approvvigionamento",
+        "page": 5,
+        "child_index": 10,
+        "smart_metadata_chunk_index": 0,
+        "source": "data\\pdfs\\PS-08_04_Rev02_Gestione dell'approvvigionamento.pdf",
+        "smart_metadata_total_chunks": 1,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.011627906976744186,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_152910_540294",
+    "question_id": "IL-08_06_vendor"
+  }
+}

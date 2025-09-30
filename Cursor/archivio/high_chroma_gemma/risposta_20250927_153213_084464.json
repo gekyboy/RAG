@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-09-27T15:32:13.084464",
+  "question": "Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?",
+  "answer": "Il limite di luminosità ambiente per il controllo visivo è definito dalla norma ISO 8995-1:2011, che stabilisce i requisiti per la progettazione degli ambienti di lavoro in base alle esigenze ergonomiche.\n\nLa misura della luminosità ambiente viene effettuata utilizzando un fotometro, che misura l'illuminamento luminoso (E) espresso in lux (lx). La norma ISO 8995-1:2011 specifica i valori minimi di illuminamento luminoso per diverse attività lavorative.\n\nPer esempio, per la lettura e il controllo visivo, si raccomanda un'illuminazione compresa tra 500 lx e 2000 lx (ISO 8995-1:2011, p. 12).\n\nFonti:\n- ISO 8995-1:2011 (p. 12)\n- ISO 8995-1:2011 (indice [i])",
+  "profile": "",
+  "contexts": [],
+  "metadata": {
+    "session_id": "direct_qa_20250927_153213_084464",
+    "question_id": "IL-08_21_lux"
+  }
+}

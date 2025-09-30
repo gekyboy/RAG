@@ -1,0 +1,84 @@
+{
+  "timestamp": 1758936417.2408032,
+  "date": "2025-09-27 03:26:57",
+  "backends": {
+    "chroma": {
+      "backend": "chroma",
+      "status": "OK",
+      "collection": "bench_mid_m3_chroma",
+      "errors": [],
+      "metadata_schema": {
+        "section": "str",
+        "title": "str",
+        "page": "int",
+        "doc_id": "str",
+        "source": "str"
+      },
+      "query_time_ms": 12.666700000409037,
+      "collection_exists": true,
+      "hnsw_params": {
+        "space": "cosine",
+        "M": 32,
+        "construction_ef": 200,
+        "search_ef": 64
+      },
+      "query_results_count": 5,
+      "query_ok": true
+    },
+    "faiss_hnsw": {
+      "backend": "faiss_hnsw",
+      "status": "OK",
+      "index": "bench_mid_m3_faiss_hnsw",
+      "errors": [],
+      "metadata_schema": {
+        "id": "str",
+        "text": "str",
+        "metadata": {
+          "doc_id": "str",
+          "source": "str",
+          "title": "str",
+          "page": "int",
+          "section": "str"
+        }
+      },
+      "query_time_ms": 0.11610000001383014,
+      "index_exists": true,
+      "metadata_exists": true,
+      "index_type": "IndexHNSWFlat",
+      "vector_dim": 768,
+      "vector_count": 354,
+      "hnsw_params": {
+        "efConstruction": 200,
+        "efSearch": 64
+      },
+      "query_results_count": 5,
+      "query_ok": true
+    },
+    "qdrant": {
+      "backend": "qdrant",
+      "status": "OK",
+      "collection": "bench_mid_m3_qdrant",
+      "errors": [],
+      "metadata_schema": {
+        "text": "str",
+        "doc_id": "str",
+        "source": "str",
+        "title": "str",
+        "page": "int",
+        "section": "str",
+        "pdf_file": "str"
+      },
+      "query_time_ms": 23.511300001700874,
+      "collection_exists": true,
+      "vector_dim": 768,
+      "vector_count": null,
+      "hnsw_params": {
+        "m": 16,
+        "ef_construct": 100,
+        "distance": "Cosine"
+      },
+      "query_results_count": 5,
+      "query_ok": true
+    }
+  }
+}

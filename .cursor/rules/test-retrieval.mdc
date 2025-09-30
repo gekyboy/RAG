@@ -1,0 +1,90 @@
+---
+alwaysApply: true
+---
+# Test di Validazione Retrieval
+
+Questo set di domande deve essere utilizzato per testare la validità di una vettorializzazione. Il successo del test viene determinato da quanto la risposta coincide con i parametri attesi in queste domande.
+
+```json
+{
+  "tests": [
+    {
+      "id": "IL-08_21_scope",
+      "question": "Qual è lo scopo del controllo visivo delle saldature e a quali norme si riferisce la procedura?",
+      "must_include": ["UNI EN ISO 9712", "UNI EN ISO 17637", "UNI EN ISO 5817"],
+      "notes": "Documento IL-08_21 Controllo visivo delle saldature."
+    },
+    {
+      "id": "IL-08_21_lux",
+      "question": "Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?",
+      "must_include": ["500 lx", "luxometro"],
+      "notes": "IL-08_21 §5 e §6."
+    },
+    {
+      "id": "IL-08_22_range",
+      "question": "Nei controlli con liquidi penetranti, quale intervallo di temperatura è ammesso e qual è il limite di luminosità?",
+      "must_include": ["10°", "50°", "500 lx"],
+      "notes": "IL-08_22 §5."
+    },
+    {
+      "id": "IL-08_12_lab",
+      "question": "Quanto tempo vanno conservati i provini di saldatura nel laboratorio di analisi?",
+      "must_include": ["1 mese"],
+      "notes": "IL-08_12 §4 responsabilità."
+    },
+    {
+      "id": "IL-08_01_code",
+      "question": "Spiega come è composto il codice parlante dei particolari a disegno (significato di SS, Ns, Np, AA).",
+      "must_include": ["SS", "Ns", "Np", "AA"],
+      "notes": "IL-08_01 §6.1 e tabella."
+    },
+    {
+      "id": "IL-08_10_wip",
+      "question": "Nel controllo in produzione, cosa succede ai prodotti non conformi rilevati in processo?",
+      "must_include": ["magazzino WIP", "magazzino 01"],
+      "notes": "IL-08_10 §1-3."
+    },
+    {
+      "id": "IL-08_06_vendor",
+      "question": "Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",
+      "must_include": ["60 punti", "ulteriori 10 punti", "ISO 9001", "ISO 14001", "ISO 45001"],
+      "notes": "IL-08_06 §5.2."
+    },
+    {
+      "id": "IL-08_17_holes",
+      "question": "Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",
+      "must_include": ["+0,1 mm"],
+      "notes": "IL-08_17 §4 Fori e scassi/asole."
+    },
+    {
+      "id": "IL-08_18_tube",
+      "question": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+      "must_include": ["VGP3D", "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"],
+      "notes": "IL-08_18 §3-4."
+    },
+    {
+      "id": "IL-08_03_classes",
+      "question": "Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",
+      "must_include": ["Rintracciabile", "Critico", "Importante", "Secondaria", "R", "C"],
+      "notes": "IL-08_03 §5.3 e matrice."
+    }
+  ]
+}
+```
+
+## Istruzioni per l'uso
+
+1. Eseguire lo script `scripts/test_retrieval.py` per testare automaticamente tutte le domande su diverse collection:
+   ```
+   python scripts/test_retrieval.py --collections docs_pc docs_pc_smart_quality
+   ```
+
+2. Per testare manualmente una singola domanda:
+   ```
+   set RAG_COLLECTION_NAME=docs_pc_smart_quality
+   python rag_local\main.py --mode query --config quality --question "Qual è il limite di luminosità ambiente per il controllo visivo e come si misura?"
+   ```
+
+3. Una risposta è considerata corretta se include TUTTI i termini elencati in `must_include`.
+
+4. Per ogni test fallito, consultare il documento di riferimento indicato in `notes`.

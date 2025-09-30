@@ -19,6 +19,7 @@ import argparse
 import shutil
 import json
 import yaml
+import time
 from pathlib import Path
 import tempfile
 
@@ -39,18 +40,41 @@ CORPUS_SMART_FAST = "data/corpus.smart.fast.jsonl"
 CORPUS_SMART_QUALITY = "data/corpus.smart.quality.jsonl"
 
 def run_command(cmd, desc=None):
-    """Esegue un comando e mostra output."""
+    """Esegue un comando e mostra output in tempo reale."""
     if desc:
         print(f"\n=== {desc} ===")
     print(f"Eseguo: {' '.join(cmd)}")
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    if result.stdout:
-        print(result.stdout)
-    if result.stderr:
-        print(f"STDERR: {result.stderr}")
-    if result.returncode != 0:
-        print(f"ERRORE: Il comando è fallito con codice {result.returncode}")
+    
+    # Esegui con output in tempo reale
+    process = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE,
+        bufsize=1,
+        universal_newlines=True,
+        encoding='utf-8',
+        errors='replace'  # Gestisce caratteri non validi
+    )
+    
+    # Leggi stdout e stderr in tempo reale
+    while True:
+        stdout_line = process.stdout.readline()
+        if stdout_line:
+            print(stdout_line.rstrip())
+        
+        stderr_line = process.stderr.readline()
+        if stderr_line:
+            print(f"STDERR: {stderr_line.rstrip()}")
+        
+        # Se entrambi sono vuoti e il processo è terminato, esci
+        if not stdout_line and not stderr_line and process.poll() is not None:
+            break
+    
+    # Verifica il codice di uscita
+    if process.returncode != 0:
+        print(f"ERRORE: Il comando è fallito con codice {process.returncode}")
         return False
+    
     return True
 
 def create_temp_config(base_config_path, overrides=None):
@@ -133,6 +157,26 @@ def vectorize_smart_corpus(base_config, corpus_path, collection_name):
     os.unlink(temp_config)
     return success
 
+def check_tools_init():
+    """Verifica se esiste tools/__init__.py e lo crea se necessario."""
+    init_path = Path(repo_root) / "tools" / "__init__.py"
+    
+    if not os.path.exists("tools"):
+        os.makedirs("tools", exist_ok=True)
+        print("✓ Creata directory tools/")
+    
+    if not os.path.exists(init_path):
+        try:
+            with open(init_path, "w", encoding="utf-8") as f:
+                f.write("# Inizializzazione del modulo tools\n")
+            print("✓ Creato file tools/__init__.py")
+            return True
+        except Exception as e:
+            print(f"! Errore nella creazione di tools/__init__.py: {str(e)}")
+            return False
+    
+    return True
+
 def main():
     """Entry point principale."""
     parser = argparse.ArgumentParser(description="Genera due vettorializzazioni separate (fast e quality) con smart chunking")
@@ -141,6 +185,13 @@ def main():
     parser.add_argument("--skip-quality", action="store_true", help="Salta elaborazione versione quality")
     parser.add_argument("--no-metadata", action="store_true", help="Disattiva estrazione metadati")
     args = parser.parse_args()
+    
+    # Verifica tools/__init__.py
+    if not args.no_metadata:
+        check_tools_init()
+        
+    # Avvia timer per misurare tempo di esecuzione
+    start_time = time.time()
     
     # Verifica prerequisiti
     if not os.path.exists(SMART_FAST_CONFIG):
@@ -186,21 +237,28 @@ def main():
             return 1
     
     # 4. Riepilogo finale
-    print("\n=== RIEPILOGO ===")
-    print(f"Fast standard corpus: {CORPUS_FAST}")
-    print(f"Fast smart corpus: {CORPUS_SMART_FAST}")
-    print(f"Fast smart collection: {SMART_FAST_COLLECTION}")
-    print(f"Quality standard corpus: {CORPUS_QUALITY}")
-    print(f"Quality smart corpus: {CORPUS_SMART_QUALITY}")
-    print(f"Quality smart collection: {SMART_QUALITY_COLLECTION}")
+    elapsed_time = time.time() - start_time
+    
+    print("\n" + "="*50)
+    print("=== RIEPILOGO ===")
+    print("="*50)
+    print(f"Tempo totale di esecuzione: {elapsed_time:.1f} secondi ({elapsed_time/60:.1f} minuti)")
+    print("\nCorpus generati:")
+    print(f"- Fast standard corpus: {CORPUS_FAST}")
+    print(f"- Fast smart corpus: {CORPUS_SMART_FAST}")
+    print(f"- Fast smart collection: {SMART_FAST_COLLECTION}")
+    print(f"- Quality standard corpus: {CORPUS_QUALITY}")
+    print(f"- Quality smart corpus: {CORPUS_SMART_QUALITY}")
+    print(f"- Quality smart collection: {SMART_QUALITY_COLLECTION}")
     
     print("\nProcesso completato con successo!")
     print("\nPer utilizzare le collezioni smart in query:")
     print(f"python rag_local\\main.py --mode query --config fast --question \"La tua domanda\" # Usa collezione standard")
-    print("OPPURE")
-    print("1. Modifica temporaneamente la configurazione fast/quality:")
-    print(f"   index.collection_name: {SMART_FAST_COLLECTION} o {SMART_QUALITY_COLLECTION}")
-    print("2. Esegui query con la configurazione modificata")
+    print("\nOPPURE usando una collection smart:")
+    print("1. Imposta una variabile d'ambiente temporanea:")
+    print(f"   set RAG_COLLECTION_NAME={SMART_FAST_COLLECTION}")
+    print("2. Esegui la query normalmente:")
+    print("   python rag_local\\main.py --mode query --config fast --question \"La tua domanda\"")
     
     return 0
 

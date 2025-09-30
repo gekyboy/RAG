@@ -5,7 +5,7 @@ import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 
-type Profile = "FAST" | "QUALITY";
+type Profile = "HIGH" | "HIGH Gemma" | "MEDIUM" | "MEDIUM Gemma" | "SMALL" | "SMALL Gemma";
 type Scenario = "ok" | "with_sources" | "controlled_error";
 
 export interface ChatControlsProps {
@@ -70,8 +70,12 @@ export function ChatControls(props: ChatControlsProps) {
                 onChange={(e) => setProfile(e.target.value as Profile)}
                 disabled={streaming}
               >
-                <option value="FAST">FAST</option>
-                <option value="QUALITY">QUALITY</option>
+                <option value="HIGH">HIGH</option>
+                <option value="HIGH Gemma">HIGH Gemma</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="MEDIUM Gemma">MEDIUM Gemma</option>
+                <option value="SMALL">SMALL</option>
+                <option value="SMALL Gemma">SMALL Gemma</option>
               </select>
             </div>
           )}

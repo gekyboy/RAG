@@ -1,0 +1,59 @@
+{
+  "timestamp": "2025-09-27T19:17:58.840856",
+  "question": "Nella valutazione statica fornitori, qual è il punteggio massimo e come incidono le certificazioni?",
+  "answer": "Ciao! Sono qui per aiutarti con la tua domanda.\n\nSecondo il documento \"IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori\" (fonte: [1], p. 3), il punteggio massimo assegnato nella valutazione statica è di 60 punti. Questo punteggio viene attribuito in base alla storicità del fornitore e/o attraverso specifici Audit.\n\nInoltre, se un fornitore ha un Sistema di Gestione per la Qualità certificato ISO 9001 o IATF 16949 (fonte: [1], p. 7), è esonerato dalla valutazione diretta mediante Auditi e viene considerato qualificato.\n\nIl punteggio totale ottenuto dal fornitore è composto dal punteggio statico (60 punti) più le valutazioni dinamiche del periodo in esame. La classificazione finale del fornitore dipende dal punteggio complessivo, come riportato nella seguente tabella:\n\n| PUNTEGGIO CLASSE | VALUTAZIONE |\n| --- | --- |\n| A | BUONO/DA SVILUPPARE (GROWTH) idoneo alle forniture sia correnti che a nuove assegnazioni |\n| B | ACCETTABILE/MANTENIMENTO LIVELLO CORRENTE (NNB) idoneo alle forniture correnti; per l'assegnazione di nuove forniture è necessario un piano di Azioni Correttive positivo |\n| C | INSUFFICIENTE/DA MANTENIMENTO LIVELLO CORRENTE (ON HOLD) non idoneo ad assegnazione nuove forniture, potenzialmente da eliminare |\n| D | NON ADEGUATO/DA ELIMINARE (TBE) |\n\nFonti:\n\n[1] IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori\np. 3 e p. 7",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "9c327170d3b5ef85ce1416472be153af6039707a",
+      "text": "“statica” \nLa valutazione prevede un punteggio massimo assegnato di 60 punti; tale punteggio viene attribuito a fronte \ndella storicità del fornitore e/o attraverso specifici Audit. \nI fornitori vengono suddivisi in due tipologie: \n▪ \nfornitori potenziali \n▪ \nfornitori attivi \nI fornitori saranno oggetto di Audit se ritenuti “potenziali nuovi fornitori” oppure se oggetto di “decadimento \nimportante del livello qualitativo” o di Sicurezza/Ambiente. \nIl Fornitore viene considerato qualificato anche sulla base di documenti di accreditamento e/o certificazione \ne/o qualificazione. I casi previsti sono i seguenti:  \n• \nFornitore con Sistema di Gestione per la Qualità certificato ISO 9001 o IATF 16949 \n• \nIn questo caso il Fornitore è esonerato dalla valutazione diretta mediante Auditi; oltre ai",
+      "metadata": {
+        "span_end_char": 2450,
+        "referenced_standards": "[\"ISO 9001\"]",
+        "document_type": "istruzione_lavoro",
+        "source_normalized": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+        "span_start_char": 1650,
+        "doc_id": "5427271e04a1a4ab",
+        "keywords": "[\"qualit\\u00e0\", \"fornitori\", \"valutazione\", \"punteggio\", \"certificazione\"]",
+        "child_index": 10,
+        "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "page": 3,
+        "parent_group": 1,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.011904761904761904,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "32b2ab3638369cc7835e8c2fc5c0d5c16f14112f",
+      "text": "ne riporterà il punteggio totale ottenuto dal fornitore, composto dal punteggio statico a \ncui vengono sommate le valutazioni dinamiche del periodo in esame. La valutazione complessiva sarà quindi \nsecondo lo schema di cui sotto: \n \nPUNTEGGIO CLASSE \nValutazione \nda 90 a 100 \nA \n BUONO/DA SVILUPPARE (GROWTH) idoneo alle forniture sia  correnti che \na nuove assegnazioni \nda 70 a 90 \nB \nACCETTABILE/MANTENIMENTO LIVELLO CORRENTE (NNB) idoneo alle \nforniture correnti; per l’assegnazione di  nuove forniture è necessario un piano \ndi  Azioni Correttive positivo \nda 60 a 70 \nC \nINSUFFICIENTE/DA MANTENIMENTO LIVELLO CORRENTE (ON HOLD) \nnon idoneo ad assegnazione nuove forniture, potenzialmente da eliminare \nminore di 60 \nD \nNON ADEGUATO/DA ELIMINARE (TBE) \n \n6.3) Azioni e disposizioni conseguenti ",
+      "metadata": {
+        "child_index": 28,
+        "span_start_char": 550,
+        "source": "data\\pdfs\\IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "span_end_char": 1350,
+        "document_type": "istruzione_lavoro",
+        "source_normalized": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori.pdf",
+        "page": 7,
+        "title": "IL-08_06_Rev02_Qualificazione e Valutazione dei fornitori",
+        "doc_id": "5427271e04a1a4ab",
+        "keywords": "[\"valutazione\", \"punteggio\"]",
+        "parent_group": 4,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 0.05137069150805473,
+      "_gate_raw": 0.05137069150805473,
+      "_gate_score": 0.0508833848647148
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_191758_840856",
+    "question_id": "IL-08_06_vendor"
+  }
+}

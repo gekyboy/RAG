@@ -1,0 +1,363 @@
+{
+  "question": "Come si dimensionano fori/asole nel file di taglio quando il disegno non riporta tolleranze?",
+  "answer": "Secondo gli instruzioni di lavorazione del file di taglio (Contesto 3 - IL-08_17_Rev01_Creazione file di taglio.pdf, pagina 3), quando il disegno non riporta tolleranze, i fori e asole devono essere incrementati di +0,1 mm rispetto al valore nominale indicato in tavola.\n\nIn particolare, il documento specifica: \"Se la dimensione del foro o dello scasso/asola non dovesse avere alcuna tolleranza indicata a disegno, gli stessi saranno incrementati di 0,1mm rispetto al valore nominale indicato in tavola.\" (Contesto 3 - IL-08_17_Rev01_Creazione file di taglio.pdf, pagina 3).",
+  "contexts": [
+    {
+      "id": "233becb04d36a3b7fb63725aa1b8551dccd5d99a",
+      "text": "ture. \n▪ adeguamento del 3D cliente, usando software VGP3D, inserendo raggi di curvatura che realizzeremo. \n \n4) MODALITÀ OPERATIVE \nDi seguito la sequenza delle attività operative da seguire per la realizzazione di componenti realizzati mediante \nlavorazione del tubo: \n \n▪ Acquisire i file inviati dal cliente o richiederli in uno dei seguenti formati: \n▪ Paradolid.x_t – Acis.sat – Step.step – Iges.igs \n▪ Definire a 3D le tolleranze per fori e le asole così come da parametri OVV, +0.1 al netto della tolleranza \nmassima indicata in fase di progettazione, facendo attenzione che se il foro/asola si trova in un tratto \npiegato il programma ARTUBE non lo riconosce e non lo riporta in fase di sviluppo. \n▪ Immettere \nin \nrete \nil \nfile \nche \nla \nlasertube \ndovra \nleggere \nnella \nseguente \ndirectory: \n\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE \n▪ Mettere in tavola e fare i disegni dei tubi, se non resi disponibili dal cliente. \nSe il raggio medio a disegno non coincide con il raggio medio imposto dall’utensile si dovrà utilizzare il \nraggio medio dell’utensile prossimo a quello di progettazione, aggiungendo a disegno la nota di modifica \ndello stesso.  \n▪ Quote p",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_18_Rev01_Realizzazione tubi.pdf",
+        "title": "IL-08_18_Rev01_Realizzazione tubi",
+        "page": 2,
+        "span": {
+          "start_char": 1064,
+          "end_char": 2264
+        },
+        "doc_id": "10eeace50fe82cf4",
+        "parent_group": 0,
+        "child_index": 2,
+        "source_normalized": "IL_08_18_Rev01_Realizzazione tubi.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_18_Rev01_Realizzazione tubi.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-18",
+            "normalized_doc_id": "IL_08_18",
+            "revision": "01",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": null,
+            "date": null,
+            "text_doc_type": null,
+            "file_path": "data\\pdfs\\IL-08_18_Rev01_Realizzazione tubi.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [],
+            "valori_numerici": [],
+            "classi_importanza": []
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_18_Rev01_Realizzazione tubi.pdf",
+            "filename": "IL-08_18_Rev01_Realizzazione tubi.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "18",
+            "revision": "01",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-18"
+            ],
+            "referenced_by": [
+              "IL-08-18"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": []
+          }
+        }
+      },
+      "score": 7.735561362046688
+    },
+    {
+      "id": "c8c050e719615d391dd4cbd8d4c0030db8946fab",
+      "text": "Istruzione Di Lavoro \nIL-08_17 \nTitolo procedura: \nCreazione file di taglio per macchine laser \nRevisione \nData emiss: \n01 \n06/04/21 \n \n \n8/16 \n \n \n \nA seconda che ci si trovi a dover generare un file da una figura piana oppure piegata si procederà come da \nprocedura sotto riportata. \n    \n5.2 Creazione file di taglio figura piana \nDi seguito la sequenza delle attività operative da seguire per la realizzazione \n1 Inserire il materiale (per assegnazione materiale verificare Disegno e Distinta Sme Up)  \n2 Modificare fori, asole e raccordare spigoli vivi vedere paragrafo 4 (Criteri Generali)  \n3 Utilizzare il comando dxf selezionando il piano e successivamente l’indicazione “facce” \n \n \n \n \n4 Seleziono la faccia \n5 File=>Salva con Nome=> Formato DXF \n \n \n1\n2\n3\n5\n4",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "title": "IL-08_17_Rev01_Creazione file di taglio",
+        "page": 8,
+        "span": {
+          "start_char": 0,
+          "end_char": 771
+        },
+        "doc_id": "1546f69e6ab4ba69",
+        "parent_group": 3,
+        "child_index": 10,
+        "source_normalized": "IL_08_17_Rev01_Creazione file di taglio.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-17",
+            "normalized_doc_id": "IL_08_17",
+            "revision": "01",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": "Creazione file di taglio per macchine laser",
+            "date": null,
+            "text_doc_type": "Istruzione Di Lavoro",
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "IL-08_17"
+            ],
+            "valori_numerici": [
+              "16 \n \n \n \nA"
+            ],
+            "classi_importanza": []
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "17",
+            "revision": "01",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-17"
+            ],
+            "referenced_by": [
+              "IL-08-17"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "istruzione",
+              "taglio",
+              "procedura"
+            ]
+          }
+        }
+      },
+      "score": 7.370074160806358
+    },
+    {
+      "id": "18ca59a98714308c6fe95afa9939743f0f0bc56f",
+      "text": "Istruzione Di Lavoro \nIL-08_17 \nTitolo procedura: \nCreazione file di taglio per macchine laser \nRevisione \nData emiss: \n01 \n06/04/21 \n \n \n3/16 \n \nI fori o asole devono essere creati applicando il criterio della massima tolleranza indicata sui disegni \ncostruttivi o del cliente.  \nSe la dimensione del foro o dello scasso/asola non dovesse avere alcuna tolleranza indicata a disegno, \ngli stessi saranno incrementati di 0,1mm rispetto al valore nominale indicato in tavola. \n \n \n \n \nIl foro Ø8 0/+0.3 sul DXF sarà Ø8.3 (valore max della tolleranza riportata a disegno) \n \n \n \nIl foro Ø8.5 sul DXF sarà da Ø8.6 (nessuna nota a disegno) \n \n \n• \nFori per accoppiamenti con elementi normalizzati  \nPer dimensionare i fori dove saranno montati elementi normalizzati (viti, dadi, rivetti etc.), andare sul file \nCOSTI, qui a seconda della tipologia di normalizzato che andremo ad utilizzare si troverà una leggenda \nche specifica la dimensione, con relativa tolleranza del foro da realizzare.  \nAltre indicazioni è possibile trovarle verificando con datasheet specifico del prodotto \n \n \n• \nFori per accoppiamenti con albero/mozzo:",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "title": "IL-08_17_Rev01_Creazione file di taglio",
+        "page": 3,
+        "span": {
+          "start_char": 0,
+          "end_char": 1125
+        },
+        "doc_id": "1546f69e6ab4ba69",
+        "parent_group": 1,
+        "child_index": 3,
+        "source_normalized": "IL_08_17_Rev01_Creazione file di taglio.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-17",
+            "normalized_doc_id": "IL_08_17",
+            "revision": "01",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": "Creazione file di taglio per macchine laser",
+            "date": null,
+            "text_doc_type": "Istruzione Di Lavoro",
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "IL-08_17"
+            ],
+            "valori_numerici": [
+              "Ø8.3",
+              "Ø8.6",
+              "0,1mm",
+              "Ø8 0/+0.3"
+            ],
+            "classi_importanza": []
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "17",
+            "revision": "01",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-17"
+            ],
+            "referenced_by": [
+              "IL-08-17"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "istruzione",
+              "taglio",
+              "procedura"
+            ]
+          }
+        }
+      },
+      "score": 7.043679367846337
+    },
+    {
+      "id": "b98b44cb17093c6d6a69a847b7ec84a587013f84",
+      "text": "Istruzione Di Lavoro \nIL-08_17 \nTitolo procedura: \nCreazione file di taglio per macchine laser \nRevisione \nData emiss: \n01 \n06/04/21 \n \n \n10/16 \n \n \n \n \n5.3 Creazione file di taglio Figura Piegata \nDi seguito la sequenza delle attività operative da seguire per la realizzazione \n1 Inserire il materiale (per assegnazione materiale verificare Disegno e Distinta Sme Up)  \n2 Modificare fori, asole e raccordare spigoli vivi vedere paragrafo 4 (Criteri Generali)  \n3 Trasformare in lamiera (Serve per poter distendere tutte le pieghe del pezzo e poter realizzare il \nfile di taglio) \n \n \n \n \n4 Per inserire la funsione lamiera è importante essere a conoscenza del raggio interno della piega \ne dello spessore \n \n \n7 \n1\n2\n3",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "title": "IL-08_17_Rev01_Creazione file di taglio",
+        "page": 10,
+        "span": {
+          "start_char": 0,
+          "end_char": 719
+        },
+        "doc_id": "1546f69e6ab4ba69",
+        "parent_group": 3,
+        "child_index": 12,
+        "source_normalized": "IL_08_17_Rev01_Creazione file di taglio.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-17",
+            "normalized_doc_id": "IL_08_17",
+            "revision": "01",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": "Creazione file di taglio per macchine laser",
+            "date": null,
+            "text_doc_type": "Istruzione Di Lavoro",
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [
+              "IL-08_17"
+            ],
+            "valori_numerici": [],
+            "classi_importanza": []
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "17",
+            "revision": "01",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-17"
+            ],
+            "referenced_by": [
+              "IL-08-17"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "piega",
+              "taglio",
+              "istruzione",
+              "procedura"
+            ]
+          }
+        }
+      },
+      "score": 6.782497181894672
+    },
+    {
+      "id": "3ce325f4bd901a5793561da3c09e83346e51a363",
+      "text": "ffidare il taglio e rilasciare il dxf ad ultima revisione; \n• \nmonitorare le tempistiche di consegna \n \n4) CRITERI GENERALI \nDi seguito vengono riportati i criteri generali da seguire per poter realizzare dei file di taglio per macchine laser \ndon gli accorgimenti necessari per evitare l’insorgere di problematiche durante le fasi successive del processo: \n \n• \nSpigoli vivi \nAl fine d’ottimizzare i parametri di taglio ed ovviare all’insorgere di bave, sugli spigoli vivi devono essere \nintrodotti dei raggi di raccordo in particolare nei casi in cui le lamiere da lavorare abbiano spessori \nmaggiori a 8 mm. \nSe la procedura non dovesse essere fattibile a 3D, il file di taglio dovrebbe essere aperto e verificato per \nl’aggiunta.  \n \nN:B: le tab/slot non sono da contemplare per questa ottimizzazione \n \n \n• \nFori e scassi/asole",
+      "metadata": {
+        "source": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+        "title": "IL-08_17_Rev01_Creazione file di taglio",
+        "page": 2,
+        "span": {
+          "start_char": 1064,
+          "end_char": 1896
+        },
+        "doc_id": "1546f69e6ab4ba69",
+        "parent_group": 0,
+        "child_index": 2,
+        "source_normalized": "IL_08_17_Rev01_Creazione file di taglio.pdf",
+        "enhanced": {
+          "structural": {
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "directory": "data\\pdfs",
+            "chapter": null,
+            "doc_type_code": "IL",
+            "doc_type": "Istruzione Lavoro",
+            "doc_id": "IL-08-17",
+            "normalized_doc_id": "IL_08_17",
+            "revision": "01",
+            "extension": ".pdf",
+            "content_type": "application/pdf",
+            "title": null,
+            "date": null,
+            "text_doc_type": null,
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf"
+          },
+          "entities": {
+            "norme_tecniche": [],
+            "codici_prodotto": [],
+            "codici_documento": [],
+            "valori_numerici": [
+              "8 mm"
+            ],
+            "classi_importanza": []
+          },
+          "graph": {
+            "file_path": "data\\pdfs\\IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "filename": "IL-08_17_Rev01_Creazione file di taglio.pdf",
+            "type": "IL",
+            "chapter": "08",
+            "number": "17",
+            "revision": "01",
+            "type_name": "Istruzione Lavoro",
+            "references_to": [
+              "IL-08-17"
+            ],
+            "referenced_by": [
+              "IL-08-17"
+            ]
+          },
+          "domain": {
+            "category": "Istruzione Lavoro",
+            "subcategory": null,
+            "keywords": [
+              "taglio",
+              "procedura"
+            ]
+          }
+        }
+      },
+      "score": 5.911856739034835
+    }
+  ],
+  "metadata": {
+    "question_id": "q_20250928155049",
+    "must_include": [
+      "+0,1 mm"
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "missing_terms": []
+  },
+  "timestamp": "2025-09-28T15:50:49.318001"
+}

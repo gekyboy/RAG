@@ -1,0 +1,16 @@
+---
+alwaysApply: true
+---
+# Workflow di Processo RAG
+
+Il progetto utilizza un **unico file batch** (`avvia.bat`) nella directory principale `D:\OVV_RAG\rag` che esegue in sequenza tutte le fasi del processo RAG:
+
+1. **Ingestione**: Estrazione del testo dai file PDF nella cartella "procedure sistema"
+2. **Chunking**: Suddivisione dei documenti in chunk con approccio ibrido
+3. **Arricchimento**: Named Entity Recognition e metadati strutturali
+4. **Grafo di conoscenza**: Costruzione delle relazioni gerarchiche tra documenti (PS -> IL -> MR -> WO)
+5. **Vettorializzazione**: Calcolo degli embedding con normalizzazione
+6. **Indicizzazione**: Popolamento del vector store con parametri ottimizzati
+7. **Validazione**: Verifica dei risultati tramite suite di test
+
+Il file `avvia.bat` sostituisce tutti gli script batch precedenti e rappresenta l'unico punto di ingresso per l'esecuzione del workflow completo.

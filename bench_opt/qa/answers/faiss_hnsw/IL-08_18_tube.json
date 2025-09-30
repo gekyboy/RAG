@@ -1,0 +1,67 @@
+{
+  "query": "Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?",
+  "backend": "faiss_hnsw",
+  "must_include": [
+    "VGP3D",
+    "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+  ],
+  "must_include_hit": {
+    "VGP3D": false,
+    "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE": false
+  },
+  "all_terms_present": false,
+  "citations": [
+    {
+      "file": "IL-08_21_Controllo_visivo_delle_saldature.pdf",
+      "pages": "5"
+    }
+  ],
+  "answer": "Risposta di test per: Quale software è citato per adeguare i raggi a 3D dei tubi e dove si salvano i file per la lasertube?\n\nBasata su contesto fornito.\n\n(IL-08_21_Controllo_visivo_delle_saldature.pdf, p. 5)",
+  "contexts": [
+    {
+      "text": " fase di progettazione, facendo attenzione che se il foro/asola si trova in un tratto \npiegato il programma ARTUBE non lo riconosce e non lo riporta in fase di sviluppo. \n▪ Immettere \nin \nrete \nil \nfile \nche \nla \nlasertube \ndovra \nleggere \nnella \nseguente \ndirectory: \n\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE \n▪ Mettere in tavola e fare i disegni dei tubi, se non resi disponibili dal cliente. \nSe il raggio medio a disegno non coincide con il raggio medio imposto dall’utensile si dovrà utilizzare il \nraggio medio dell’utensile prossimo a quello di progettazione, aggiungendo a disegno la nota di modifica \ndello stesso.  \n▪ Quote per il Controllo del particolare curvato \n▪ Eventuali tolleranze richiamate a disegno oppure necessarie per la realizzazione dei particolari \n▪ Matrici per piegatubi ad oggi a disposizione in produzione sono riportate al prospetto allegato:",
+      "metadata": {
+        "doc_id": "92611bf114cc155b36a88ebf1a465f6009a8c459_smart_0_88d18e0a",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.6505617499351501
+    },
+    {
+      "text": "r migliorare il prodotto, inserirle per averle sul dxf finale \n▪ \nCreare file .dxf per le Macchine Taglio Laser \nSalvare il file .dxf come 'cod, OVV_SpX_Materiale' nella cartella Teorici \n▪ \nCreare file .x_t per la Macchina Lasertube \nSalvare il file .x_t con il codice OVV nella cartella Cad Cam \n▪ \nCreare file .stp per la Macchina Piega Tubi \nSalvare il file .stp con il codice OVV nella cartella Cad Cam \n▪ \nCreare file .igs per le macchine Piegatrici solo su richiesta reparto \nSalvare il file .igs con il codice OVV nella cartella Cad Cam",
+      "metadata": {
+        "doc_id": "14e451d1f833be68b43bb2151da3675efe923ec5_smart_0_e5890127",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.5916301608085632
+    },
+    {
+      "text": "Cliente \n▪ individuare, con il supporto degli enti Qualità e Produzione, i parametri di processo da tenere sotto controllo \nper evitare derive di processo \n▪ gestire ed aggiornare il Piano di manutenzione ordinaria, a seguito dell’inserimento delle nuove \nattrezzature. \n▪ adeguamento del 3D cliente, usando software VGP3D, inserendo raggi di curvatura che realizzeremo. \n \n4) MODALITÀ OPERATIVE \nDi seguito la sequenza delle attività operative da seguire per la realizzazione di componenti realizzati mediante \nlavorazione del tubo: \n \n▪ Acquisire i file inviati dal cliente o richiederli in uno dei seguenti formati: \n▪ Paradolid.x_t – Acis.sat – Step.step – Iges.igs \n▪ Definire a 3D le tolleranze per fori e le asole così come da parametri OVV, +0.1 al netto della tolleranza \nmassima indicata in fase di progettazione, facendo attenzione che se il foro/asola si trova in un tratto \npiegato il programma ARTUBE non lo riconosce e non lo riporta in fase di sviluppo. \n▪ Immettere \nin \nrete \nil \nfi",
+      "metadata": {
+        "doc_id": "72d0301f07a4544013d7b30b1fd45a26d9d92312_smart_0_9f25bba2",
+        "source": "",
+        "title": "",
+        "page": 0,
+        "section": ""
+      },
+      "score": 0.5590243935585022
+    }
+  ],
+  "sources": [
+    "(, p. 0)"
+  ],
+  "t_dense_ms": 0.18429999909130856,
+  "t_rerank_ms": 349.06109999428736,
+  "t_generate_ms": 0.012399999832268804,
+  "t_total_ms": 444.64329999755137,
+  "missing_terms": [
+    "VGP3D",
+    "\\\\srvfile\\OVV_DATA\\TECHNICAL_DATA\\CAD_CAM\\3D LASER TUBE\\3D LASER TUBE"
+  ],
+  "test_id": "IL-08_18_tube"
+}

@@ -1,0 +1,148 @@
+{
+  "timestamp": "2025-09-27T19:20:24.056198",
+  "question": "Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?",
+  "answer": "Ciao! Sono qui per aiutarti.\n\nLa domanda è: \"Quali classi di importanza usa OVV per le caratteristiche di prodotto e come compaiono in disegno/Control Plan?\"\n\nDalle informazioni fornite, sembra che OVV utilizzi due classi di importanza per le caratteristiche di prodotto:\n\n1. **Importante**: indicata con un segno \"+\" (punto 2 del documento IL-08_03_Rev05_Classificazione caratteristiche prodotto, p.5)\n2. **Secondaria**: indicata con un segno \"/\" (punto 2 del documento IL-08_03_Rev05_Classificazione caratteristiche prodotto, p.5)\n\nQueste classi di importanza sono utilizzate per definire i criteri standard per l'attribuzione della classificazione alle caratteristiche di prodotto identificate come significative da OVV.\n\nLe caratteristiche di prodotto vengono classificate in disegno/Control Plan secondo le seguenti regole:\n\n* Le caratteristiche importanti sono indicate con un segno \"+\" (punto 2 del documento IL-08_03_Rev05_Classificazione caratteristiche prodotto, p.5)\n* Le caratteristiche secondarie sono indicate con un segno \"/\" (punto 2 del documento IL-08_03_Rev05_Classificazione caratteristiche prodotto, p.5)\n\nFonti:\n\n* IL-08_03_Rev05_Classificazione caratteristiche prodotto, p.5\n* IL-08_03_Rev05_Classificazione caratteristiche prodotto, p.6\n\nSpero che questo ti sia stato utile! Se hai altre domande, non esitare a chiedere.",
+  "profile": "",
+  "contexts": [
+    {
+      "id": "a2ee7a96753b8408d567c81d0fc864140f1d81e0",
+      "text": "ollo da assegnare, per quanto riguarda le verifiche “dimensionali”, \nalle classi d’importanza e ad alle tipologie di prodotto realizzate dalle OVV:",
+      "metadata": {
+        "doc_id": "184f1984992603d3",
+        "source_normalized": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "page": 6,
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "document_type": "istruzione_lavoro",
+        "child_index": 23,
+        "parent_group": 3,
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "span_start_char": 1100,
+        "span_end_char": 1247,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012345679012345678,
+      "score_rerank": 0.562023937702179,
+      "_gate_raw": 0.562023937702179,
+      "_gate_score": 0.5617908084075414
+    },
+    {
+      "id": "07fe2423dcce0570e101558867de802aed2854f8",
+      "text": "Istruzione Di Lavoro \n \nIL-08_03 \nTitolo procedura: \nClassificazione delle caratteristiche di prodotto \nRevisione \nData emiss: \n05 \n30/09/24 \n \n \n5/8 \n \nImportante \nIndicazione secondo \nprocedure \ncliente/normativa \nTolleranze, \nquote riquadrate \necc. \n+ \n/ \nSecondaria \nIndicazione secondo \nprocedure \ncliente/normativa \n/ \n- \n/ \n \nAl fine di definire criteri standard per l’attribuzione della classificazione alle caratteristiche di prodotto identificate \ncome significative da OVV, si rilasciano i seguenti esempi a mezzo di un quadro che costituisce un riferimento ma \nnon riveste carattere esaustivo: \n \nCLASSE DI \nIMPORTANZA \nMaterie prime \nSemilavorati \nComponenti \nProdotto finito \nLamierati in genere \nParticolari stampati, \ntranciati, piegati, \nsaldati, verniciati, \ncon prot. superf. \nProd",
+      "metadata": {
+        "document_type": "istruzione_lavoro",
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "span_start_char": 0,
+        "child_index": 16,
+        "span_end_char": 800,
+        "keywords": "[\"procedura\", \"norma\", \"standard\"]",
+        "source_normalized": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "page": 5,
+        "parent_group": 2,
+        "doc_id": "184f1984992603d3",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.011627906976744186,
+      "score_rerank": 1.0,
+      "_gate_raw": 1.0,
+      "_gate_score": 1.0
+    },
+    {
+      "id": "4f519e013e2982a2530dd57505f13651187b18ef",
+      "text": "vvede ad individuare le caratteristiche di prodotto “significative” ed a classificarle \nall’interno della documentazione (disegni).  \nSi precisa che tale analisi, condotta internamente, non si sovrappone alla classificazione delle caratteristiche \ncomunque già identificate dal Cliente sui disegni rilasciati ad OVV e/o all’applicazione delle normative \ninternazionali. \nDurante tale analisi a ciascuna caratteristica prevista per il prodotto viene attribuita una “Classe di \nimportanza”, determinata (con priorità decrescenti) come segue: \n• \nlo scostamento dalle prescrizioni specifiche oltre a compromettere l’efficienza e/o l’utilizzazione del \nprodotto (sicurezza e/o conformità alle legislazioni, funzionamento, prestazioni, affidabilità, costi \nindotti, immagine etc.) richiede che la caratter",
+      "metadata": {
+        "span_end_char": 1900,
+        "title": "IL-08_03_Rev05_Classificazione caratteristiche prodotto",
+        "doc_id": "184f1984992603d3",
+        "source_normalized": "IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "document_type": "istruzione_lavoro",
+        "keywords": "[\"norma\", \"analisi\", \"conformit\\u00e0\"]",
+        "page": 3,
+        "parent_group": 1,
+        "child_index": 9,
+        "source": "data\\pdfs\\IL-08_03_Rev05_Classificazione caratteristiche prodotto.pdf",
+        "span_start_char": 1100,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.012195121951219513,
+      "score_rerank": 0.5063184499740601,
+      "_gate_raw": 0.5063184499740601,
+      "_gate_score": 0.5060556693304575
+    },
+    {
+      "id": "ab31740276c32e5457f67b1627249eadb49c0474",
+      "text": "-08_03 \nClassificazione caratteristiche prodotto",
+      "metadata": {
+        "child_index": 36,
+        "span_end_char": 2798,
+        "source": "data\\pdfs\\PS-08_03_Rev03_Processo di industrializzazione del prodotto.pdf",
+        "parent_group": 5,
+        "span_start_char": 2750,
+        "title": "PS-08_03_Rev03_Processo di industrializzazione del prodotto",
+        "source_normalized": "PS-08_03_Rev03_Processo di industrializzazione del prodotto.pdf",
+        "page": 7,
+        "doc_id": "bb81152ec08bd2c5",
+        "document_type": "procedura_sistema",
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.011363636363636364,
+      "score_rerank": 0.11611223220825195,
+      "_gate_raw": 0.11611223220825195,
+      "_gate_score": 0.11564174957328101
+    },
+    {
+      "id": "134d2e7fdcc24a0d40fab6ce18db76534ed25c08",
+      "text": "uare le misure e le prove da effettuare sui prodotti e per   ognuna \ndi  esse determinare il grado  di accettabilità. La scelta dello strumento da utilizzare è in funzione della \ncaratteristica da sottoporre a controllo. In modo specifico, la precisione dello strumento deve essere da \n5 a 10 volte più piccola della tolleranza della caratteristica sottoposta a controllo. \nTutti gli strumenti presenti in OVV vengono registrati sul sistema informatico che riporta i dati sotto \nindicati: \n▪ tipo di taratura (interna/esterna/non soggetto a taratura); \n▪ numero di matricola (codice identificativo); \n▪ categoria (primario/secondario); \n▪ campo di misura; \n▪ valore incertezza di misura \n▪ denominazione; \n▪ responsabile e/o area produttiva in cui è allocato. \n▪ costruttore; \n▪ data d'acquisto; \n▪ d",
+      "metadata": {
+        "source_normalized": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+        "keywords": "[\"controllo\", \"tolleranza\", \"misura\", \"valore\", \"codice\"]",
+        "title": "PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova",
+        "parent_group": 1,
+        "child_index": 9,
+        "span_start_char": 550,
+        "source": "data\\pdfs\\PS-07_02_Rev02_Gestione delle apparecchiature di misura e prova.pdf",
+        "page": 3,
+        "doc_id": "dd2afab179511147",
+        "document_type": "procedura_sistema",
+        "span_end_char": 1350,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.010638297872340425,
+      "score_rerank": 0.06485733389854431,
+      "_gate_raw": 0.06485733389854431,
+      "_gate_score": 0.06435956890885523
+    },
+    {
+      "id": "fbe5326fffd5d1d002809c2cb934e4317a237ae3",
+      "text": " se le attività svolte sono in accordo con le prescrizioni generali dei sistemi di gestione e con le \nprocedure specificate; \n▪ \nVerificare che le prescrizioni generali e le procedure di riferimento risultino idonee ed adeguate al \nconseguimento degli obiettivi pianificati; \n▪ \nEvidenziare la necessità d’ intraprendere eventuali Azioni Correttive e di miglioramento. \n▪ \nRiesaminare periodicamente i Sistemi di Gestione al fine di verificare che sia conforme alla norma di \nriferimento e alle norme interne e che l’attuazione di quanto disposto sia efficiente oltre che efficace; \nI termini “Verifica Ispettiva” e “Audit” sono usati correntemente presso OVV come sinonimi per denominare \nl’attività descritta nella presente procedura. \nSono utilizzate inoltre le seguenti abbreviazioni: \nVII = Veri",
+      "metadata": {
+        "keywords": "[\"procedura\", \"norma\"]",
+        "title": "PS-09_02_Rev02_Verifiche ispettive interne",
+        "doc_id": "b831ab1de7a1b13b",
+        "parent_group": 0,
+        "span_start_char": 550,
+        "page": 2,
+        "child_index": 3,
+        "document_type": "procedura_sistema",
+        "source": "data\\pdfs\\PS-09_02_Rev02_Verifiche ispettive interne.pdf",
+        "source_normalized": "PS-09_02_Rev02_Verifiche ispettive interne.pdf",
+        "span_end_char": 1350,
+        "is_parent": true,
+        "child_count": 0
+      },
+      "score": 0.010416666666666666,
+      "score_rerank": 0.07012294232845306,
+      "_gate_raw": 0.07012294232845306,
+      "_gate_score": 0.06962798015765016
+    }
+  ],
+  "metadata": {
+    "session_id": "direct_qa_20250927_192024_056198",
+    "question_id": "IL-08_03_classes"
+  }
+}

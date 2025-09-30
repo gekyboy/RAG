@@ -12,7 +12,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8000/api"
 
 export default function Page() {
   const [input, setInput] = useState("");
-  const [profile, setProfile] = useState<Profile>("QUALITY");
+  const [profile, setProfile] = useState<Profile>("HIGH");
   const [scenario, setScenario] = useState<Scenario>("ok"); // mock-only
   const [settingsOpen, setSettingsOpen] = useState(false);
 

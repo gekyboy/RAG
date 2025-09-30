@@ -1,0 +1,5 @@
+backend,dense_ms,rerank_ms,total_ms
+chroma,1.54,0.03,1.57
+faiss_flat,0.24,0.04,0.28
+faiss_hnsw,0.17,0.03,0.20
+qdrant,11.39,0.04,11.43

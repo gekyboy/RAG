@@ -1,2 +1,0 @@
-backend,status,vec_dim,n_vectors,t_upsert_s,size_disk_mb,t_query_s
-chroma,OK,1024,712,0.7104766000047675,51.68783950805664,0.0356577999991714

@@ -1,0 +1,17 @@
+{
+  "wip_files": [],
+  "last_updated": "2025-09-30T00:00:00Z",
+  "auto_sync": true,
+  "sync_source": "docs/governance/AGENT_WORKSPACE.yaml",
+  "note": "This file is auto-updated from AGENT_WORKSPACE.yaml file_locks. Files listed here are excluded from QA scans to avoid false positives during active development.",
+  "examples": [
+    {
+      "path": "rag/core/config.py",
+      "agent": "rag-backend-agent",
+      "ticket": "2025-09-30-BACKEND-001-HIGH",
+      "started": "2025-09-30T14:00:00Z",
+      "expected_completion": "2025-09-30T18:00:00Z",
+      "reason": "Adding new configuration fields"
+    }
+  ]
+}

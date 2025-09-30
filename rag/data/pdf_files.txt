@@ -1,5 +1,0 @@
-procedure sistema\Cap. 4\MR-04_01_Politiche di gestione_Rev04.pdf
-procedure sistema\Cap. 6\Istruzioni lavoro_06\IL-06_01_Rev02_Gestione dei rifiuti.pdf
-procedure sistema\Cap. 6\Istruzioni lavoro_06\IL-06_02_Rev04_ALLEGATO A_Riepilogo emissioni.pdf
-procedure sistema\Cap. 6\Istruzioni lavoro_06\IL-06_02_Rev04_Gestione delle emissioni.pdf
-procedure sistema\Cap. 6\Istruzioni lavoro_06\IL-06_03_Rev02_Gestione infortunio.pdf

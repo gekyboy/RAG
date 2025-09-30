@@ -1,5 +1,0 @@
-{"event":"sources","data":{"sources":[{"id":"E1","score":0.5,"text":"Placeholder source before error","metadata":{"title":"Placeholder","page":1}}]},"delay_ms":400}
-{"event":"token","data":{"text":"Inizio "},"delay_ms":100}
-{"event":"token","data":{"text":"risposta... "},"delay_ms":120}
-{"event":"error","data":{"message":"Errore controllato di test (mock)."},"delay_ms":200}
-{"event":"done","data":{"ok":false},"delay_ms":0}

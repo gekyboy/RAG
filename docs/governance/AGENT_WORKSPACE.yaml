@@ -1,0 +1,128 @@
+# Agent Workspace Coordination
+# Updated: 2025-09-30
+# Version: 1.0
+
+agents:
+  rag-backend-agent:
+    status: IDLE
+    workspace:
+      - rag/core/
+      - rag/pipeline/
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "Core modules and pipeline orchestration"
+
+  rag-enrichment-agent:
+    status: IDLE
+    workspace:
+      - rag/enrichment/
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "NER, graph building, metadata enhancement"
+
+  rag-retrieval-agent:
+    status: IDLE
+    workspace:
+      - rag/retrieval/
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "Retrieval optimization and hybrid search"
+
+  rag-generation-agent:
+    status: IDLE
+    workspace:
+      - rag/generation/
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "Prompt engineering and LLM generation"
+
+  rag-qa-agent:
+    status: IDLE
+    workspace:
+      - tests/
+      - benchmark/
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "Testing, validation, continuous monitoring"
+
+  verification-agent:
+    status: IDLE
+    workspace:
+      - "*"  # Can access all paths for verification
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "Final quality gatekeeper with veto power"
+
+  rag-devops-agent:
+    status: IDLE
+    workspace:
+      - scripts/
+      - configs/
+      - docs/
+    working_on: []
+    file_locks: []
+    last_activity: null
+    last_completed: null
+    current_ticket: null
+    notes: "Environment setup, Ollama management, deployment"
+
+# File Lock Mechanism
+# Agents should lock files they are actively editing to prevent conflicts
+file_locks:
+  # Example:
+  # - file: "rag/core/config.py"
+  #   locked_by: "rag-backend-agent"
+  #   since: "2025-09-30T14:30:00Z"
+  #   reason: "Updating Pydantic models"
+
+# Handoff Notes
+# Agents leave notes for others when work depends on their completion
+handoff_notes:
+  # Example:
+  # - from: "rag-backend-agent"
+  #   to: "rag-retrieval-agent"
+  #   message: "Updated BaseRetriever interface, please update implementations"
+  #   date: "2025-09-30T14:30:00Z"
+  #   urgent: false
+
+# Coordination Rules
+coordination_rules:
+  - "Always check AGENT_WORKSPACE.yaml before starting work"
+  - "Lock files you are editing by adding to file_locks"
+  - "Update status to ACTIVE when working, IDLE when done"
+  - "Clear file_locks when work is complete"
+  - "Leave handoff_notes for dependent work"
+  - "Maximum 3 concurrent tickets per agent"
+  - "Update last_activity on every change"
+
+# Status Values
+status_values:
+  - IDLE: "Agent not currently working on anything"
+  - ACTIVE: "Agent actively working on ticket"
+  - BLOCKED: "Agent blocked waiting for dependency"
+  - TESTING: "Agent running tests/validation"
+
+# Priority Levels
+priority_levels:
+  - CRITICAL: "System broken, immediate fix required"
+  - HIGH: "Important feature or blocking issue"
+  - MEDIUM: "Normal priority work"
+  - LOW: "Nice to have, non-urgent"

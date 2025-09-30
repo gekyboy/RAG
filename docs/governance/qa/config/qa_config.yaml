@@ -1,0 +1,83 @@
+# QA Agent Configuration
+# Updated: 2025-09-30
+# Version: 1.0
+
+continuous_monitoring:
+  enabled: true
+  interval_minutes: 30
+  report_path: docs/governance/qa/reports/CURRENT_STATUS.md
+  scan_history_path: docs/governance/qa/reports/scans/
+
+wip_filtering:
+  enabled: true
+  config_file: docs/governance/qa/config/wip_files.json
+  auto_update: true  # Update from AGENT_WORKSPACE.yaml
+
+scan_targets:
+  - name: "import_verification"
+    description: "Check all imports resolve"
+    command: "python -m py_compile rag/**/*.py"
+    enabled: true
+
+  - name: "test_collection"
+    description: "Verify pytest can collect tests"
+    command: "pytest --collect-only tests/"
+    enabled: true
+
+  - name: "type_checking"
+    description: "Run mypy type checking"
+    command: "mypy rag/"
+    enabled: true
+
+  - name: "lint_checking"
+    description: "Run flake8 linting"
+    command: "flake8 rag/ tests/"
+    enabled: false  # Can be noisy
+
+  - name: "test_execution"
+    description: "Run full test suite"
+    command: "pytest tests/ -v"
+    enabled: true
+
+  - name: "coverage_check"
+    description: "Calculate test coverage"
+    command: "pytest --cov=rag --cov-report=json tests/"
+    enabled: true
+
+thresholds:
+  test_coverage_minimum: 80
+  test_pass_rate_minimum: 100
+  performance_regression_max: 20  # percentage
+  quality_regression_max: 5       # percentage
+
+alerts:
+  critical:
+    - "Test coverage below 80%"
+    - "Any tests failing"
+    - "Import errors detected"
+    - "Type checking errors"
+
+  high:
+    - "Test coverage dropped >5%"
+    - "Performance regression >10%"
+    - "New TODO/FIXME in core modules"
+
+  medium:
+    - "Test coverage dropped <5%"
+    - "New deprecation warnings"
+    - "Linting issues"
+
+  low:
+    - "Documentation missing"
+    - "Style inconsistencies"
+
+reporting:
+  format: markdown
+  include_trends: true
+  include_wip_section: true
+  include_metrics: true
+  max_issues_per_category: 20
+
+ticket_creation:
+  enabled: false  # Only CTO creates tickets
+  note: "QA-Agent reports issues to CTO via CURRENT_STATUS.md"

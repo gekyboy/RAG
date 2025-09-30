@@ -233,7 +233,7 @@ $RECYCLE.BIN/
 *.db
 *.sqlite
 data/chroma/
-data/corpus.jsonl
+# data/corpus.jsonl
 
 # Modelli ML grandi
 rag_local/models/*/

@@ -13,8 +13,13 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-# Import FastAPI app
-from apps.server.main import app as fastapi_app  # noqa: E402
+# Add rag package to path
+_RAG_PATH = _REPO_ROOT / "rag"
+if str(_RAG_PATH) not in sys.path:
+    sys.path.insert(0, str(_RAG_PATH))
+
+# Import FastAPI app from correct location
+from rag.server.api import app as fastapi_app  # noqa: E402
 
 
 @pytest.fixture(scope="session")

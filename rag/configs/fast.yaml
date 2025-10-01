@@ -1,0 +1,46 @@
+# RAG Clean - Configurazione FAST (velocità > qualità)
+
+ollama:
+  host: http://localhost:11434
+  timeout: 20
+  embedding_model: bge-m3:latest
+  generation_model: llama3:8b
+
+enrichment:
+  ner:
+    use_regex: true
+    use_llm: false  # Disabilita LLM per velocità
+  graph:
+    build_hierarchy: true
+    build_references: false  # Skip riferimenti
+  parallel_workers: 8  # Più worker
+
+retrieval:
+  top_k: 3  # Meno documenti
+
+  weights:
+    tfidf: 0.4
+    bm25: 0.6
+    embedding: 0.0  # Skip embedding per velocità
+
+  use_reranker: false
+
+generation:
+  prompt:
+    template: concise  # Template più corto
+    include_citations: false
+    max_context_length: 2000
+
+  llm:
+    temperature: 0.2
+    max_tokens: 300  # Risposte più corte
+
+  validation:
+    enabled: false  # Skip validazione
+
+vectorstore:
+  type: chroma
+  persist_dir: data/indices/chroma_fast
+  hnsw_m: 16  # Parametri più veloci
+  hnsw_ef_construction: 100
+  hnsw_ef_search: 32

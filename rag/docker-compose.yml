@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # Ollama Service - LLM backend
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - rag-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Optional: GPU support for better performance
+    # Uncomment if NVIDIA GPU is available
+    # runtime: nvidia
+
+  # RAG Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount data directories for persistence
+      - ./data:/app/data
+      - ./configs:/app/configs:ro
+      - ./logs:/app/logs
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_TIMEOUT=30
+      - OLLAMA_MAX_RETRIES=3
+      - DEV_MODE_MOCKS=0
+      - ENABLE_LOCAL_TELEMETRY=1
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+    networks:
+      - rag-network
+
+  # Model Initialization Service (runs once to pull models)
+  model-init:
+    image: ollama/ollama:latest
+    container_name: rag-model-init
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - rag-network
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        echo "Pulling required models..."
+        ollama pull bge-m3:latest
+        ollama pull llama3.1:8b-instruct-q4_k_m
+        echo "Models pulled successfully!"
+    restart: "no"
+
+networks:
+  rag-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
+    driver: local

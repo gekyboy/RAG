@@ -1,231 +1,381 @@
-# RAG Local Monorepo (FastAPI + RAG + Next.js)
+# RAG System - Retrieval-Augmented Generation
 
-Suite locale per Retrieval-Augmented Generation con API FastAPI, pipeline RAG locale e UI Next.js 14.
-Questa revisione introduce una suite di test e benchmark “future‑proof”, runner unificati, strumentazione metrica estesa e changelog machine‑parsable.
+Modern, production-ready RAG (Retrieval-Augmented Generation) system with Clean Architecture, FastAPI backend, and ChatGPT-style UI.
 
-Sicurezza e policy:
-- Server bind su 127.0.0.1
-- CORS ristretto (default http://localhost:3000)
-- Nessuna telemetria remota; telemetria locale opzionale
-- Policy benchmark: non accettare regressioni >20% speed / >5% quality
+## 🎯 Features
 
-## Struttura del progetto
+- ✅ **Clean Architecture** - Modular, maintainable, testable codebase
+- ✅ **KISS Principle** - Simple, explicit design (no magic)
+- ✅ **Hybrid Retrieval** - TF-IDF + BM25 + Embedding with RRF fusion
+- ✅ **Local LLM** - Powered by Ollama (privacy-first, no API costs)
+- ✅ **Modern UI** - ChatGPT-style interface with Next.js 14
+- ✅ **FastAPI Backend** - REST + WebSocket APIs with streaming
+- ✅ **Docker Ready** - One-command deployment with docker-compose
+- ✅ **Cross-Platform** - Works on Windows, Linux, macOS
+
+---
+
+## 📁 Project Structure
 
 ```
-apps/
-  server/                   FastAPI (SSE / uploads / local telemetry)
-  ui/                       Next.js 14 (App Router, TS, Tailwind)
-packages/
-  shared/                   Tipi TS (OpenAPI-generated + SSE helpers)
-benchmark/
-  suite/                    Nuova suite benchmark unificata (runner/metrics/report/cli)
-  results/                  Output JSON e report (benchmark_report.md, *.json)
-  test_data/                Dataset di test (questions JSON)
-  run_all.bat               Runner unificato benchmark (Windows)
-rag_local/
-  rag/                      Pipeline RAG locale (retriever, reranker, generator, …)
-  config.fast.yaml          Profilo FAST (senza reranker)
-  config.quality.yaml       Profilo QUALITY (con/ senza reranker secondo config)
-scripts/
-  run_all_tests.py          Runner unificato test (Python + UI E2E)
-  add_changelog.py          Append a CHANGELOG.md e changes/CHANGELOG.ndjson
-tests/
-  python/                   conftest e fixture
-  server/                   test FastAPI (health/config)
-  rag/                      test pipeline (index/answer/metrics)
-  results/                  Output test (pytest-junit.xml, coverage.xml, e2e/)
+ragprojectovv/
+├── rag/                          # 🎯 Main RAG Package
+│   ├── rag/                     # Core Python package
+│   │   ├── core/               # Config, logger, Ollama client, exceptions
+│   │   ├── retrieval/          # TF-IDF, BM25, Embedding, Hybrid retrievers
+│   │   ├── generation/         # Prompt builder, LLM generator, validator
+│   │   ├── enrichment/         # NER, graph builder, metadata enricher
+│   │   ├── pipeline/           # Enrichment, indexing, query pipelines
+│   │   ├── server/             # FastAPI REST + WebSocket APIs
+│   │   ├── vectorstores/       # Base classes for vector stores
+│   │   └── chat/               # Base classes for chat sessions
+│   │
+│   ├── ui/                      # Next.js 14 ChatGPT-style UI
+│   │   ├── app/                # Next.js App Router
+│   │   ├── components/         # React components
+│   │   └── lib/                # API client, state management
+│   │
+│   ├── scripts/                 # CLI tools
+│   │   ├── interactive_menu.py # Interactive wizard
+│   │   ├── query_rag.py        # Direct query CLI
+│   │   └── enrich_corpus.py    # Corpus enrichment
+│   │
+│   ├── configs/                 # YAML configurations
+│   ├── tests/                   # Test suite
+│   ├── examples/                # Usage examples
+│   ├── Dockerfile               # Backend container
+│   ├── docker-compose.yml       # Multi-service deployment
+│   └── setup.py                 # Package installation
+│
+├── data/                        # Data storage
+│   ├── corpus/                 # Original documents (.jsonl)
+│   ├── enriched/               # Enriched corpus with metadata
+│   └── indices/                # Vector indices
+│
+├── benchmark/                   # Performance benchmarks
+├── tests/                       # Integration tests
+├── docs/                        # Documentation
+│   ├── governance/             # Multi-agent system docs
+│   └── migration/              # Migration guides
+│
+├── .claude/                     # Agent configurations
+├── CLAUDE.md                    # Development guide for Claude Code
+├── MIGRATION.md                 # Migration notes
+└── README.md                    # This file
 ```
 
-Nota: directory/strumenti legacy dei benchmark precedenti sono stati rimossi. Usare esclusivamente la nuova suite in `benchmark/suite` e il runner `benchmark/run_all.bat`.
+---
 
-## Requisiti
+## ⚡ Quick Start
 
-- Windows 11 (testato), oppure macOS/Linux
-- Python 3.11 (consigliato) + pip
-- Node.js ≥ 18 (testato anche con Node 22)
-- pnpm (consigliato) o npm
-- Git
-- Spazio disco per modelli locali in `rag_local/models/` per modalità Real RAG
-- Ollama in esecuzione con i modelli richiesti (es. bge-m3, llama3.1:8b-instruct-q4_k_m)
+### Prerequisites
 
-Per dettagli completi e suggerimenti hardware/porte/ambiente: REQUIREMENTS.md.
+- **Python 3.11+**
+- **Node.js 18+** (for UI)
+- **Ollama** running on `http://localhost:11434`
+- **Docker** (optional, for containerized deployment)
 
-## Setup
+### Required Ollama Models
 
-1) Ambiente Python
-```
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install --upgrade pip
-pip install -r apps\server\requirements.txt
-REM Oppure installa tutto (server+pipeline+test):
-pip install -r requirements-full.txt
+```bash
+ollama pull bge-m3:latest          # Embedding model (1.2 GB)
+ollama pull llama3:8b              # Generation model (4.7 GB)
 ```
 
-2) Ambiente UI (consigliato pnpm)
-```
-pnpm -C apps/ui install
-pnpm -C apps/ui exec playwright install
-```
+### Installation
 
-Se usi npm:
-```
-cd apps/ui
+#### Option 1: Native Installation
+
+```bash
+# 1. Install RAG package
+cd rag
+pip install -e .
+
+# 2. Install UI dependencies (optional)
+cd ui
 npm install
-npx playwright install
+
+# 3. Start backend
+cd ..
+python server_start.py
+
+# 4. Start UI (separate terminal)
+cd ui
+npm run dev
 ```
 
-## Avvio (script pronti)
+**Access**:
+- Backend API: http://localhost:8000/docs
+- UI: http://localhost:3000
 
-- Demo / Mock Mode
-  ```
-  avvia_demo_mode.bat
-  ```
-  Server con `DEV_MODE_MOCKS=1`, uploads placeholder, UI http://localhost:3000.
-  In UI è visibile lo switch scenario SSE (ok/with_sources/controlled_error).
+#### Option 2: Docker Deployment
 
-- Real RAG Mode
-  ```
-  avvia_rag_mode.bat
-  ```
-  Server con `DEV_MODE_MOCKS=0`: usa la pipeline reale in `rag_local/` (config FAST/QUALITY).  
-  Verifica modelli/indici locali (vedi `rag_local/Readme.md`).
+```bash
+cd rag
 
-Porta alternativa UI: usare `-- -p 3001` e aggiornare `CORS_ORIGINS` lato server.
+# Start all services (backend + ollama)
+docker-compose up -d
 
-## Variabili d’ambiente (server)
+# Check status
+docker-compose ps
 
-- HOST (default 127.0.0.1), PORT (default 8000)
-- CORS_ORIGINS (default http://localhost:3000)
-- DEV_MODE_MOCKS=0|1 (fixture SSE)
-- ENABLE_LOCAL_TELEMETRY=0|1 (JSONL in ./logs; off di default)
-- ENABLE_UPLOADS_PLACEHOLDER=0|1
-- PROFILE_SWITCH=0|1, ENABLE_SOURCES_PANEL=0|1, ENABLE_CONV_SIDEBAR=0|1
-- UPLOADS_MAX_FILES, UPLOADS_MAX_PDF_SIZE_MB (MB)
-- STAGING_DIR (default ./staging), LOGS_DIR (default ./logs)
-- DEBUG_SSE_LOG=0|1 (log eventi SSE)
-
-UI:
-- NEXT_PUBLIC_API_BASE (default http://127.0.0.1:8000/api)
-
-## Test unificati
-
-Runner unificato (Windows):
-```
-run_tests.bat
+# View logs
+docker-compose logs -f
 ```
 
-Esempi mirati:
-```
-run_tests.bat --py-only
-run_tests.bat --ui-only --ui-grep "Smoke"
-run_tests.bat --py-path tests\server\test_health.py
-run_tests.bat --ui-spec e2e\smoke.spec.ts
-```
+**Access**:
+- Backend API: http://localhost:8000/docs
+- Ollama: http://localhost:11434
 
-Sotto il cofano:
-- Python (pytest): test unit/integration per server e pipeline RAG; fixture httpx AsyncClient.
-- UI E2E (Playwright): smoke test su Next.js con avvio automatico (webServer).  
-  - Reporter: list + junit + html  
-  - Output E2E: `tests/results/e2e/` (junit.xml, html/, artifacts/)
+---
 
-Output test:
-- Report unico: `tests/results/test_report.md`
-- PyTest: `tests/results/pytest-junit.xml`, `tests/results/coverage.xml`
-- E2E: `tests/results/e2e/…`
+## 🎮 Usage
 
-## Benchmark unificati
+### Interactive Menu (Easiest)
 
-Nuova suite `benchmark/suite` con metriche estese:
-- Speed: avg/median/std/min/max/p95 response time
-- Generation: TTFT (ms), tokens/sec, prompt/completion tokens
-- Reranker: rerank_ms_p95
-- Sistema: CPU%, RAM (MB), GPU% (se `pynvml` disponibile)
-- Quality: lexical score baseline (keyword coverage); estendibile per nDCG/Recall
-
-Runner Windows:
-```
-benchmark\run_all.bat
-```
-Cosa fa:
-1) (Se necessario) Indicizza corpus (profilo FAST); salta se esiste un persist già pronto (es. `data/chroma_new`)
-2) Esegue QUALITY baseline (legacy) e post (current)
-3) (Opzionale info) Esegue qualità FAST legacy/post
-4) Genera report unico con decisioni incorporate
-
-Output benchmark:
-- Directory: `benchmark/results/`
-- File:  
-  - `baseline_quality.json`, `post_quality.json`  
-  - `baseline_fast.json`, `post_fast.json`  
-  - Report unico: `benchmark_report.md`
-
-CLI diretta:
-```
-python -m benchmark.suite.cli speed   --results-dir benchmark\results --profile fast_no_rerank --runs 3
-python -m benchmark.suite.cli quality --results-dir benchmark\results --profile quality_full
-python -m benchmark.suite.cli full    --results-dir benchmark\results --profiles fast_no_rerank quality_full --runs 3
+```bash
+cd rag
+python -m rag.scripts.interactive_menu
 ```
 
-## Strumentazione metrica (pipeline RAG)
+Interactive wizard for:
+- Enriching corpus
+- Building indices
+- Querying RAG system
 
-Abilitata da `cfg.metrics.emit_timings = true`:
-- `rag_local/rag/generator.py`: 
-  - streaming: `ttft_ms`, `tokens_emitted`, `tokens_per_sec`, `prompt_tokens`, `completion_tokens`; durate Ollama convertite in ms se disponibili
-  - non-stream: `tokens_per_sec`, `prompt/completion tokens`, tempi totali
-- `rag_local/rag/pipeline.py`:
-  - `answer()` e `answer_stream()` aggregano `retrieval_ms`, `rerank_ms` e i campi del generatore in `result["timings"]` e `result["counters"]`
+### Direct Query (Programmatic)
 
-Compatibilità: nessuna rottura di firma pubblica, arricchimento condizionale.
-
-## Legacy/Compatibilità
-
-Gli script e le configurazioni benchmark legacy sono stati rimossi perché obsoleti.
-Mantenere solo:
-- `benchmark/suite/*`
-- `benchmark/run_all.bat`
-- `benchmark/results/*`
-- `benchmark/test_data/*`
-
-## Run query (script)
-
-- Posizione: tutti gli script sono in `run_query/`
-- Output: salvati in `run_query/results`
-- Esecuzioni:
-  - `python run_query/run_queries.py`
-  - `python run_query/run_queries_V2.py --config quality.custom --format jsonl`
-  - `python run_query/run_queries_light.py --config fast`
-- Backward compatibility: i file di comodo `run_queries*.py` al root sono wrapper deprecati che delegano a `run_query/*`.
-
-## Changelog machine‑parsable
-
-- File umani: `CHANGELOG.md` (front‑matter YAML + sezioni in ordine decrescente)
-- File per agenti: `changes/CHANGELOG.ndjson` (una riga JSON per entry)
-- Append via script:
-```
-python scripts\add_changelog.py --summary "Runner test/benchmark unificati, output instradati, E2E artifacts, gen_reports" ^
-  --files "scripts/run_all_tests.py,apps/ui/e2e/playwright.config.ts,benchmark/run_all.bat,benchmark/suite/gen_reports.py,benchmark/suite/runner.py,README.md" ^
-  --tags "tests,benchmarks,metrics,docs" ^
-  --components "server,ui,rag,bench"
+```bash
+cd rag
+python -m rag.scripts.query_rag \
+  --corpus ../data/corpus.quality.jsonl \
+  --question "What is the luminosity limit for visual inspection?"
 ```
 
-## Endpoints principali
+### Python API
 
-- GET `/api/health`
-- GET `/api/config`
-- POST `/api/chat/stream` (SSE: events: sources, token, final, error, done)
-- POST `/api/uploads/stage` (PDF-only; ≤25MB/file; ≤10 file)
-- POST `/api/telemetry/local` (se abilitata)
+```python
+from rag.core.config import load_config
+from rag.pipeline import QueryPipeline
 
-## Troubleshooting
+# Load configuration
+config = load_config("configs/default.yaml")
 
-- UI 3000 occupata → usare 3001 e aggiornare `CORS_ORIGINS`.
-- Real RAG non parte → controlla log server: messaggio `Pipeline init failed: ...` e revisione modelli/percorsi.
-- Playwright non trova i browser → `pnpm -C apps/ui exec playwright install` (o `npx playwright install` se usi npm).
-- PyTest non trovato → assicurarsi di essere nella venv `.venv` e che `pytest` sia installato (vedi requirements).
-- Chroma warnings di telemetria (capture() …): innocui; risultati scritti normalmente.
+# Create pipeline
+pipeline = QueryPipeline(config)
 
-## Note
+# Query
+result = pipeline.run("What is machine learning?")
 
-- Target OS: Windows 11 (priorità); runner Python cross‑platform quando possibile.
-- Migliorie future: estendere quality con nDCG/Recall calcolati su giudizi; integrazione CI.
+print(f"Answer: {result['answer']}")
+print(f"Sources: {len(result['contexts'])} documents")
+```
+
+### REST API
+
+```bash
+# Health check
+curl http://localhost:8000/health
+
+# Query RAG
+curl -X POST http://localhost:8000/api/query \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the luminosity limit?", "top_k": 5}'
+```
+
+### WebSocket Streaming
+
+```javascript
+const ws = new WebSocket('ws://localhost:8000/ws/chat');
+
+ws.onopen = () => {
+  ws.send(JSON.stringify({
+    question: "Explain machine learning",
+    corpus_path: "data/corpus.quality.jsonl"
+  }));
+};
+
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log(data);  // Streaming tokens
+};
+```
+
+---
+
+## 🔧 Configuration
+
+### YAML Config Files
+
+**Location**: `rag/configs/`
+
+- **`default.yaml`** - Balanced speed/quality
+- **`fast.yaml`** - Speed-optimized
+- **`quality.yaml`** - Quality-optimized
+
+### Key Settings
+
+```yaml
+ollama:
+  host: http://localhost:11434
+  embedding_model: bge-m3:latest
+  generation_model: llama3:8b
+
+retrieval:
+  top_k: 5
+  weights:
+    tfidf: 0.3      # Lexical
+    bm25: 0.3       # Probabilistic
+    embedding: 0.4  # Semantic
+
+generation:
+  prompt:
+    template: detailed  # concise | detailed | technical
+  llm:
+    temperature: 0.1
+    max_tokens: 500
+```
+
+---
+
+## 🧪 Testing
+
+```bash
+cd rag
+
+# Run all tests
+pytest tests/ -v
+
+# Run with coverage
+pytest tests/ --cov=rag --cov-report=html
+
+# Run specific tests
+pytest tests/unit/test_config.py -v
+```
+
+---
+
+## 📚 Documentation
+
+### For Users:
+- **[QUICKSTART.md](rag/QUICKSTART.md)** - Step-by-step tutorial
+- **[UI README](rag/ui/README.md)** - UI setup and features
+- **[Server README](rag/rag/server/README.md)** - API documentation
+
+### For Developers:
+- **[CLAUDE.md](CLAUDE.md)** - Development guide for Claude Code
+- **[MIGRATION.md](MIGRATION.md)** - Migration notes
+- **[Architecture](docs/architecture.md)** - System design
+
+### For DevOps:
+- **[Docker Deployment](rag/DOCKER_DEPLOYMENT.md)** - Production deployment
+- **[Docker Quickstart](rag/DOCKER_QUICKSTART.md)** - Fast reference
+
+---
+
+## 🏗️ Architecture
+
+```
+┌─────────────┐
+│     UI      │  Next.js 14 (ChatGPT-style)
+└──────┬──────┘
+       │ HTTP/WebSocket
+┌──────▼──────┐
+│  FastAPI    │  REST + WebSocket APIs
+└──────┬──────┘
+       │
+┌──────▼──────┐
+│  Pipeline   │  Query orchestration
+└──────┬──────┘
+       │
+    ┌──┴───┬───────┬──────────┐
+    │      │       │          │
+┌───▼──┐ ┌─▼─┐  ┌──▼───┐  ┌──▼──┐
+│Retri-│ │Gen│  │Enrich│  │Chat │
+│eval  │ │   │  │      │  │     │
+└───┬──┘ └─┬─┘  └──┬───┘  └──┬──┘
+    │      │       │         │
+┌───▼──────▼───────▼─────────▼──┐
+│          Core Layer           │
+│  (Config, Logger, Ollama)     │
+└──────────────┬─────────────────┘
+               │
+        ┌──────▼──────┐
+        │   Ollama    │  Local LLM
+        └─────────────┘
+```
+
+---
+
+## 🚀 Deployment
+
+### Production Checklist
+
+- [ ] Ollama models downloaded
+- [ ] Corpus indexed
+- [ ] Environment variables configured
+- [ ] CORS settings updated
+- [ ] Logs directory exists
+- [ ] Health checks passing
+
+### Environment Variables
+
+**Backend** (`.env`):
+```bash
+OLLAMA_HOST=http://localhost:11434
+CORS_ORIGINS=http://localhost:3000
+LOG_LEVEL=info
+```
+
+**UI** (`.env.local`):
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+### Docker Production
+
+```bash
+cd rag
+
+# Build and start
+docker-compose up -d
+
+# Scale backend (if needed)
+docker-compose up -d --scale backend=3
+
+# Health check
+curl http://localhost:8000/health
+```
+
+---
+
+## 🤝 Contributing
+
+This is a Clean Architecture RAG system following KISS principles. When contributing:
+
+1. **Read** `CLAUDE.md` for development guidelines
+2. **Extend** `BaseRetriever`, `BaseEnricher` for new components
+3. **Use** existing `OllamaClient` (never create new HTTP clients)
+4. **Configure** via YAML (never hardcode)
+5. **Test** thoroughly before submitting
+
+---
+
+## 📝 License
+
+MIT License - see LICENSE file for details
+
+---
+
+## 🙏 Acknowledgments
+
+- **Ollama** for local LLM infrastructure
+- **FastAPI** for modern Python APIs
+- **Next.js** for React framework
+- **Anthropic Claude** for development assistance
+
+---
+
+**Version**: 1.0.0
+**Last Updated**: 2025-09-30
+**Status**: ✅ Production Ready

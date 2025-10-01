@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+temp_venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Data (exclude large data files from image)
+data/corpus/*.pdf
+data/enriched/*.jsonl
+data/indices/*
+*.pkl
+*.bin
+*.faiss
+
+# Logs
+logs/
+*.log
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!README.md
+docs/
+
+# Config examples
+*.example
+.env*
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.bak
+
+# OS files
+Thumbs.db
+.Trash-*
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
+# Backup files
+archivio_backup.md
+CHANGELOG.ndjson

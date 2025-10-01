@@ -1,0 +1,56 @@
+# RAG Clean - Configurazione QUALITY (qualità > velocità)
+
+ollama:
+  host: http://localhost:11434
+  timeout: 60  # Timeout più lungo
+  embedding_model: bge-m3:latest
+  generation_model: llama3:8b
+
+enrichment:
+  ner:
+    use_regex: true
+    use_llm: true  # Usa LLM per migliore recall
+    llm_timeout: 60
+    max_text_length: 6000  # Più testo processato
+
+  graph:
+    build_hierarchy: true
+    build_references: true
+    build_semantic: true  # Abilita relazioni semantiche
+    semantic_threshold: 0.8
+
+  parallel_workers: 2  # Meno worker, più accuratezza
+
+retrieval:
+  top_k: 10  # Più documenti
+
+  weights:
+    tfidf: 0.2
+    bm25: 0.2
+    embedding: 0.6  # Enfasi su embedding semantico
+
+  use_reranker: true
+  reranker_model: llama3:8b
+  reranker_top_k: 5
+
+generation:
+  prompt:
+    template: detailed  # Template dettagliato
+    include_citations: true
+    max_context_length: 8000  # Più contesto
+
+  llm:
+    temperature: 0.05  # Più deterministico
+    top_p: 0.95
+    max_tokens: 800  # Risposte più lunghe
+
+  validation:
+    enabled: true
+    max_regenerations: 3  # Più tentativi
+
+vectorstore:
+  type: chroma
+  persist_dir: data/indices/chroma_quality
+  hnsw_m: 64  # Parametri per massima qualità
+  hnsw_ef_construction: 400
+  hnsw_ef_search: 128

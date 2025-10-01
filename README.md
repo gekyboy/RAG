@@ -68,21 +68,40 @@ ragprojectovv/
 
 ## ⚡ Quick Start
 
-### Prerequisites
-
-- **Python 3.11+**
-- **Node.js 18+** (for UI)
-- **Ollama** running on `http://localhost:11434`
-- **Docker** (optional, for containerized deployment)
-
-### Required Ollama Models
+### One-Command Setup (Recommended)
 
 ```bash
-ollama pull bge-m3:latest          # Embedding model (1.2 GB)
-ollama pull llama3:8b              # Generation model (4.7 GB)
+# Clone the repository
+git clone <repository-url>
+cd ragprojectovv
+
+# Run automated setup (does everything!)
+python setup.py
 ```
 
-### Installation
+**What it does:**
+- ✅ Checks Python 3.11+
+- ✅ Creates directory structure
+- ✅ Installs all Python dependencies
+- ✅ Checks/guides Ollama installation
+- ✅ Pulls required models (bge-m3, llama3)
+- ✅ Verifies installation
+- ✅ Shows next steps
+
+### Prerequisites
+
+The setup script will check and guide you, but you need:
+
+- **Python 3.11+** - [Download](https://www.python.org/downloads/)
+- **Ollama** - [Download](https://ollama.com/download)
+  - Windows: Download installer
+  - macOS: Download .dmg
+  - Linux: `curl -fsSL https://ollama.com/install.sh | sh`
+
+### Manual Installation (Alternative)
+
+<details>
+<summary>Click to expand manual installation steps</summary>
 
 #### Option 1: Native Installation
 
@@ -91,16 +110,16 @@ ollama pull llama3:8b              # Generation model (4.7 GB)
 cd rag
 pip install -e .
 
-# 2. Install UI dependencies (optional)
-cd ui
-npm install
+# 2. Pull Ollama models
+ollama pull bge-m3:latest          # Embedding model (1.2 GB)
+ollama pull llama3:8b              # Generation model (4.7 GB)
 
 # 3. Start backend
-cd ..
 python server_start.py
 
-# 4. Start UI (separate terminal)
+# 4. Install UI dependencies (optional)
 cd ui
+npm install
 npm run dev
 ```
 
@@ -126,6 +145,8 @@ docker-compose logs -f
 **Access**:
 - Backend API: http://localhost:8000/docs
 - Ollama: http://localhost:11434
+
+</details>
 
 ---
 

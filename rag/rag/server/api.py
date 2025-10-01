@@ -69,6 +69,20 @@ async def startup_event():
         # Initialize pipeline
         _pipeline = QueryPipeline(config=_config)
 
+        # Try to load default corpus
+        default_corpus = Path("../data/corpus.quality.jsonl")
+        if default_corpus.exists():
+            try:
+                logger.info(f"Loading default corpus from {default_corpus}...")
+                _pipeline.load_corpus(str(default_corpus))
+                logger.info(f"✅ Pipeline initialized with {_pipeline.num_documents} documents")
+            except Exception as e:
+                logger.warning(f"Failed to load default corpus: {e}")
+                logger.info("Pipeline initialized but not indexed. Use /api/initialize endpoint.")
+        else:
+            logger.warning(f"Default corpus not found at {default_corpus}")
+            logger.info("Pipeline initialized but not indexed. Use /api/initialize endpoint.")
+
         logger.info("RAG system initialized successfully")
     except Exception as e:
         logger.error(f"Failed to initialize RAG system: {e}")
@@ -228,6 +242,18 @@ async def query_rag(request: QueryRequest):
     pipeline = get_pipeline()
     config = get_config()
 
+    # Check if pipeline is indexed
+    if not pipeline.is_indexed:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail={
+                "error": "Pipeline not indexed",
+                "message": "The RAG pipeline has not been initialized with documents",
+                "suggestion": "Call POST /api/initialize to load a corpus",
+                "example": 'curl -X POST http://localhost:8000/api/initialize',
+            },
+        )
+
     try:
         logger.info(f"Processing query: {request.question[:100]}...")
 
@@ -308,6 +334,10 @@ async def get_metadata():
         pipeline = get_pipeline()
 
         return {
+            "pipeline": {
+                "indexed": pipeline.is_indexed,
+                "num_documents": pipeline.num_documents,
+            },
             "ollama": {
                 "host": config.ollama.host,
                 "embedding_model": config.ollama.embedding_model,
@@ -345,6 +375,80 @@ async def get_metadata():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(e),
+        )
+
+
+@app.post(
+    "/api/initialize",
+    tags=["configuration"],
+    summary="Initialize RAG pipeline with corpus",
+    responses={
+        200: {"description": "Pipeline initialized successfully"},
+        400: {"model": ErrorResponse, "description": "Invalid corpus path"},
+        500: {"model": ErrorResponse, "description": "Initialization failed"},
+    },
+)
+async def initialize_pipeline(corpus_path: Optional[str] = None):
+    """
+    Initialize or reinitialize the RAG pipeline with a corpus.
+
+    This endpoint loads documents from a JSONL file and builds the indices
+    for TF-IDF, BM25, and embedding retrieval.
+
+    Args:
+        corpus_path: Path to .jsonl corpus file (default: ../data/corpus.quality.jsonl)
+
+    Returns:
+        Initialization status and statistics
+
+    Example:
+        ```bash
+        curl -X POST http://localhost:8000/api/initialize \\
+          -H "Content-Type: application/json" \\
+          -d '{"corpus_path": "../data/corpus.quality.jsonl"}'
+        ```
+    """
+    global _pipeline
+
+    try:
+        # Use default corpus if not provided
+        if corpus_path is None:
+            corpus_path = "../data/corpus.quality.jsonl"
+
+        logger.info(f"Initializing pipeline with corpus: {corpus_path}")
+
+        # Verify pipeline exists
+        pipeline = get_pipeline()
+
+        # Load corpus
+        pipeline.load_corpus(corpus_path)
+
+        return {
+            "status": "ok",
+            "message": "Pipeline initialized successfully",
+            "corpus_path": corpus_path,
+            "num_documents": pipeline.num_documents,
+            "indexed": pipeline.is_indexed,
+        }
+
+    except RAGException as e:
+        logger.error(f"Initialization failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "error": "Failed to initialize pipeline",
+                "message": str(e),
+                "suggestion": "Verify corpus path exists and is valid JSONL format",
+            },
+        )
+    except Exception as e:
+        logger.error(f"Unexpected initialization error: {e}", exc_info=True)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={
+                "error": "Initialization failed",
+                "message": str(e),
+            },
         )
 
 

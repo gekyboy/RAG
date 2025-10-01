@@ -2,10 +2,13 @@
 Query Pipeline orchestrator.
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
+from pathlib import Path
+import json
 
 from ..core.logger import get_logger
 from ..core.config import PipelineConfig
+from ..core.exceptions import RAGException
 from ..retrieval.hybrid_retriever import HybridRetriever
 from ..generation.prompt_builder import PromptBuilder
 from ..generation.llm_generator import LLMGenerator
@@ -53,7 +56,83 @@ class QueryPipeline:
             self.llm_generator,
         )
 
+        self._indexed = False
         logger.info("Query pipeline inizializzata")
+
+    def add_documents(self, documents: List[Dict[str, Any]]) -> None:
+        """
+        Aggiunge documenti al retriever per l'indicizzazione.
+
+        Args:
+            documents: Lista di documenti con 'id', 'text', 'metadata'
+
+        Raises:
+            RAGException: Se l'indicizzazione fallisce
+        """
+        try:
+            logger.info(f"Indicizzazione di {len(documents)} documenti...")
+            self.retriever.add_documents(documents)
+            self._indexed = True
+            logger.info(f"✅ Indicizzazione completata: {len(documents)} documenti")
+        except Exception as e:
+            logger.error(f"❌ Errore durante l'indicizzazione: {e}")
+            raise RAGException(f"Failed to index documents: {e}")
+
+    def load_corpus(self, corpus_path: str) -> None:
+        """
+        Carica e indicizza un corpus da file JSONL.
+
+        Args:
+            corpus_path: Path al file .jsonl
+
+        Raises:
+            RAGException: Se il caricamento fallisce
+        """
+        path = Path(corpus_path)
+
+        if not path.exists():
+            raise RAGException(f"Corpus not found: {corpus_path}")
+
+        if not path.suffix == '.jsonl':
+            raise RAGException(f"Expected .jsonl file, got: {path.suffix}")
+
+        try:
+            logger.info(f"Caricamento corpus da {corpus_path}...")
+            documents = []
+
+            with open(path, 'r', encoding='utf-8') as f:
+                for line_num, line in enumerate(f, 1):
+                    try:
+                        doc = json.loads(line.strip())
+                        # Ensure required fields
+                        if 'text' not in doc:
+                            logger.warning(f"Line {line_num}: missing 'text' field")
+                            continue
+                        documents.append(doc)
+                    except json.JSONDecodeError as e:
+                        logger.warning(f"Line {line_num}: invalid JSON: {e}")
+                        continue
+
+            if not documents:
+                raise RAGException(f"No valid documents found in {corpus_path}")
+
+            logger.info(f"Caricati {len(documents)} documenti da {corpus_path}")
+            self.add_documents(documents)
+
+        except Exception as e:
+            if isinstance(e, RAGException):
+                raise
+            raise RAGException(f"Failed to load corpus: {e}")
+
+    @property
+    def is_indexed(self) -> bool:
+        """Verifica se la pipeline è stata indicizzata."""
+        return self._indexed
+
+    @property
+    def num_documents(self) -> int:
+        """Numero di documenti indicizzati."""
+        return len(self.retriever.documents) if self._indexed else 0
 
     def run(self, query: str) -> Dict[str, Any]:
         """

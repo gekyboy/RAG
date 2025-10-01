@@ -1,0 +1,103 @@
+{
+  "type": "query_visualization",
+  "query": "Safety and quality standards",
+  "position": null,
+  "similar_docs": [
+    {
+      "doc_id": "doc_0_008",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_008. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_008.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.14953947067260742,
+      "rank": 1
+    },
+    {
+      "doc_id": "doc_0_007",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_007. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_007.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.14522317051887512,
+      "rank": 2
+    },
+    {
+      "doc_id": "doc_0_004",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_004. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_004.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.13838014006614685,
+      "rank": 3
+    },
+    {
+      "doc_id": "doc_0_000",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_000. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_000.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.13786229491233826,
+      "rank": 4
+    },
+    {
+      "doc_id": "doc_0_003",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_003. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_003.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.13453438878059387,
+      "rank": 5
+    },
+    {
+      "doc_id": "doc_0_006",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_006. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_006.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.13312704861164093,
+      "rank": 6
+    },
+    {
+      "doc_id": "doc_0_002",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_002. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_002.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.12738385796546936,
+      "rank": 7
+    },
+    {
+      "doc_id": "doc_0_005",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_005. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_005.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.12677624821662903,
+      "rank": 8
+    },
+    {
+      "doc_id": "doc_0_009",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_009. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_009.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.12668517231941223,
+      "rank": 9
+    },
+    {
+      "doc_id": "doc_0_001",
+      "text": "This is a document about Technical Documentation. It contains relevant information and details specific to this topic area. Document ID: doc_0_001. Additional content to make the text longer and more realistic. Keywords: technical documentation, documentation, technical, procedures.",
+      "filename": "chapter1/document_001.txt",
+      "chapter": "1",
+      "topic": "Technical Documentation",
+      "similarity_score": 0.12399967759847641,
+      "rank": 10
+    }
+  ],
+  "metric": "cosine",
+  "metadata": {
+    "num_results": 10,
+    "generation_time": "2025-10-01T14:23:05.008837"
+  },
+  "distribution": {}
+}

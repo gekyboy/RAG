@@ -1,0 +1,1082 @@
+{
+  "type": "cluster_graph",
+  "nodes": [
+    {
+      "id": "cluster_0",
+      "cluster_id": 0,
+      "size": 48,
+      "label": "Cluster 0",
+      "terms": [
+        "procedures",
+        "safety procedures",
+        "safety",
+        "document",
+        "document safety"
+      ],
+      "themes": []
+    },
+    {
+      "id": "cluster_1",
+      "cluster_id": 1,
+      "size": 50,
+      "label": "Cluster 1",
+      "terms": [
+        "technical",
+        "documentation",
+        "technical documentation",
+        "document",
+        "keywords technical"
+      ],
+      "themes": []
+    },
+    {
+      "id": "cluster_2",
+      "cluster_id": 2,
+      "size": 29,
+      "label": "Cluster 2",
+      "terms": [
+        "analysis",
+        "process",
+        "process analysis",
+        "document",
+        "technical"
+      ],
+      "themes": []
+    },
+    {
+      "id": "cluster_3",
+      "cluster_id": 3,
+      "size": 38,
+      "label": "Cluster 3",
+      "terms": [
+        "standards",
+        "quality",
+        "quality standards",
+        "document",
+        "procedures"
+      ],
+      "themes": []
+    },
+    {
+      "id": "cluster_4",
+      "cluster_id": 4,
+      "size": 35,
+      "label": "Cluster 4",
+      "terms": [
+        "document",
+        "analysis",
+        "process",
+        "process analysis",
+        "standards"
+      ],
+      "themes": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "doc_0_000",
+      "cluster_id": 1,
+      "filename": "chapter1/document_000.txt"
+    },
+    {
+      "doc_id": "doc_0_001",
+      "cluster_id": 1,
+      "filename": "chapter1/document_001.txt"
+    },
+    {
+      "doc_id": "doc_0_002",
+      "cluster_id": 1,
+      "filename": "chapter1/document_002.txt"
+    },
+    {
+      "doc_id": "doc_0_003",
+      "cluster_id": 1,
+      "filename": "chapter1/document_003.txt"
+    },
+    {
+      "doc_id": "doc_0_004",
+      "cluster_id": 1,
+      "filename": "chapter1/document_004.txt"
+    },
+    {
+      "doc_id": "doc_0_005",
+      "cluster_id": 1,
+      "filename": "chapter1/document_005.txt"
+    },
+    {
+      "doc_id": "doc_0_006",
+      "cluster_id": 1,
+      "filename": "chapter1/document_006.txt"
+    },
+    {
+      "doc_id": "doc_0_007",
+      "cluster_id": 1,
+      "filename": "chapter1/document_007.txt"
+    },
+    {
+      "doc_id": "doc_0_008",
+      "cluster_id": 1,
+      "filename": "chapter1/document_008.txt"
+    },
+    {
+      "doc_id": "doc_0_009",
+      "cluster_id": 1,
+      "filename": "chapter1/document_009.txt"
+    },
+    {
+      "doc_id": "doc_0_010",
+      "cluster_id": 1,
+      "filename": "chapter1/document_010.txt"
+    },
+    {
+      "doc_id": "doc_0_011",
+      "cluster_id": 1,
+      "filename": "chapter1/document_011.txt"
+    },
+    {
+      "doc_id": "doc_0_012",
+      "cluster_id": 1,
+      "filename": "chapter1/document_012.txt"
+    },
+    {
+      "doc_id": "doc_0_013",
+      "cluster_id": 1,
+      "filename": "chapter1/document_013.txt"
+    },
+    {
+      "doc_id": "doc_0_014",
+      "cluster_id": 1,
+      "filename": "chapter1/document_014.txt"
+    },
+    {
+      "doc_id": "doc_0_015",
+      "cluster_id": 1,
+      "filename": "chapter1/document_015.txt"
+    },
+    {
+      "doc_id": "doc_0_016",
+      "cluster_id": 1,
+      "filename": "chapter1/document_016.txt"
+    },
+    {
+      "doc_id": "doc_0_017",
+      "cluster_id": 1,
+      "filename": "chapter1/document_017.txt"
+    },
+    {
+      "doc_id": "doc_0_018",
+      "cluster_id": 1,
+      "filename": "chapter1/document_018.txt"
+    },
+    {
+      "doc_id": "doc_0_019",
+      "cluster_id": 1,
+      "filename": "chapter1/document_019.txt"
+    },
+    {
+      "doc_id": "doc_0_020",
+      "cluster_id": 4,
+      "filename": "chapter1/document_020.txt"
+    },
+    {
+      "doc_id": "doc_0_021",
+      "cluster_id": 1,
+      "filename": "chapter1/document_021.txt"
+    },
+    {
+      "doc_id": "doc_0_022",
+      "cluster_id": 1,
+      "filename": "chapter1/document_022.txt"
+    },
+    {
+      "doc_id": "doc_0_023",
+      "cluster_id": 1,
+      "filename": "chapter1/document_023.txt"
+    },
+    {
+      "doc_id": "doc_0_024",
+      "cluster_id": 1,
+      "filename": "chapter1/document_024.txt"
+    },
+    {
+      "doc_id": "doc_0_025",
+      "cluster_id": 1,
+      "filename": "chapter1/document_025.txt"
+    },
+    {
+      "doc_id": "doc_0_026",
+      "cluster_id": 1,
+      "filename": "chapter1/document_026.txt"
+    },
+    {
+      "doc_id": "doc_0_027",
+      "cluster_id": 1,
+      "filename": "chapter1/document_027.txt"
+    },
+    {
+      "doc_id": "doc_0_028",
+      "cluster_id": 1,
+      "filename": "chapter1/document_028.txt"
+    },
+    {
+      "doc_id": "doc_0_029",
+      "cluster_id": 4,
+      "filename": "chapter1/document_029.txt"
+    },
+    {
+      "doc_id": "doc_0_030",
+      "cluster_id": 1,
+      "filename": "chapter1/document_030.txt"
+    },
+    {
+      "doc_id": "doc_0_031",
+      "cluster_id": 2,
+      "filename": "chapter1/document_031.txt"
+    },
+    {
+      "doc_id": "doc_0_032",
+      "cluster_id": 1,
+      "filename": "chapter1/document_032.txt"
+    },
+    {
+      "doc_id": "doc_0_033",
+      "cluster_id": 1,
+      "filename": "chapter1/document_033.txt"
+    },
+    {
+      "doc_id": "doc_0_034",
+      "cluster_id": 1,
+      "filename": "chapter1/document_034.txt"
+    },
+    {
+      "doc_id": "doc_0_035",
+      "cluster_id": 2,
+      "filename": "chapter1/document_035.txt"
+    },
+    {
+      "doc_id": "doc_0_036",
+      "cluster_id": 1,
+      "filename": "chapter1/document_036.txt"
+    },
+    {
+      "doc_id": "doc_0_037",
+      "cluster_id": 1,
+      "filename": "chapter1/document_037.txt"
+    },
+    {
+      "doc_id": "doc_0_038",
+      "cluster_id": 1,
+      "filename": "chapter1/document_038.txt"
+    },
+    {
+      "doc_id": "doc_0_039",
+      "cluster_id": 1,
+      "filename": "chapter1/document_039.txt"
+    },
+    {
+      "doc_id": "doc_0_040",
+      "cluster_id": 1,
+      "filename": "chapter1/document_040.txt"
+    },
+    {
+      "doc_id": "doc_0_041",
+      "cluster_id": 1,
+      "filename": "chapter1/document_041.txt"
+    },
+    {
+      "doc_id": "doc_0_042",
+      "cluster_id": 1,
+      "filename": "chapter1/document_042.txt"
+    },
+    {
+      "doc_id": "doc_0_043",
+      "cluster_id": 1,
+      "filename": "chapter1/document_043.txt"
+    },
+    {
+      "doc_id": "doc_0_044",
+      "cluster_id": 1,
+      "filename": "chapter1/document_044.txt"
+    },
+    {
+      "doc_id": "doc_0_045",
+      "cluster_id": 1,
+      "filename": "chapter1/document_045.txt"
+    },
+    {
+      "doc_id": "doc_0_046",
+      "cluster_id": 1,
+      "filename": "chapter1/document_046.txt"
+    },
+    {
+      "doc_id": "doc_0_047",
+      "cluster_id": 1,
+      "filename": "chapter1/document_047.txt"
+    },
+    {
+      "doc_id": "doc_0_048",
+      "cluster_id": 1,
+      "filename": "chapter1/document_048.txt"
+    },
+    {
+      "doc_id": "doc_0_049",
+      "cluster_id": 1,
+      "filename": "chapter1/document_049.txt"
+    },
+    {
+      "doc_id": "doc_1_000",
+      "cluster_id": 3,
+      "filename": "chapter2/document_000.txt"
+    },
+    {
+      "doc_id": "doc_1_001",
+      "cluster_id": 0,
+      "filename": "chapter2/document_001.txt"
+    },
+    {
+      "doc_id": "doc_1_002",
+      "cluster_id": 0,
+      "filename": "chapter2/document_002.txt"
+    },
+    {
+      "doc_id": "doc_1_003",
+      "cluster_id": 3,
+      "filename": "chapter2/document_003.txt"
+    },
+    {
+      "doc_id": "doc_1_004",
+      "cluster_id": 0,
+      "filename": "chapter2/document_004.txt"
+    },
+    {
+      "doc_id": "doc_1_005",
+      "cluster_id": 0,
+      "filename": "chapter2/document_005.txt"
+    },
+    {
+      "doc_id": "doc_1_006",
+      "cluster_id": 0,
+      "filename": "chapter2/document_006.txt"
+    },
+    {
+      "doc_id": "doc_1_007",
+      "cluster_id": 0,
+      "filename": "chapter2/document_007.txt"
+    },
+    {
+      "doc_id": "doc_1_008",
+      "cluster_id": 0,
+      "filename": "chapter2/document_008.txt"
+    },
+    {
+      "doc_id": "doc_1_009",
+      "cluster_id": 0,
+      "filename": "chapter2/document_009.txt"
+    },
+    {
+      "doc_id": "doc_1_010",
+      "cluster_id": 0,
+      "filename": "chapter2/document_010.txt"
+    },
+    {
+      "doc_id": "doc_1_011",
+      "cluster_id": 0,
+      "filename": "chapter2/document_011.txt"
+    },
+    {
+      "doc_id": "doc_1_012",
+      "cluster_id": 0,
+      "filename": "chapter2/document_012.txt"
+    },
+    {
+      "doc_id": "doc_1_013",
+      "cluster_id": 0,
+      "filename": "chapter2/document_013.txt"
+    },
+    {
+      "doc_id": "doc_1_014",
+      "cluster_id": 0,
+      "filename": "chapter2/document_014.txt"
+    },
+    {
+      "doc_id": "doc_1_015",
+      "cluster_id": 0,
+      "filename": "chapter2/document_015.txt"
+    },
+    {
+      "doc_id": "doc_1_016",
+      "cluster_id": 0,
+      "filename": "chapter2/document_016.txt"
+    },
+    {
+      "doc_id": "doc_1_017",
+      "cluster_id": 3,
+      "filename": "chapter2/document_017.txt"
+    },
+    {
+      "doc_id": "doc_1_018",
+      "cluster_id": 3,
+      "filename": "chapter2/document_018.txt"
+    },
+    {
+      "doc_id": "doc_1_019",
+      "cluster_id": 0,
+      "filename": "chapter2/document_019.txt"
+    },
+    {
+      "doc_id": "doc_1_020",
+      "cluster_id": 0,
+      "filename": "chapter2/document_020.txt"
+    },
+    {
+      "doc_id": "doc_1_021",
+      "cluster_id": 0,
+      "filename": "chapter2/document_021.txt"
+    },
+    {
+      "doc_id": "doc_1_022",
+      "cluster_id": 0,
+      "filename": "chapter2/document_022.txt"
+    },
+    {
+      "doc_id": "doc_1_023",
+      "cluster_id": 0,
+      "filename": "chapter2/document_023.txt"
+    },
+    {
+      "doc_id": "doc_1_024",
+      "cluster_id": 0,
+      "filename": "chapter2/document_024.txt"
+    },
+    {
+      "doc_id": "doc_1_025",
+      "cluster_id": 0,
+      "filename": "chapter2/document_025.txt"
+    },
+    {
+      "doc_id": "doc_1_026",
+      "cluster_id": 3,
+      "filename": "chapter2/document_026.txt"
+    },
+    {
+      "doc_id": "doc_1_027",
+      "cluster_id": 0,
+      "filename": "chapter2/document_027.txt"
+    },
+    {
+      "doc_id": "doc_1_028",
+      "cluster_id": 0,
+      "filename": "chapter2/document_028.txt"
+    },
+    {
+      "doc_id": "doc_1_029",
+      "cluster_id": 0,
+      "filename": "chapter2/document_029.txt"
+    },
+    {
+      "doc_id": "doc_1_030",
+      "cluster_id": 0,
+      "filename": "chapter2/document_030.txt"
+    },
+    {
+      "doc_id": "doc_1_031",
+      "cluster_id": 0,
+      "filename": "chapter2/document_031.txt"
+    },
+    {
+      "doc_id": "doc_1_032",
+      "cluster_id": 0,
+      "filename": "chapter2/document_032.txt"
+    },
+    {
+      "doc_id": "doc_1_033",
+      "cluster_id": 0,
+      "filename": "chapter2/document_033.txt"
+    },
+    {
+      "doc_id": "doc_1_034",
+      "cluster_id": 0,
+      "filename": "chapter2/document_034.txt"
+    },
+    {
+      "doc_id": "doc_1_035",
+      "cluster_id": 0,
+      "filename": "chapter2/document_035.txt"
+    },
+    {
+      "doc_id": "doc_1_036",
+      "cluster_id": 0,
+      "filename": "chapter2/document_036.txt"
+    },
+    {
+      "doc_id": "doc_1_037",
+      "cluster_id": 0,
+      "filename": "chapter2/document_037.txt"
+    },
+    {
+      "doc_id": "doc_1_038",
+      "cluster_id": 0,
+      "filename": "chapter2/document_038.txt"
+    },
+    {
+      "doc_id": "doc_1_039",
+      "cluster_id": 0,
+      "filename": "chapter2/document_039.txt"
+    },
+    {
+      "doc_id": "doc_1_040",
+      "cluster_id": 0,
+      "filename": "chapter2/document_040.txt"
+    },
+    {
+      "doc_id": "doc_1_041",
+      "cluster_id": 0,
+      "filename": "chapter2/document_041.txt"
+    },
+    {
+      "doc_id": "doc_1_042",
+      "cluster_id": 0,
+      "filename": "chapter2/document_042.txt"
+    },
+    {
+      "doc_id": "doc_1_043",
+      "cluster_id": 0,
+      "filename": "chapter2/document_043.txt"
+    },
+    {
+      "doc_id": "doc_1_044",
+      "cluster_id": 3,
+      "filename": "chapter2/document_044.txt"
+    },
+    {
+      "doc_id": "doc_1_045",
+      "cluster_id": 0,
+      "filename": "chapter2/document_045.txt"
+    },
+    {
+      "doc_id": "doc_1_046",
+      "cluster_id": 0,
+      "filename": "chapter2/document_046.txt"
+    },
+    {
+      "doc_id": "doc_1_047",
+      "cluster_id": 0,
+      "filename": "chapter2/document_047.txt"
+    },
+    {
+      "doc_id": "doc_1_048",
+      "cluster_id": 0,
+      "filename": "chapter2/document_048.txt"
+    },
+    {
+      "doc_id": "doc_1_049",
+      "cluster_id": 0,
+      "filename": "chapter2/document_049.txt"
+    },
+    {
+      "doc_id": "doc_2_000",
+      "cluster_id": 4,
+      "filename": "chapter3/document_000.txt"
+    },
+    {
+      "doc_id": "doc_2_001",
+      "cluster_id": 3,
+      "filename": "chapter3/document_001.txt"
+    },
+    {
+      "doc_id": "doc_2_002",
+      "cluster_id": 2,
+      "filename": "chapter3/document_002.txt"
+    },
+    {
+      "doc_id": "doc_2_003",
+      "cluster_id": 2,
+      "filename": "chapter3/document_003.txt"
+    },
+    {
+      "doc_id": "doc_2_004",
+      "cluster_id": 3,
+      "filename": "chapter3/document_004.txt"
+    },
+    {
+      "doc_id": "doc_2_005",
+      "cluster_id": 3,
+      "filename": "chapter3/document_005.txt"
+    },
+    {
+      "doc_id": "doc_2_006",
+      "cluster_id": 4,
+      "filename": "chapter3/document_006.txt"
+    },
+    {
+      "doc_id": "doc_2_007",
+      "cluster_id": 4,
+      "filename": "chapter3/document_007.txt"
+    },
+    {
+      "doc_id": "doc_2_008",
+      "cluster_id": 3,
+      "filename": "chapter3/document_008.txt"
+    },
+    {
+      "doc_id": "doc_2_009",
+      "cluster_id": 3,
+      "filename": "chapter3/document_009.txt"
+    },
+    {
+      "doc_id": "doc_2_010",
+      "cluster_id": 3,
+      "filename": "chapter3/document_010.txt"
+    },
+    {
+      "doc_id": "doc_2_011",
+      "cluster_id": 3,
+      "filename": "chapter3/document_011.txt"
+    },
+    {
+      "doc_id": "doc_2_012",
+      "cluster_id": 4,
+      "filename": "chapter3/document_012.txt"
+    },
+    {
+      "doc_id": "doc_2_013",
+      "cluster_id": 3,
+      "filename": "chapter3/document_013.txt"
+    },
+    {
+      "doc_id": "doc_2_014",
+      "cluster_id": 3,
+      "filename": "chapter3/document_014.txt"
+    },
+    {
+      "doc_id": "doc_2_015",
+      "cluster_id": 3,
+      "filename": "chapter3/document_015.txt"
+    },
+    {
+      "doc_id": "doc_2_016",
+      "cluster_id": 4,
+      "filename": "chapter3/document_016.txt"
+    },
+    {
+      "doc_id": "doc_2_017",
+      "cluster_id": 3,
+      "filename": "chapter3/document_017.txt"
+    },
+    {
+      "doc_id": "doc_2_018",
+      "cluster_id": 3,
+      "filename": "chapter3/document_018.txt"
+    },
+    {
+      "doc_id": "doc_2_019",
+      "cluster_id": 4,
+      "filename": "chapter3/document_019.txt"
+    },
+    {
+      "doc_id": "doc_2_020",
+      "cluster_id": 4,
+      "filename": "chapter3/document_020.txt"
+    },
+    {
+      "doc_id": "doc_2_021",
+      "cluster_id": 3,
+      "filename": "chapter3/document_021.txt"
+    },
+    {
+      "doc_id": "doc_2_022",
+      "cluster_id": 3,
+      "filename": "chapter3/document_022.txt"
+    },
+    {
+      "doc_id": "doc_2_023",
+      "cluster_id": 3,
+      "filename": "chapter3/document_023.txt"
+    },
+    {
+      "doc_id": "doc_2_024",
+      "cluster_id": 3,
+      "filename": "chapter3/document_024.txt"
+    },
+    {
+      "doc_id": "doc_2_025",
+      "cluster_id": 4,
+      "filename": "chapter3/document_025.txt"
+    },
+    {
+      "doc_id": "doc_2_026",
+      "cluster_id": 0,
+      "filename": "chapter3/document_026.txt"
+    },
+    {
+      "doc_id": "doc_2_027",
+      "cluster_id": 2,
+      "filename": "chapter3/document_027.txt"
+    },
+    {
+      "doc_id": "doc_2_028",
+      "cluster_id": 3,
+      "filename": "chapter3/document_028.txt"
+    },
+    {
+      "doc_id": "doc_2_029",
+      "cluster_id": 4,
+      "filename": "chapter3/document_029.txt"
+    },
+    {
+      "doc_id": "doc_2_030",
+      "cluster_id": 3,
+      "filename": "chapter3/document_030.txt"
+    },
+    {
+      "doc_id": "doc_2_031",
+      "cluster_id": 3,
+      "filename": "chapter3/document_031.txt"
+    },
+    {
+      "doc_id": "doc_2_032",
+      "cluster_id": 0,
+      "filename": "chapter3/document_032.txt"
+    },
+    {
+      "doc_id": "doc_2_033",
+      "cluster_id": 4,
+      "filename": "chapter3/document_033.txt"
+    },
+    {
+      "doc_id": "doc_2_034",
+      "cluster_id": 2,
+      "filename": "chapter3/document_034.txt"
+    },
+    {
+      "doc_id": "doc_2_035",
+      "cluster_id": 4,
+      "filename": "chapter3/document_035.txt"
+    },
+    {
+      "doc_id": "doc_2_036",
+      "cluster_id": 3,
+      "filename": "chapter3/document_036.txt"
+    },
+    {
+      "doc_id": "doc_2_037",
+      "cluster_id": 4,
+      "filename": "chapter3/document_037.txt"
+    },
+    {
+      "doc_id": "doc_2_038",
+      "cluster_id": 3,
+      "filename": "chapter3/document_038.txt"
+    },
+    {
+      "doc_id": "doc_2_039",
+      "cluster_id": 3,
+      "filename": "chapter3/document_039.txt"
+    },
+    {
+      "doc_id": "doc_2_040",
+      "cluster_id": 3,
+      "filename": "chapter3/document_040.txt"
+    },
+    {
+      "doc_id": "doc_2_041",
+      "cluster_id": 3,
+      "filename": "chapter3/document_041.txt"
+    },
+    {
+      "doc_id": "doc_2_042",
+      "cluster_id": 3,
+      "filename": "chapter3/document_042.txt"
+    },
+    {
+      "doc_id": "doc_2_043",
+      "cluster_id": 3,
+      "filename": "chapter3/document_043.txt"
+    },
+    {
+      "doc_id": "doc_2_044",
+      "cluster_id": 4,
+      "filename": "chapter3/document_044.txt"
+    },
+    {
+      "doc_id": "doc_2_045",
+      "cluster_id": 3,
+      "filename": "chapter3/document_045.txt"
+    },
+    {
+      "doc_id": "doc_2_046",
+      "cluster_id": 0,
+      "filename": "chapter3/document_046.txt"
+    },
+    {
+      "doc_id": "doc_2_047",
+      "cluster_id": 3,
+      "filename": "chapter3/document_047.txt"
+    },
+    {
+      "doc_id": "doc_2_048",
+      "cluster_id": 0,
+      "filename": "chapter3/document_048.txt"
+    },
+    {
+      "doc_id": "doc_2_049",
+      "cluster_id": 3,
+      "filename": "chapter3/document_049.txt"
+    },
+    {
+      "doc_id": "doc_3_000",
+      "cluster_id": 4,
+      "filename": "chapter4/document_000.txt"
+    },
+    {
+      "doc_id": "doc_3_001",
+      "cluster_id": 4,
+      "filename": "chapter4/document_001.txt"
+    },
+    {
+      "doc_id": "doc_3_002",
+      "cluster_id": 4,
+      "filename": "chapter4/document_002.txt"
+    },
+    {
+      "doc_id": "doc_3_003",
+      "cluster_id": 4,
+      "filename": "chapter4/document_003.txt"
+    },
+    {
+      "doc_id": "doc_3_004",
+      "cluster_id": 4,
+      "filename": "chapter4/document_004.txt"
+    },
+    {
+      "doc_id": "doc_3_005",
+      "cluster_id": 2,
+      "filename": "chapter4/document_005.txt"
+    },
+    {
+      "doc_id": "doc_3_006",
+      "cluster_id": 2,
+      "filename": "chapter4/document_006.txt"
+    },
+    {
+      "doc_id": "doc_3_007",
+      "cluster_id": 2,
+      "filename": "chapter4/document_007.txt"
+    },
+    {
+      "doc_id": "doc_3_008",
+      "cluster_id": 4,
+      "filename": "chapter4/document_008.txt"
+    },
+    {
+      "doc_id": "doc_3_009",
+      "cluster_id": 2,
+      "filename": "chapter4/document_009.txt"
+    },
+    {
+      "doc_id": "doc_3_010",
+      "cluster_id": 4,
+      "filename": "chapter4/document_010.txt"
+    },
+    {
+      "doc_id": "doc_3_011",
+      "cluster_id": 3,
+      "filename": "chapter4/document_011.txt"
+    },
+    {
+      "doc_id": "doc_3_012",
+      "cluster_id": 4,
+      "filename": "chapter4/document_012.txt"
+    },
+    {
+      "doc_id": "doc_3_013",
+      "cluster_id": 4,
+      "filename": "chapter4/document_013.txt"
+    },
+    {
+      "doc_id": "doc_3_014",
+      "cluster_id": 1,
+      "filename": "chapter4/document_014.txt"
+    },
+    {
+      "doc_id": "doc_3_015",
+      "cluster_id": 1,
+      "filename": "chapter4/document_015.txt"
+    },
+    {
+      "doc_id": "doc_3_016",
+      "cluster_id": 2,
+      "filename": "chapter4/document_016.txt"
+    },
+    {
+      "doc_id": "doc_3_017",
+      "cluster_id": 4,
+      "filename": "chapter4/document_017.txt"
+    },
+    {
+      "doc_id": "doc_3_018",
+      "cluster_id": 2,
+      "filename": "chapter4/document_018.txt"
+    },
+    {
+      "doc_id": "doc_3_019",
+      "cluster_id": 2,
+      "filename": "chapter4/document_019.txt"
+    },
+    {
+      "doc_id": "doc_3_020",
+      "cluster_id": 2,
+      "filename": "chapter4/document_020.txt"
+    },
+    {
+      "doc_id": "doc_3_021",
+      "cluster_id": 1,
+      "filename": "chapter4/document_021.txt"
+    },
+    {
+      "doc_id": "doc_3_022",
+      "cluster_id": 2,
+      "filename": "chapter4/document_022.txt"
+    },
+    {
+      "doc_id": "doc_3_023",
+      "cluster_id": 2,
+      "filename": "chapter4/document_023.txt"
+    },
+    {
+      "doc_id": "doc_3_024",
+      "cluster_id": 3,
+      "filename": "chapter4/document_024.txt"
+    },
+    {
+      "doc_id": "doc_3_025",
+      "cluster_id": 1,
+      "filename": "chapter4/document_025.txt"
+    },
+    {
+      "doc_id": "doc_3_026",
+      "cluster_id": 4,
+      "filename": "chapter4/document_026.txt"
+    },
+    {
+      "doc_id": "doc_3_027",
+      "cluster_id": 4,
+      "filename": "chapter4/document_027.txt"
+    },
+    {
+      "doc_id": "doc_3_028",
+      "cluster_id": 2,
+      "filename": "chapter4/document_028.txt"
+    },
+    {
+      "doc_id": "doc_3_029",
+      "cluster_id": 4,
+      "filename": "chapter4/document_029.txt"
+    },
+    {
+      "doc_id": "doc_3_030",
+      "cluster_id": 2,
+      "filename": "chapter4/document_030.txt"
+    },
+    {
+      "doc_id": "doc_3_031",
+      "cluster_id": 2,
+      "filename": "chapter4/document_031.txt"
+    },
+    {
+      "doc_id": "doc_3_032",
+      "cluster_id": 2,
+      "filename": "chapter4/document_032.txt"
+    },
+    {
+      "doc_id": "doc_3_033",
+      "cluster_id": 4,
+      "filename": "chapter4/document_033.txt"
+    },
+    {
+      "doc_id": "doc_3_034",
+      "cluster_id": 4,
+      "filename": "chapter4/document_034.txt"
+    },
+    {
+      "doc_id": "doc_3_035",
+      "cluster_id": 4,
+      "filename": "chapter4/document_035.txt"
+    },
+    {
+      "doc_id": "doc_3_036",
+      "cluster_id": 2,
+      "filename": "chapter4/document_036.txt"
+    },
+    {
+      "doc_id": "doc_3_037",
+      "cluster_id": 2,
+      "filename": "chapter4/document_037.txt"
+    },
+    {
+      "doc_id": "doc_3_038",
+      "cluster_id": 2,
+      "filename": "chapter4/document_038.txt"
+    },
+    {
+      "doc_id": "doc_3_039",
+      "cluster_id": 2,
+      "filename": "chapter4/document_039.txt"
+    },
+    {
+      "doc_id": "doc_3_040",
+      "cluster_id": 2,
+      "filename": "chapter4/document_040.txt"
+    },
+    {
+      "doc_id": "doc_3_041",
+      "cluster_id": 2,
+      "filename": "chapter4/document_041.txt"
+    },
+    {
+      "doc_id": "doc_3_042",
+      "cluster_id": 2,
+      "filename": "chapter4/document_042.txt"
+    },
+    {
+      "doc_id": "doc_3_043",
+      "cluster_id": 4,
+      "filename": "chapter4/document_043.txt"
+    },
+    {
+      "doc_id": "doc_3_044",
+      "cluster_id": 3,
+      "filename": "chapter4/document_044.txt"
+    },
+    {
+      "doc_id": "doc_3_045",
+      "cluster_id": 2,
+      "filename": "chapter4/document_045.txt"
+    },
+    {
+      "doc_id": "doc_3_046",
+      "cluster_id": 4,
+      "filename": "chapter4/document_046.txt"
+    },
+    {
+      "doc_id": "doc_3_047",
+      "cluster_id": 4,
+      "filename": "chapter4/document_047.txt"
+    },
+    {
+      "doc_id": "doc_3_048",
+      "cluster_id": 4,
+      "filename": "chapter4/document_048.txt"
+    },
+    {
+      "doc_id": "doc_3_049",
+      "cluster_id": 2,
+      "filename": "chapter4/document_049.txt"
+    }
+  ],
+  "metadata": {
+    "num_clusters": 5,
+    "num_documents": 200,
+    "generation_time": "2025-10-01T14:23:04.995811"
+  }
+}

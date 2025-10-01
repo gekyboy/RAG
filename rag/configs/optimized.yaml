@@ -1,0 +1,179 @@
+# RAG System - Optimized Configuration for 3060 Laptop
+# Target Hardware: 3060 Laptop GPU (6GB VRAM), 8 cores / 16 threads, 32GB RAM
+#
+# This configuration optimizes for:
+# - GPU memory efficiency (stay under 5GB VRAM)
+# - CPU parallelism (use 12 threads)
+# - Memory caching (2GB embedding cache)
+# - Fast vector search (FAISS HNSW with SQ8)
+# - API performance (compression, pooling, batching)
+
+ollama:
+  host: http://localhost:11434
+  timeout: 30
+  max_retries: 3
+  retry_delay: 1.0
+  # Use quantized models for 3060
+  embedding_model: bge-m3:latest
+  generation_model: llama3.1:8b-instruct-q4_k_m  # Q4_K_M for 6GB VRAM
+
+logging:
+  level: INFO
+  log_dir: logs
+  console: true
+  max_bytes: 10485760  # 10 MB
+  backup_count: 5
+
+enrichment:
+  ner:
+    use_regex: true
+    use_llm: true
+    llm_timeout: 30
+    max_text_length: 4000
+
+  graph:
+    build_hierarchy: true
+    build_references: true
+    build_semantic: false  # Disable to save computation
+    semantic_threshold: 0.7
+
+  parallel_workers: 12  # Use 12 threads (75% of 16)
+
+retrieval:
+  top_k: 5
+
+  weights:
+    tfidf: 0.2
+    bm25: 0.3
+    embedding: 0.5  # Higher weight for embedding (better quality)
+
+  use_reranker: false
+  reranker_model: null
+  reranker_top_k: 3
+
+  advanced:
+    # Disable expensive features for speed
+    enable_query_expansion: false
+    num_query_variants: 2
+    expansion_temperature: 0.7
+
+    enable_hyde: false
+    hyde_temperature: 0.7
+
+    enable_compression: false
+    compression_ratio: 0.6
+    preserve_citations: true
+
+    enable_adaptive: true  # Enable adaptive top_k
+    min_top_k: 3
+    max_top_k: 10  # Lower max for speed
+    complexity_threshold: 0.6
+
+generation:
+  prompt:
+    template: detailed
+    include_citations: true
+    max_context_length: 3000  # Lower to reduce memory
+
+  llm:
+    model: null  # Use ollama.generation_model
+    temperature: 0.1
+    top_p: 0.9
+    max_tokens: 400  # Lower for faster generation
+    stream: true  # Enable streaming for better UX
+
+  validation:
+    enabled: true
+    must_include_terms: []
+    max_regenerations: 1  # Lower to reduce latency
+
+  # Advanced Generation Features (optimized)
+  reflection:
+    enable_reflection: true
+    max_reflection_iterations: 1  # Lower for speed
+    reflection_threshold: 0.7
+    check_hallucinations: true
+    check_unsupported_claims: true
+    check_missing_context: false  # Disable for speed
+
+  citation:
+    enable_citation_check: true
+    min_citation_accuracy: 0.8
+    extract_claims_with_llm: false  # Disable for speed
+    require_explicit_citations: true
+    citation_pattern: '\[([^\]]+)\]'
+
+  source_quality:
+    use_source_quality: true
+    quality_weight: 0.3
+    min_relevance_score: 0.3
+    density_weight: 0.4
+    trust_weight: 0.3
+    relevance_weight: 0.3
+
+  conversation:
+    max_context_turns: 5
+    summarize_after_n_turns: 10
+    max_tokens_per_turn: 400
+    track_conversation_state: true
+    enable_auto_summarization: true
+
+  streaming:
+    track_metrics: true
+    emit_metadata_chunks: true
+    include_citations_inline: true
+    buffer_size: 1
+
+vectorstore:
+  type: faiss  # Use FAISS for speed
+  persist_dir: data/indices/faiss_index
+  collection_name: documents
+  embedding_dimension: 1024
+  # HNSW parameters optimized for 3060
+  hnsw_m: 16  # Lower for less memory
+  hnsw_ef_construction: 100
+  hnsw_ef_search: 50
+
+# Optimization-specific settings (custom section)
+optimization:
+  gpu:
+    max_batch_size: 32  # Optimal for 3060 6GB
+    use_fp16: true  # Enable FP16 for faster inference
+    target_vram_mb: 5120  # Stay under 5GB (80% of 6GB)
+    enable_monitoring: true
+    quantization: Q4_K_M
+
+  cpu:
+    num_threads: 12  # 75% of 16 logical cores
+    use_multiprocessing: true
+    enable_vectorization: true
+    set_cpu_affinity: false
+    max_workers_ratio: 0.75
+
+  memory:
+    max_cache_size_mb: 2048  # 2GB embedding cache
+    gc_threshold: 700
+    enable_streaming: true
+    batch_load_size: 100
+    enable_profiling: false
+
+  index:
+    index_type: hnsw  # Fast approximate search
+    quantization: sq8  # 8-bit quantization (2-3x memory reduction)
+    dimension: 1024
+    hnsw_m: 16
+    hnsw_ef_construction: 100
+    hnsw_ef_search: 50
+
+  api:
+    enable_compression: true
+    compression_level: 6
+    compression_threshold: 1024  # Compress responses > 1KB
+    pool_size: 10
+    pool_timeout: 30.0
+    enable_batching: true
+    batch_max_size: 10
+    batch_timeout: 0.1
+    enable_response_cache: true
+    cache_size: 128
+    cache_ttl: 3600

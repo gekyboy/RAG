@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import Header from '@/components/Header'
 import ChatContainer from '@/components/ChatContainer'
 import ChatInput from '@/components/ChatInput'
@@ -8,6 +9,7 @@ import { useChatStore } from '@/lib/store'
 
 export default function Home() {
   const { theme } = useChatStore()
+  const router = useRouter()
 
   useEffect(() => {
     // Apply theme to document

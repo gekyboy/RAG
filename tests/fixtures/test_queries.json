@@ -1,0 +1,142 @@
+[
+  {
+    "query": "What are the steps for system initialization?",
+    "expected_answer": "System initialization requires verifying network connectivity, authenticating with OAuth2, and downloading/applying the configuration manifest.",
+    "relevant_docs": ["doc_001", "doc_002", "doc_004"],
+    "difficulty": "easy",
+    "type": "factual"
+  },
+  {
+    "query": "How does OAuth2 authentication work?",
+    "expected_answer": "OAuth2 authentication involves requesting an authorization code, user granting permission, exchanging code for access token, and using token for API requests.",
+    "relevant_docs": ["doc_002"],
+    "difficulty": "easy",
+    "type": "factual"
+  },
+  {
+    "query": "What should I do if I cannot connect to the network?",
+    "expected_answer": "Ping the gateway at 192.168.1.1, check cable connections, verify DHCP settings, and contact IT support if issues persist.",
+    "relevant_docs": ["doc_003"],
+    "difficulty": "easy",
+    "type": "factual"
+  },
+  {
+    "query": "How often are database backups performed?",
+    "expected_answer": "Daily incremental backups at 2 AM and weekly full backups on Sunday at midnight, with retention of 7 days for daily and 4 weeks for weekly backups.",
+    "relevant_docs": ["doc_006"],
+    "difficulty": "easy",
+    "type": "factual"
+  },
+  {
+    "query": "What are the API rate limits for different tiers?",
+    "expected_answer": "Free tier: 100 requests/hour, Standard tier: 1000 requests/hour, Enterprise tier: no limits.",
+    "relevant_docs": ["doc_007"],
+    "difficulty": "easy",
+    "type": "factual"
+  },
+  {
+    "query": "How do I configure logging levels?",
+    "expected_answer": "Set LOG_LEVEL environment variable to DEBUG, INFO, WARNING, or ERROR. Logs are written to /var/log/app.log with 100MB rotation.",
+    "relevant_docs": ["doc_008"],
+    "difficulty": "medium",
+    "type": "factual"
+  },
+  {
+    "query": "What is the complete deployment process?",
+    "expected_answer": "Run tests, update version, build Docker image, push to registry, update K8s manifests, apply migrations, deploy to staging, run smoke tests, deploy to production.",
+    "relevant_docs": ["doc_009"],
+    "difficulty": "medium",
+    "type": "factual"
+  },
+  {
+    "query": "What triggers a critical monitoring alert?",
+    "expected_answer": "Critical alerts are triggered by memory usage above 90% or disk space below 10%.",
+    "relevant_docs": ["doc_010"],
+    "difficulty": "medium",
+    "type": "factual"
+  },
+  {
+    "query": "What are the security best practices for API keys?",
+    "expected_answer": "Use strong passwords (12+ characters), enable 2FA, rotate API keys every 90 days, and never commit secrets to version control.",
+    "relevant_docs": ["doc_005"],
+    "difficulty": "medium",
+    "type": "factual"
+  },
+  {
+    "query": "Compare the initialization process with the deployment checklist",
+    "expected_answer": "Both processes involve sequential steps and verification. Initialization focuses on network, auth, and config. Deployment includes testing, versioning, and progressive rollout.",
+    "relevant_docs": ["doc_001", "doc_009"],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "query": "How are authentication and authorization related in the system?",
+    "expected_answer": "OAuth2 handles authentication (verifying identity), while the access token provides authorization (granting permissions) for API requests.",
+    "relevant_docs": ["doc_002"],
+    "difficulty": "hard",
+    "type": "reasoning"
+  },
+  {
+    "query": "What monitoring strategy should I implement for production?",
+    "expected_answer": "Monitor CPU (>80% warning), memory (>90% critical), disk space (<10% critical), and response time (>2s warning). Set up alerts for each threshold.",
+    "relevant_docs": ["doc_010"],
+    "difficulty": "hard",
+    "type": "reasoning"
+  },
+  {
+    "query": "How do I ensure system reliability?",
+    "expected_answer": "Combine backup procedures (daily/weekly), monitoring alerts (CPU, memory, disk), security practices (2FA, key rotation), and deployment testing (staging before production).",
+    "relevant_docs": ["doc_006", "doc_010", "doc_005", "doc_009"],
+    "difficulty": "hard",
+    "type": "reasoning"
+  },
+  {
+    "query": "What's the difference between incremental and full backups?",
+    "expected_answer": "Incremental backups (daily at 2 AM) save only changes since last backup. Full backups (weekly on Sunday) save complete data. Different retention policies apply.",
+    "relevant_docs": ["doc_006"],
+    "difficulty": "medium",
+    "type": "comparison"
+  },
+  {
+    "query": "How does the configuration manifest relate to initialization?",
+    "expected_answer": "Configuration manifest (YAML format with settings) is downloaded and applied as the third step of system initialization, after network verification and authentication.",
+    "relevant_docs": ["doc_001", "doc_004"],
+    "difficulty": "medium",
+    "type": "reasoning"
+  },
+  {
+    "query": "What happens when rate limits are exceeded?",
+    "expected_answer": "Rate limit headers (X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset) track usage. Limits vary by tier: 100/hr (free), 1000/hr (standard), unlimited (enterprise).",
+    "relevant_docs": ["doc_007"],
+    "difficulty": "medium",
+    "type": "factual"
+  },
+  {
+    "query": "How do I troubleshoot authentication failures during initialization?",
+    "expected_answer": "First verify network connectivity by pinging gateway. Then check OAuth2 flow: ensure authorization code is obtained, user grants permission, and token exchange succeeds.",
+    "relevant_docs": ["doc_001", "doc_002", "doc_003"],
+    "difficulty": "hard",
+    "type": "reasoning"
+  },
+  {
+    "query": "What storage and retention policies should I implement?",
+    "expected_answer": "For backups: keep daily for 7 days, weekly for 4 weeks. For logs: rotate at 100MB. For monitoring: alert when disk space below 10%.",
+    "relevant_docs": ["doc_006", "doc_008", "doc_010"],
+    "difficulty": "hard",
+    "type": "reasoning"
+  },
+  {
+    "query": "Explain the complete system setup from scratch",
+    "expected_answer": "Start with network setup and troubleshooting. Configure OAuth2 authentication. Initialize system with network check, auth, and config download. Set up logging, backups, monitoring, and deployment pipeline.",
+    "relevant_docs": ["doc_001", "doc_002", "doc_003", "doc_006", "doc_008", "doc_009", "doc_010"],
+    "difficulty": "hard",
+    "type": "reasoning"
+  },
+  {
+    "query": "What is the capital of France?",
+    "expected_answer": null,
+    "relevant_docs": [],
+    "difficulty": "easy",
+    "type": "out_of_scope"
+  }
+]

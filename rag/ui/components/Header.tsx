@@ -1,8 +1,9 @@
 'use client'
 
+import Link from 'next/link'
 import { useChatStore } from '@/lib/store'
 import ThemeToggle from './ThemeToggle'
-import { Trash2 } from 'lucide-react'
+import { Trash2, LayoutDashboard } from 'lucide-react'
 
 export default function Header() {
   const { clearMessages, messages } = useChatStore()
@@ -25,6 +26,13 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/dashboard/analytics"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border hover:bg-accent text-sm font-medium transition-colors"
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span className="hidden sm:inline">Dashboard</span>
+          </Link>
           {messages.length > 0 && (
             <button
               onClick={clearMessages}

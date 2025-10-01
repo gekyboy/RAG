@@ -1,0 +1,107 @@
+================================================================================
+RAG SYSTEM BENCHMARK REPORT
+================================================================================
+
+Timestamp: 2025-10-01T11:14:40.164659
+
+SYSTEM INFORMATION:
+--------------------------------------------------------------------------------
+{
+  "gpu": {
+    "available": true,
+    "info": {
+      "name": "NVIDIA RTX A4500",
+      "capability": [
+        8,
+        6
+      ],
+      "total_memory_mb": 19189.5
+    },
+    "memory": {
+      "allocated_mb": 0.0,
+      "cached_mb": 0.0,
+      "free_mb": 19189.5,
+      "total_mb": 19189.5
+    }
+  },
+  "cpu": {
+    "logical_cores": 8,
+    "physical_cores": 4,
+    "usage": {
+      "total_percent": 8.2,
+      "per_cpu": [
+        28.6,
+        14.3,
+        0.0,
+        0.0,
+        14.3,
+        0.0,
+        28.6,
+        0.0
+      ],
+      "load_avg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "memory": {
+    "process_rss_mb": 408.23828125,
+    "process_vms_mb": 708.0390625,
+    "system_total_mb": 28652.4296875,
+    "system_available_mb": 19682.25390625,
+    "system_percent": 31.3
+  }
+}
+
+BENCHMARK RESULTS:
+--------------------------------------------------------------------------------
+
+GPU Optimization:
+  Success: True
+  Timings: {'avg_ms': 102.58126258850098, 'min_ms': 102.58126258850098, 'max_ms': 102.58126258850098, 'count': 1}
+  Metrics:
+    optimal_batch_size_100_items: 32
+    optimal_batch_size_500_items: 32
+    optimal_batch_size_1000_items: 32
+
+CPU Optimization:
+  Success: True
+  Timings: {'avg_ms': 0.0, 'min_ms': 0, 'max_ms': 0, 'count': 0}
+  Metrics:
+    sequential_time_ms: 6.504535675048828
+    parallel_time_ms: 9.502172470092773
+    speedup: 0.6845314264207754
+
+Memory Optimization:
+  Success: True
+  Timings: {'avg_ms': 0.0, 'min_ms': 0, 'max_ms': 0, 'count': 0}
+  Metrics:
+    cache_hit_rate: 1.0
+
+Index Optimization:
+  Success: False
+  Error: Error in virtual void __cdecl faiss::IndexFlatCodes::add(idx_t, const float *) at D:\a\faiss-wheels\faiss-wheels\faiss\faiss\IndexFlatCodes.cpp:24: Error: 'is_trained' failed
+  Timings: {'avg_ms': 0.0, 'min_ms': 0, 'max_ms': 0, 'count': 0}
+  Metrics:
+    flat_none_build_time_ms: 3.4987926483154297
+    flat_none_search_time_ms: 0.5008935928344727
+
+API Optimization:
+  Success: True
+  Timings: {'avg_ms': 0.0, 'min_ms': 0, 'max_ms': 0, 'count': 0}
+  Metrics:
+    compression_ratio_14_bytes: 1.0
+    compression_ratio_2000_bytes: 57.142857142857146
+    compression_ratio_10000_bytes: 217.3913043478261
+
+================================================================================
+SUMMARY & RECOMMENDATIONS:
+--------------------------------------------------------------------------------
+Total: 5
+Successful: 4
+Failed: 1
+
+Recommendations:
+  - CPU usage low (21.1%). Consider increasing parallelism.

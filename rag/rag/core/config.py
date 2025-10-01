@@ -206,6 +206,142 @@ class QdrantConfig(VectorStoreConfig):
 
 
 # ============================================================================
+# Evaluation Config
+# ============================================================================
+
+
+class RAGASConfig(BaseModel):
+    """Configurazione RAGAS evaluation."""
+
+    enabled: bool = Field(default=True, description="Abilita RAGAS evaluation")
+    metrics: List[str] = Field(
+        default=["faithfulness", "answer_relevancy", "context_precision", "context_recall"],
+        description="Metriche RAGAS da calcolare"
+    )
+    model: Optional[str] = Field(default=None, description="Modello per evaluation")
+    temperature: float = Field(default=0.0, description="Temperature evaluation", ge=0, le=2)
+    batch_size: int = Field(default=10, description="Batch size evaluation", gt=0)
+
+
+class SyntheticConfig(BaseModel):
+    """Configurazione synthetic test set generation."""
+
+    num_questions: int = Field(default=50, description="Numero domande da generare", gt=0)
+    difficulty_distribution: Dict[str, float] = Field(
+        default={"easy": 0.3, "medium": 0.5, "hard": 0.2},
+        description="Distribuzione difficoltà"
+    )
+    question_types: List[str] = Field(
+        default=["factual", "reasoning", "comparison"],
+        description="Tipi di domande"
+    )
+    model: Optional[str] = Field(default=None, description="Modello per generazione")
+    temperature: float = Field(default=0.7, description="Temperature generazione", ge=0, le=2)
+
+
+# Alias for backwards compatibility
+SyntheticGenerationConfig = SyntheticConfig
+
+
+class RegressionConfig(BaseModel):
+    """Configurazione regression testing."""
+
+    enabled: bool = Field(default=True, description="Abilita regression testing")
+    baseline_path: Path = Field(
+        default=Path("data/evaluation/baseline.json"),
+        description="Path baseline"
+    )
+    alert_threshold: Dict[str, float] = Field(
+        default={
+            "faithfulness": -0.05,
+            "answer_relevancy": -0.05,
+            "context_precision": -0.05,
+            "context_recall": -0.05,
+            "latency": 0.20,
+        },
+        description="Soglie alert per regressione"
+    )
+
+
+class ABTestingConfig(BaseModel):
+    """Configurazione A/B testing."""
+
+    significance_level: float = Field(default=0.05, description="Livello significatività", ge=0, le=1)
+    min_sample_size: int = Field(default=30, description="Min sample size", gt=0)
+    parallel_execution: bool = Field(default=True, description="Esecuzione parallela")
+
+
+class EvaluationConfig(BaseModel):
+    """Configurazione completa evaluation."""
+
+    ragas: RAGASConfig = Field(default_factory=RAGASConfig)
+    synthetic: SyntheticConfig = Field(default_factory=SyntheticConfig)
+    regression: RegressionConfig = Field(default_factory=RegressionConfig)
+    ab_testing: ABTestingConfig = Field(default_factory=ABTestingConfig)
+    test_set_dir: Path = Field(default=Path("data/test_sets"), description="Directory test sets")
+    results_dir: Path = Field(default=Path("data/evaluation/results"), description="Directory results")
+    reports_dir: Path = Field(default=Path("data/evaluation/reports"), description="Directory reports")
+
+
+# ============================================================================
+# Monitoring Config
+# ============================================================================
+
+
+class MetricsCollectorConfig(BaseModel):
+    """Configurazione metrics collector."""
+
+    retention_hours: int = Field(default=24, description="Ore ritenzione metriche", gt=0)
+    max_points_in_memory: int = Field(default=100000, description="Max punti in memoria", gt=0)
+    persist_to_disk: bool = Field(default=True, description="Persisti su disco")
+    db_path: Path = Field(default=Path("logs/metrics/metrics.db"), description="Path database")
+
+
+class SystemMonitorConfig(BaseModel):
+    """Configurazione system monitor."""
+
+    cpu_threshold: float = Field(default=90.0, description="Soglia CPU %", ge=0, le=100)
+    memory_threshold: float = Field(default=80.0, description="Soglia RAM %", ge=0, le=100)
+    gpu_threshold: float = Field(default=95.0, description="Soglia GPU %", ge=0, le=100)
+    disk_threshold: float = Field(default=90.0, description="Soglia disco %", ge=0, le=100)
+    ollama_timeout: float = Field(default=5.0, description="Timeout health check Ollama", gt=0)
+
+
+class PerformanceTrackerConfig(BaseModel):
+    """Configurazione performance tracker."""
+
+    max_queries_tracked: int = Field(default=1000, description="Max query tracciate", gt=0)
+
+
+class BackgroundTasksConfig(BaseModel):
+    """Configurazione background tasks."""
+
+    metrics_interval: float = Field(default=30.0, description="Intervallo metriche (s)", gt=0)
+    health_check_interval: float = Field(default=30.0, description="Intervallo health check (s)", gt=0)
+    cleanup_interval: float = Field(default=3600.0, description="Intervallo cleanup (s)", gt=0)
+    export_interval: float = Field(default=86400.0, description="Intervallo export (s)", gt=0)
+    export_dir: Path = Field(default=Path("logs/metrics"), description="Directory export")
+
+
+class DashboardConfig(BaseModel):
+    """Configurazione dashboard."""
+
+    enable_websocket_streaming: bool = Field(default=True, description="Abilita WebSocket streaming")
+    websocket_update_interval: float = Field(default=1.0, description="Intervallo update WebSocket (s)", gt=0)
+    max_websocket_connections: int = Field(default=10, description="Max connessioni WebSocket", gt=0)
+
+
+class MonitoringConfig(BaseModel):
+    """Configurazione completa monitoring."""
+
+    metrics_collector: MetricsCollectorConfig = Field(default_factory=MetricsCollectorConfig)
+    system_monitor: SystemMonitorConfig = Field(default_factory=SystemMonitorConfig)
+    performance_tracker: PerformanceTrackerConfig = Field(default_factory=PerformanceTrackerConfig)
+    background_tasks: BackgroundTasksConfig = Field(default_factory=BackgroundTasksConfig)
+    dashboard: DashboardConfig = Field(default_factory=DashboardConfig)
+
+
+# ============================================================================
 # Pipeline Config
 # ============================================================================
 
@@ -222,6 +358,18 @@ class PipelineConfig(BaseModel):
         default_factory=ChromaConfig,
         description="Configurazione vector store"
     )
+    evaluation: Optional[EvaluationConfig] = Field(
+        default=None,
+        description="Configurazione evaluation (opzionale)"
+    )
+    monitoring: Optional[MonitoringConfig] = Field(
+        default=None,
+        description="Configurazione monitoring (opzionale)"
+    )
+
+
+# Alias for backwards compatibility
+RAGConfig = PipelineConfig
 
 
 # ============================================================================

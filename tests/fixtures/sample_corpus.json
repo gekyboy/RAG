@@ -1,0 +1,92 @@
+[
+  {
+    "id": "doc_001",
+    "content": "System initialization requires three steps: First, verify network connectivity. Second, authenticate with the central server using OAuth2. Third, download the configuration manifest and apply settings.",
+    "metadata": {
+      "source": "system_manual.pdf",
+      "section": "initialization",
+      "page": 12
+    }
+  },
+  {
+    "id": "doc_002",
+    "content": "OAuth2 authentication flow: The client requests an authorization code from the authorization server. The user grants permission. The client exchanges the code for an access token. The token is used for API requests.",
+    "metadata": {
+      "source": "auth_guide.pdf",
+      "section": "oauth",
+      "page": 5
+    }
+  },
+  {
+    "id": "doc_003",
+    "content": "Network troubleshooting: First, ping the gateway at 192.168.1.1. If that fails, check cable connections. Verify DHCP settings are enabled. Contact IT support if issues persist.",
+    "metadata": {
+      "source": "network_guide.pdf",
+      "section": "troubleshooting",
+      "page": 23
+    }
+  },
+  {
+    "id": "doc_004",
+    "content": "Configuration manifest contains system settings in YAML format. Key sections include: database connection strings, API endpoints, logging levels, and feature flags. Always validate YAML syntax before applying.",
+    "metadata": {
+      "source": "config_reference.pdf",
+      "section": "manifest",
+      "page": 8
+    }
+  },
+  {
+    "id": "doc_005",
+    "content": "Security best practices: Use strong passwords with at least 12 characters. Enable two-factor authentication. Rotate API keys every 90 days. Never commit secrets to version control.",
+    "metadata": {
+      "source": "security_policy.pdf",
+      "section": "best_practices",
+      "page": 3
+    }
+  },
+  {
+    "id": "doc_006",
+    "content": "Database backup procedures: Daily incremental backups at 2 AM. Weekly full backups on Sunday at midnight. Retention policy: keep daily backups for 7 days, weekly backups for 4 weeks. Test restoration quarterly.",
+    "metadata": {
+      "source": "ops_manual.pdf",
+      "section": "backup",
+      "page": 45
+    }
+  },
+  {
+    "id": "doc_007",
+    "content": "API rate limits: Free tier allows 100 requests per hour. Standard tier allows 1000 requests per hour. Enterprise tier has no limits. Rate limit headers: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset.",
+    "metadata": {
+      "source": "api_docs.pdf",
+      "section": "limits",
+      "page": 15
+    }
+  },
+  {
+    "id": "doc_008",
+    "content": "Logging configuration: Set LOG_LEVEL environment variable to DEBUG, INFO, WARNING, or ERROR. Logs are written to /var/log/app.log. Use log rotation to prevent disk space issues. Maximum file size: 100MB.",
+    "metadata": {
+      "source": "logging_guide.pdf",
+      "section": "configuration",
+      "page": 7
+    }
+  },
+  {
+    "id": "doc_009",
+    "content": "Deployment checklist: Run all tests, update version number, build Docker image, push to registry, update Kubernetes manifests, apply migrations, deploy to staging, run smoke tests, deploy to production.",
+    "metadata": {
+      "source": "devops_handbook.pdf",
+      "section": "deployment",
+      "page": 67
+    }
+  },
+  {
+    "id": "doc_010",
+    "content": "Monitoring alerts: CPU usage above 80% triggers warning. Memory usage above 90% triggers critical alert. Disk space below 10% triggers critical alert. Response time above 2 seconds triggers warning.",
+    "metadata": {
+      "source": "monitoring_setup.pdf",
+      "section": "alerts",
+      "page": 19
+    }
+  }
+]

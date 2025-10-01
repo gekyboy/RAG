@@ -1,0 +1,171 @@
+# RAG Evaluation Configuration
+# Configuration specifically for evaluation, testing, and quality assurance
+
+ollama:
+  host: http://localhost:11434
+  timeout: 60  # Longer timeout for evaluation
+  max_retries: 3
+  retry_delay: 1.0
+  embedding_model: bge-m3:latest
+  generation_model: llama3:8b
+
+logging:
+  level: INFO
+  log_dir: null
+  console: true
+  max_bytes: 10485760
+  backup_count: 5
+
+# Enrichment not needed for evaluation
+enrichment:
+  ner:
+    use_regex: false
+    use_llm: false
+  graph:
+    build_hierarchy: false
+    build_references: false
+    build_semantic: false
+  parallel_workers: 1
+
+# Standard retrieval for evaluation
+retrieval:
+  top_k: 5
+  weights:
+    tfidf: 0.3
+    bm25: 0.3
+    embedding: 0.4
+  use_reranker: false
+  advanced:
+    enable_query_expansion: false
+    enable_hyde: false
+    enable_compression: false
+    enable_adaptive: false
+
+# Generation optimized for evaluation
+generation:
+  prompt:
+    template: detailed
+    include_citations: true
+    max_context_length: 4000
+  llm:
+    model: null
+    temperature: 0.1  # Low temperature for consistency
+    top_p: 0.9
+    max_tokens: 500
+    stream: false
+  validation:
+    enabled: true
+    must_include_terms: []
+    max_regenerations: 2
+  # Advanced features disabled for evaluation
+  reflection:
+    enable_reflection: false
+  citation:
+    enable_citation_check: false
+  source_quality:
+    use_source_quality: false
+  conversation:
+    max_context_turns: 1
+    track_conversation_state: false
+    enable_auto_summarization: false
+  streaming:
+    track_metrics: false
+    emit_metadata_chunks: false
+    include_citations_inline: true
+    buffer_size: 1
+
+vectorstore:
+  type: chroma
+  persist_dir: data/indices/chroma_index
+  collection_name: documents
+  embedding_dimension: 1024
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 64
+
+# Evaluation-specific configuration
+evaluation:
+  # RAGAS metrics
+  ragas:
+    enabled: true
+    metrics:
+      - faithfulness
+      - answer_relevancy
+      - context_precision
+      - context_recall
+    model: null  # Use default generation_model
+    temperature: 0.0  # Deterministic evaluation
+    batch_size: 10
+
+  # Synthetic test set generation
+  synthetic:
+    num_questions: 50
+    difficulty_distribution:
+      easy: 0.3
+      medium: 0.5
+      hard: 0.2
+    question_types:
+      - factual
+      - reasoning
+      - comparison
+    model: null
+    temperature: 0.7
+
+  # Regression testing
+  regression:
+    enabled: true
+    baseline_path: data/evaluation/baseline.json
+    alert_threshold:
+      faithfulness: -0.05  # -5% degradation alert
+      answer_relevancy: -0.05
+      context_precision: -0.05
+      context_recall: -0.05
+      latency: 0.20  # +20% latency alert
+
+  # A/B testing
+  ab_testing:
+    significance_level: 0.05
+    min_sample_size: 30
+    parallel_execution: true
+
+  # Directory paths
+  test_set_dir: data/test_sets
+  results_dir: data/evaluation/results
+  reports_dir: data/evaluation/reports
+
+# Monitoring and metrics configuration
+monitoring:
+  # Metrics collector
+  metrics_collector:
+    retention_hours: 24
+    max_points_in_memory: 100000
+    persist_to_disk: true
+    db_path: logs/metrics/metrics.db
+
+  # System monitor
+  system_monitor:
+    # Alert thresholds
+    cpu_threshold: 90.0  # % CPU usage alert
+    memory_threshold: 80.0  # % RAM usage alert
+    gpu_threshold: 95.0  # % GPU usage alert
+    disk_threshold: 90.0  # % disk usage alert
+    # Ollama health check
+    ollama_timeout: 5.0
+
+  # Performance tracker
+  performance_tracker:
+    max_queries_tracked: 1000
+
+  # Background tasks
+  background_tasks:
+    metrics_interval: 30.0  # System metrics every 30s
+    health_check_interval: 30.0  # Health check every 30s
+    cleanup_interval: 3600.0  # Cleanup hourly
+    export_interval: 86400.0  # Export daily
+    export_dir: logs/metrics
+
+  # Dashboard
+  dashboard:
+    enable_websocket_streaming: true
+    websocket_update_interval: 1.0  # Update WebSocket every 1s
+    max_websocket_connections: 10

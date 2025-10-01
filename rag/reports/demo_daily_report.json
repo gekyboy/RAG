@@ -1,0 +1,45 @@
+{
+  "report_type": "daily",
+  "date": "2025-10-01",
+  "generated_at": "2025-10-01T18:14:04.590110Z",
+  "volume": {
+    "total_queries": 5,
+    "time_series": [
+      {
+        "timestamp": "2025-10-01 18:00:00",
+        "count": 5
+      }
+    ],
+    "peak_period": {
+      "timestamp": "2025-10-01 18:00:00",
+      "count": 5
+    },
+    "avg_per_period": 5.0
+  },
+  "quality": {
+    "faithfulness": 0.916,
+    "answer_relevancy": 0.88,
+    "context_precision": 0.0,
+    "context_recall": 0.0
+  },
+  "performance": {
+    "avg_latency_ms": 284.0,
+    "p95_latency_ms": 316.0,
+    "p99_latency_ms": 319.2
+  },
+  "feedback": {
+    "total_conversations": 5,
+    "total_feedback": 5,
+    "thumbs_up": 2,
+    "thumbs_down": 1,
+    "avg_rating": 4.5,
+    "feedback_rate": 100.0,
+    "period_days": 1
+  },
+  "top_queries": [],
+  "failures": {
+    "total_low_quality": 0,
+    "low_quality_rate": 0.0,
+    "common_categories": []
+  }
+}

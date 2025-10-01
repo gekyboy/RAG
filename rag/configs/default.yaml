@@ -42,6 +42,27 @@ retrieval:
   reranker_model: null
   reranker_top_k: 3
 
+  advanced:
+    # Query Expansion
+    enable_query_expansion: false
+    num_query_variants: 3
+    expansion_temperature: 0.7
+
+    # HyDE (Hypothetical Document Embeddings)
+    enable_hyde: false
+    hyde_temperature: 0.7
+
+    # Contextual Compression
+    enable_compression: false
+    compression_ratio: 0.6
+    preserve_citations: true
+
+    # Adaptive Retrieval
+    enable_adaptive: false
+    min_top_k: 3
+    max_top_k: 20
+    complexity_threshold: 0.6
+
 generation:
   prompt:
     template: detailed  # base, detailed, concise
@@ -59,6 +80,43 @@ generation:
     enabled: true
     must_include_terms: []
     max_regenerations: 2
+
+  # Advanced Generation Features
+  reflection:
+    enable_reflection: true
+    max_reflection_iterations: 2
+    reflection_threshold: 0.7
+    check_hallucinations: true
+    check_unsupported_claims: true
+    check_missing_context: true
+
+  citation:
+    enable_citation_check: true
+    min_citation_accuracy: 0.8
+    extract_claims_with_llm: true
+    require_explicit_citations: true
+    citation_pattern: '\[([^\]]+)\]'
+
+  source_quality:
+    use_source_quality: true
+    quality_weight: 0.3
+    min_relevance_score: 0.3
+    density_weight: 0.4
+    trust_weight: 0.3
+    relevance_weight: 0.3
+
+  conversation:
+    max_context_turns: 5
+    summarize_after_n_turns: 10
+    max_tokens_per_turn: 500
+    track_conversation_state: true
+    enable_auto_summarization: true
+
+  streaming:
+    track_metrics: true
+    emit_metadata_chunks: true
+    include_citations_inline: true
+    buffer_size: 1
 
 vectorstore:
   type: chroma

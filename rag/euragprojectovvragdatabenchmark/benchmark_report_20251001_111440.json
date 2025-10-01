@@ -1,0 +1,253 @@
+{
+  "timestamp": "2025-10-01T11:14:40.164659",
+  "system_info": {
+    "gpu": {
+      "available": true,
+      "info": {
+        "name": "NVIDIA RTX A4500",
+        "capability": [
+          8,
+          6
+        ],
+        "total_memory_mb": 19189.5
+      },
+      "memory": {
+        "allocated_mb": 0.0,
+        "cached_mb": 0.0,
+        "free_mb": 19189.5,
+        "total_mb": 19189.5
+      }
+    },
+    "cpu": {
+      "logical_cores": 8,
+      "physical_cores": 4,
+      "usage": {
+        "total_percent": 8.2,
+        "per_cpu": [
+          28.6,
+          14.3,
+          0.0,
+          0.0,
+          14.3,
+          0.0,
+          28.6,
+          0.0
+        ],
+        "load_avg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "memory": {
+      "process_rss_mb": 408.23828125,
+      "process_vms_mb": 708.0390625,
+      "system_total_mb": 28652.4296875,
+      "system_available_mb": 19682.25390625,
+      "system_percent": 31.3
+    }
+  },
+  "benchmarks": [
+    {
+      "name": "GPU Optimization",
+      "success": true,
+      "error": "",
+      "metrics": {
+        "optimal_batch_size_100_items": 32,
+        "optimal_batch_size_500_items": 32,
+        "optimal_batch_size_1000_items": 32,
+        "gpu_summary": {
+          "gpu_available": true,
+          "gpu_info": {
+            "name": "NVIDIA RTX A4500",
+            "capability": [
+              8,
+              6
+            ],
+            "total_memory_mb": 19189.5
+          },
+          "config": {
+            "max_batch_size": 32,
+            "use_fp16": true,
+            "target_vram_mb": 5120
+          },
+          "current_usage": {
+            "allocated_mb": 0.0,
+            "cached_mb": 0.0,
+            "free_mb": 19189.5,
+            "total_mb": 19189.5
+          },
+          "recommendations": []
+        }
+      },
+      "timings": {
+        "avg_ms": 102.58126258850098,
+        "min_ms": 102.58126258850098,
+        "max_ms": 102.58126258850098,
+        "count": 1
+      }
+    },
+    {
+      "name": "CPU Optimization",
+      "success": true,
+      "error": "",
+      "metrics": {
+        "sequential_time_ms": 6.504535675048828,
+        "parallel_time_ms": 9.502172470092773,
+        "speedup": 0.6845314264207754,
+        "cpu_summary": {
+          "cpu_count": 8,
+          "cpu_count_physical": 4,
+          "config": {
+            "num_threads": 6,
+            "use_multiprocessing": true,
+            "enable_vectorization": true
+          },
+          "current_usage": {
+            "total_percent": 21.1,
+            "per_cpu": [
+              16.7,
+              28.6,
+              16.7,
+              0.0,
+              0.0,
+              0.0,
+              16.7,
+              0.0
+            ],
+            "load_avg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recommendations": [
+            "CPU usage low (21.1%). Consider increasing parallelism."
+          ]
+        }
+      },
+      "timings": {
+        "avg_ms": 0.0,
+        "min_ms": 0,
+        "max_ms": 0,
+        "count": 0
+      }
+    },
+    {
+      "name": "Memory Optimization",
+      "success": true,
+      "error": "",
+      "metrics": {
+        "cache_hit_rate": 1.0,
+        "cache_stats": {
+          "size_mb": 0.78125,
+          "max_size_mb": 2048,
+          "num_entries": 100,
+          "hit_count": 50,
+          "miss_count": 0,
+          "hit_rate": 1.0
+        },
+        "memory_summary": {
+          "memory": {
+            "process_rss_mb": 408.68359375,
+            "process_vms_mb": 708.3203125,
+            "system_total_mb": 28652.4296875,
+            "system_available_mb": 19682.20703125,
+            "system_percent": 31.3
+          },
+          "cache": {
+            "size_mb": 0.78125,
+            "max_size_mb": 2048,
+            "num_entries": 100,
+            "hit_count": 50,
+            "miss_count": 0,
+            "hit_rate": 1.0
+          },
+          "config": {
+            "max_cache_size_mb": 2048,
+            "gc_threshold": 700,
+            "enable_streaming": true,
+            "batch_load_size": 100
+          },
+          "recommendations": []
+        }
+      },
+      "timings": {
+        "avg_ms": 0.0,
+        "min_ms": 0,
+        "max_ms": 0,
+        "count": 0
+      }
+    },
+    {
+      "name": "Index Optimization",
+      "success": false,
+      "error": "Error in virtual void __cdecl faiss::IndexFlatCodes::add(idx_t, const float *) at D:\\a\\faiss-wheels\\faiss-wheels\\faiss\\faiss\\IndexFlatCodes.cpp:24: Error: 'is_trained' failed",
+      "metrics": {
+        "flat_none_build_time_ms": 3.4987926483154297,
+        "flat_none_search_time_ms": 0.5008935928344727,
+        "flat_none_summary": {
+          "config": {
+            "index_type": "flat",
+            "quantization": "none",
+            "dimension": 1024
+          },
+          "stats": {
+            "num_embeddings": 1000,
+            "index_built": true,
+            "estimated_memory_mb": 3.90625
+          },
+          "recommendations": []
+        }
+      },
+      "timings": {
+        "avg_ms": 0.0,
+        "min_ms": 0,
+        "max_ms": 0,
+        "count": 0
+      }
+    },
+    {
+      "name": "API Optimization",
+      "success": true,
+      "error": "",
+      "metrics": {
+        "compression_ratio_14_bytes": 1.0,
+        "compression_ratio_2000_bytes": 57.142857142857146,
+        "compression_ratio_10000_bytes": 217.3913043478261,
+        "api_summary": {
+          "config": {
+            "enable_compression": true,
+            "compression_level": 6,
+            "pool_size": 10,
+            "enable_batching": true,
+            "batch_max_size": 10,
+            "enable_response_cache": true
+          },
+          "cache_stats": {
+            "hit_count": 0,
+            "miss_count": 0,
+            "hit_rate": 0,
+            "size": 128
+          },
+          "recommendations": []
+        }
+      },
+      "timings": {
+        "avg_ms": 0.0,
+        "min_ms": 0,
+        "max_ms": 0,
+        "count": 0
+      }
+    }
+  ],
+  "summary": {
+    "total_benchmarks": 5,
+    "successful": 4,
+    "failed": 1,
+    "recommendations": [
+      "CPU usage low (21.1%). Consider increasing parallelism."
+    ]
+  }
+}

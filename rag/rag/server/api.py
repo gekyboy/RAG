@@ -22,6 +22,9 @@ from ..core.config import load_config, PipelineConfig
 from ..core.logger import get_logger
 from ..core.exceptions import RAGException, OllamaError
 from ..pipeline.query_pipeline import QueryPipeline
+from ..analytics.analytics_api import router as analytics_router
+from .improvement_api import router as improvement_router
+from .visualization_api import router as visualization_router
 
 logger = get_logger(__name__)
 
@@ -39,6 +42,15 @@ app = FastAPI(
 
 # Setup CORS and error handling middleware
 setup_middleware(app)
+
+# Include analytics router
+app.include_router(analytics_router)
+
+# Include improvement router
+app.include_router(improvement_router)
+
+# Include visualization router
+app.include_router(visualization_router)
 
 # Global state
 _pipeline: Optional[QueryPipeline] = None
@@ -481,6 +493,295 @@ async def websocket_chat_endpoint(websocket: WebSocket):
     client_id = str(uuid.uuid4())
 
     await handle_websocket_chat(websocket, pipeline, client_id)
+
+
+# ============================================================================
+# Evaluation Endpoints
+# ============================================================================
+
+
+@app.post(
+    "/api/evaluation/generate-test-set",
+    tags=["evaluation"],
+    summary="Generate synthetic test set from corpus",
+)
+async def generate_test_set(
+    corpus_path: str,
+    output_path: str,
+    num_questions: Optional[int] = None,
+):
+    """
+    Generate synthetic test set from corpus using LLM.
+
+    Args:
+        corpus_path: Path to corpus JSONL file
+        output_path: Path to save generated test set
+        num_questions: Number of questions to generate (default from config)
+
+    Returns:
+        Generation status and validation report
+    """
+    try:
+        from ..evaluation.synthetic_generator import SyntheticTestGenerator
+
+        config = get_config()
+
+        # Override num_questions if provided
+        if num_questions:
+            config.evaluation.synthetic.num_questions = num_questions
+
+        generator = SyntheticTestGenerator(
+            ollama_config=config.ollama,
+            synthetic_config=config.evaluation.synthetic,
+        )
+
+        try:
+            test_set = generator.generate_from_corpus(
+                corpus_path=Path(corpus_path),
+                output_path=Path(output_path),
+            )
+
+            validation_report = generator.validate_test_set(test_set)
+
+            return {
+                "status": "ok",
+                "message": "Test set generated successfully",
+                "output_path": output_path,
+                "validation": validation_report,
+            }
+
+        finally:
+            generator.close()
+
+    except Exception as e:
+        logger.error(f"Test set generation failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Test set generation failed: {str(e)}",
+        )
+
+
+@app.post(
+    "/api/evaluation/evaluate",
+    tags=["evaluation"],
+    summary="Run evaluation on test set",
+)
+async def run_evaluation(
+    test_set_path: str,
+    corpus_path: str,
+    config_name: Optional[str] = None,
+    output_path: Optional[str] = None,
+):
+    """
+    Run comprehensive evaluation on test set.
+
+    Computes RAGAS metrics (faithfulness, relevancy, precision, recall)
+    and performance metrics (latency).
+
+    Args:
+        test_set_path: Path to test set JSONL
+        corpus_path: Path to corpus JSONL
+        config_name: Configuration name for identification
+        output_path: Optional path to save results JSON
+
+    Returns:
+        Evaluation metrics and summary
+    """
+    try:
+        from ..evaluation.test_pipeline import TestPipeline
+
+        config = get_config()
+
+        # Initialize query pipeline with corpus
+        query_pipeline = QueryPipeline(config)
+        query_pipeline.load_corpus(corpus_path)
+
+        # Initialize test pipeline
+        test_pipeline = TestPipeline(config, query_pipeline)
+
+        try:
+            metrics = test_pipeline.run_evaluation(
+                test_set_path=Path(test_set_path),
+                config_name=config_name or "api-evaluation",
+                output_path=Path(output_path) if output_path else None,
+            )
+
+            return {
+                "status": "ok",
+                "message": "Evaluation completed successfully",
+                "output_path": output_path,
+                "metrics": {
+                    "faithfulness": metrics.faithfulness,
+                    "answer_relevancy": metrics.answer_relevancy,
+                    "context_precision": metrics.context_precision,
+                    "context_recall": metrics.context_recall,
+                    "avg_latency_ms": metrics.avg_latency_ms,
+                    "p95_latency_ms": metrics.p95_latency_ms,
+                    "p99_latency_ms": metrics.p99_latency_ms,
+                    "num_questions": metrics.num_questions,
+                },
+            }
+
+        finally:
+            test_pipeline.close()
+
+    except Exception as e:
+        logger.error(f"Evaluation failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Evaluation failed: {str(e)}",
+        )
+
+
+@app.post(
+    "/api/evaluation/baseline",
+    tags=["evaluation"],
+    summary="Create baseline from evaluation",
+)
+async def create_baseline(
+    test_set_path: str,
+    corpus_path: str,
+    config_name: Optional[str] = None,
+    output_path: Optional[str] = None,
+):
+    """
+    Create baseline metrics from current evaluation.
+
+    The baseline can be used for regression testing.
+
+    Args:
+        test_set_path: Path to test set JSONL
+        corpus_path: Path to corpus JSONL
+        config_name: Configuration name
+        output_path: Path to save baseline JSON (default from config)
+
+    Returns:
+        Baseline metrics
+    """
+    try:
+        from ..evaluation.test_pipeline import TestPipeline
+
+        config = get_config()
+
+        # Initialize pipelines
+        query_pipeline = QueryPipeline(config)
+        query_pipeline.load_corpus(corpus_path)
+
+        test_pipeline = TestPipeline(config, query_pipeline)
+
+        try:
+            baseline = test_pipeline.create_baseline(
+                test_set_path=Path(test_set_path),
+                config_name=config_name or "api-baseline",
+                output_path=Path(output_path) if output_path else None,
+            )
+
+            return {
+                "status": "ok",
+                "message": "Baseline created successfully",
+                "output_path": output_path or str(config.evaluation.regression.baseline_path),
+                "baseline": {
+                    "faithfulness": baseline.faithfulness,
+                    "answer_relevancy": baseline.answer_relevancy,
+                    "context_precision": baseline.context_precision,
+                    "context_recall": baseline.context_recall,
+                    "avg_latency_ms": baseline.avg_latency_ms,
+                    "num_questions": baseline.num_questions,
+                    "git_commit": baseline.git_commit,
+                },
+            }
+
+        finally:
+            test_pipeline.close()
+
+    except Exception as e:
+        logger.error(f"Baseline creation failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Baseline creation failed: {str(e)}",
+        )
+
+
+@app.post(
+    "/api/evaluation/regression",
+    tags=["evaluation"],
+    summary="Run regression test against baseline",
+)
+async def run_regression_test(
+    test_set_path: str,
+    corpus_path: str,
+    baseline_path: Optional[str] = None,
+    config_name: Optional[str] = None,
+):
+    """
+    Run regression test against baseline metrics.
+
+    Detects quality or performance degradation.
+
+    Args:
+        test_set_path: Path to test set JSONL
+        corpus_path: Path to corpus JSONL
+        baseline_path: Path to baseline JSON (default from config)
+        config_name: Configuration name
+
+    Returns:
+        Regression test results with alerts
+    """
+    try:
+        from ..evaluation.test_pipeline import TestPipeline
+
+        config = get_config()
+
+        # Initialize pipelines
+        query_pipeline = QueryPipeline(config)
+        query_pipeline.load_corpus(corpus_path)
+
+        test_pipeline = TestPipeline(config, query_pipeline)
+
+        try:
+            result = test_pipeline.run_regression_test(
+                test_set_path=Path(test_set_path),
+                baseline_path=Path(baseline_path) if baseline_path else None,
+                config_name=config_name or "api-regression",
+            )
+
+            return {
+                "status": "ok",
+                "passed": result.passed,
+                "message": "Regression test passed" if result.passed else "Regression test failed",
+                "deltas": {
+                    "faithfulness": result.delta_faithfulness,
+                    "answer_relevancy": result.delta_answer_relevancy,
+                    "context_precision": result.delta_context_precision,
+                    "context_recall": result.delta_context_recall,
+                    "latency_percent": result.delta_latency,
+                },
+                "alerts": result.alerts,
+                "current": {
+                    "faithfulness": result.current.faithfulness,
+                    "answer_relevancy": result.current.answer_relevancy,
+                    "context_precision": result.current.context_precision,
+                    "context_recall": result.current.context_recall,
+                    "avg_latency_ms": result.current.avg_latency_ms,
+                },
+                "baseline": {
+                    "faithfulness": result.baseline.faithfulness,
+                    "answer_relevancy": result.baseline.answer_relevancy,
+                    "context_precision": result.baseline.context_precision,
+                    "context_recall": result.baseline.context_recall,
+                    "avg_latency_ms": result.baseline.avg_latency_ms,
+                },
+            }
+
+        finally:
+            test_pipeline.close()
+
+    except Exception as e:
+        logger.error(f"Regression test failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Regression test failed: {str(e)}",
+        )
 
 
 # ============================================================================

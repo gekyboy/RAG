@@ -128,11 +128,11 @@ class ResponseValidator:
             >>> valid
             True
         """
-        if not self.config.enabled:
+        if not self.config.validation.enabled:
             return True, []
 
         # Usa termini da config se non specificati
-        terms_to_check = must_include or self.config.must_include_terms
+        terms_to_check = must_include or self.config.validation.must_include_terms
 
         if not terms_to_check:
             return True, []
@@ -175,7 +175,7 @@ class ResponseValidator:
             ...     prompt, response, ["termine"]
             ... )
         """
-        if not self.config.enabled:
+        if not self.config.validation.enabled:
             return response, False, 0
 
         # Prima validazione
@@ -191,7 +191,7 @@ class ResponseValidator:
 
         final_response = response
         attempts = 0
-        max_attempts = self.config.max_regenerations
+        max_attempts = self.config.validation.max_regenerations
 
         while not is_valid and attempts < max_attempts:
             attempts += 1

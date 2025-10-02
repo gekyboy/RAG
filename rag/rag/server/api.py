@@ -85,8 +85,8 @@ async def startup_event():
         # Initialize pipeline
         _pipeline = QueryPipeline(config=_config)
 
-        # Try to load default corpus
-        default_corpus = Path("../data/corpus.quality.jsonl")
+        # Try to load default corpus (use absolute path from __file__)
+        default_corpus = Path(__file__).parent.parent.parent.parent / "data" / "corpus.quality.jsonl"
         if default_corpus.exists():
             try:
                 logger.info(f"Loading default corpus from {default_corpus}...")
@@ -455,9 +455,9 @@ async def initialize_pipeline(corpus_path: Optional[str] = None):
     global _pipeline
 
     try:
-        # Use default corpus if not provided
+        # Use default corpus if not provided (use absolute path from __file__)
         if corpus_path is None:
-            corpus_path = "../data/corpus.quality.jsonl"
+            corpus_path = str(Path(__file__).parent.parent.parent.parent / "data" / "corpus.quality.jsonl")
 
         logger.info(f"Initializing pipeline with corpus: {corpus_path}")
 

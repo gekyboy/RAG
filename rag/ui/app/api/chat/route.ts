@@ -5,7 +5,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { question, corpus_path } = body
+    const { question } = body
 
     if (!question) {
       return NextResponse.json(
@@ -15,6 +15,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Forward request to FastAPI backend
+    // Note: Backend pipeline is pre-loaded at startup, no need for corpus_path
     const response = await fetch(`${API_URL}/api/query`, {
       method: 'POST',
       headers: {
@@ -22,7 +23,6 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({
         question,
-        corpus_path: corpus_path || 'data/enriched/corpus.enriched.jsonl',
         top_k: 5,
       }),
     })

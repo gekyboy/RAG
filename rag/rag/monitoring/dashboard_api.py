@@ -441,6 +441,28 @@ async def get_query_analytics(
         )
 
 
+@router.get("/alerts")
+async def get_alerts(
+    include_resolved: bool = Query(False, description="Include resolved alerts")
+) -> JSONResponse:
+    """Get system alerts based on resource thresholds."""
+    if _system_monitor is None:
+        return JSONResponse(
+            status_code=503,
+            content={"error": "Monitoring system not initialized"}
+        )
+
+    try:
+        alerts = _system_monitor.get_alerts(include_resolved)
+        return JSONResponse(content={"alerts": alerts, "total": len(alerts)})
+    except Exception as e:
+        logger.error(f"Failed to get alerts: {e}")
+        return JSONResponse(
+            status_code=500,
+            content={"error": str(e)}
+        )
+
+
 # ============================================================================
 # WebSocket Endpoint
 # ============================================================================

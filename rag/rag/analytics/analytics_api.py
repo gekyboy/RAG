@@ -642,3 +642,31 @@ async def generate_performance_report(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to generate performance report: {str(e)}"
         )
+
+
+@router.get("/top-queries")
+async def get_top_queries(
+    limit: int = Query(10, ge=1, le=100, description="Number of top queries")
+):
+    """Get most common queries with statistics."""
+    try:
+        engine = get_analytics_engine()
+        queries = engine.get_top_queries(limit)
+        return {"queries": queries, "total": len(queries)}
+    except Exception as e:
+        logger.error(f"Failed to get top queries: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/failed-queries")
+async def get_failed_queries(
+    limit: int = Query(20, ge=1, le=100, description="Number of failed queries")
+):
+    """Get recent failed queries."""
+    try:
+        engine = get_analytics_engine()
+        queries = engine.get_failed_queries(limit)
+        return {"queries": queries, "total": len(queries)}
+    except Exception as e:
+        logger.error(f"Failed to get failed queries: {e}")
+        raise HTTPException(status_code=500, detail=str(e))

@@ -12,7 +12,10 @@ from ..core.exceptions import RAGException
 from ..retrieval.hybrid_retriever import HybridRetriever
 from ..generation.prompt_builder import PromptBuilder
 from ..generation.llm_generator import LLMGenerator
-from ..generation.validator import ResponseValidator
+from ..generation.validator import ResponseValidator, EnhancedValidationConfig
+from ..generation.self_reflection import ReflectionConfig
+from ..generation.citation_verifier import CitationConfig
+from ..generation.source_scorer import SourceScoringConfig
 
 logger = get_logger(__name__)
 
@@ -51,9 +54,24 @@ class QueryPipeline:
             self.config.ollama,
             self.config.generation.llm,
         )
+        # Convert core config objects to generation config objects
+        # This is necessary because validator expects specific Pydantic models
         self.validator = ResponseValidator(
-            self.config.generation.validation,
-            self.llm_generator,
+            config=EnhancedValidationConfig(
+                validation=self.config.generation.validation,
+                reflection=ReflectionConfig(**self.config.generation.reflection.model_dump()),
+                citation=CitationConfig(**self.config.generation.citation.model_dump()),
+                source_quality=SourceScoringConfig(
+                    use_source_quality=self.config.generation.source_quality.use_source_quality,
+                    quality_weight=self.config.generation.source_quality.quality_weight,
+                    min_relevance_score=self.config.generation.source_quality.min_relevance_score,
+                    density_weight=self.config.generation.source_quality.density_weight,
+                    trust_weight=self.config.generation.source_quality.trust_weight,
+                    relevance_weight=self.config.generation.source_quality.relevance_weight,
+                ),
+            ),
+            ollama_config=self.config.ollama,
+            generator=self.llm_generator,
         )
 
         self._indexed = False

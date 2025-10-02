@@ -605,6 +605,106 @@ class AnalyticsEngine:
         else:
             return data_sorted[f]
 
+    def get_top_queries(self, limit: int = 10) -> List[Dict[str, Any]]:
+        """
+        Get top N most common queries with stats.
+
+        Args:
+            limit: Number of top queries to return
+
+        Returns:
+            List of dicts with:
+            - query: Query text
+            - count: Number of times asked
+            - avg_latency: Average latency in ms
+            - success_rate: Percentage of successful queries
+
+        Example:
+            >>> engine = AnalyticsEngine()
+            >>> top_queries = engine.get_top_queries(limit=10)
+        """
+        if not self.db_path.exists():
+            logger.warning(f"Database not found: {self.db_path}")
+            return []
+
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+
+            cursor.execute(
+                """
+                SELECT
+                    question as query,
+                    COUNT(*) as count,
+                    AVG(latency_ms) as avg_latency,
+                    SUM(CASE WHEN error IS NULL THEN 1 ELSE 0 END) * 100.0 / COUNT(*) as success_rate
+                FROM conversations
+                GROUP BY question
+                ORDER BY count DESC
+                LIMIT ?
+                """,
+                (limit,)
+            )
+
+            return [
+                {
+                    "query": row["query"],
+                    "count": row["count"],
+                    "avg_latency": round(row["avg_latency"], 2) if row["avg_latency"] else None,
+                    "success_rate": round(row["success_rate"], 2),
+                }
+                for row in cursor.fetchall()
+            ]
+
+    def get_failed_queries(self, limit: int = 20) -> List[Dict[str, Any]]:
+        """
+        Get recent failed queries.
+
+        Args:
+            limit: Number of failed queries to return
+
+        Returns:
+            List of dicts with:
+            - query: Query text
+            - error: Error message
+            - timestamp: When the error occurred
+            - session_id: Session ID
+
+        Example:
+            >>> engine = AnalyticsEngine()
+            >>> failed = engine.get_failed_queries(limit=20)
+        """
+        if not self.db_path.exists():
+            logger.warning(f"Database not found: {self.db_path}")
+            return []
+
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+
+            cursor.execute(
+                """
+                SELECT
+                    question as query,
+                    error,
+                    timestamp,
+                    session_id
+                FROM conversations
+                WHERE error IS NOT NULL
+                ORDER BY timestamp DESC
+                LIMIT ?
+                """,
+                (limit,)
+            )
+
+            return [
+                {
+                    "query": row["query"][:200] if row["query"] else None,  # Truncate
+                    "error": row["error"],
+                    "timestamp": row["timestamp"],
+                    "session_id": row["session_id"],
+                }
+                for row in cursor.fetchall()
+            ]
+
     def _calculate_trend(self, time_series: List[Dict[str, Any]]) -> str:
         """
         Calculate trend from time series data.

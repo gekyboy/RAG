@@ -165,8 +165,10 @@ export async function getVisualizationData(
   method: 'tsne' | 'umap' | 'pca' = 'tsne',
   query?: string
 ): Promise<VisualizationData> {
-  const response = await api.get('/api/viz/projection', {
-    params: { method, n_components: 2, query },
+  const response = await api.post('/api/viz/projection', {
+    method,
+    n_components: 2,
+    query,
   })
   return response.data
 }

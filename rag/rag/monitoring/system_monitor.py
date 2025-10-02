@@ -14,6 +14,7 @@ All metrics are recorded to MetricsCollector for dashboard visualization.
 
 import time
 import psutil
+from datetime import datetime
 from typing import Dict, Any, Optional, List
 from dataclasses import dataclass
 import httpx
@@ -448,6 +449,118 @@ class SystemMonitor:
             alerts=alerts,
             timestamp=timestamp,
         )
+
+    def get_alerts(self, include_resolved: bool = False) -> List[Dict[str, Any]]:
+        """
+        Get current system alerts based on thresholds.
+
+        Args:
+            include_resolved: Whether to include resolved alerts
+
+        Returns:
+            List of alert dicts with:
+            - id: Alert identifier
+            - severity: "warning" or "critical"
+            - message: Alert message
+            - timestamp: When alert was generated
+            - resolved: Whether alert is resolved
+
+        Example:
+            >>> monitor = SystemMonitor(metrics_collector)
+            >>> alerts = monitor.get_alerts()
+        """
+        alerts = []
+        now = time.time()
+        iso_now = datetime.fromtimestamp(now).isoformat()
+
+        # Collect current metrics
+        metrics = self.collect_system_metrics()
+
+        # Check CPU
+        if metrics.cpu_percent > self.cpu_threshold:
+            alerts.append({
+                "id": "cpu_critical",
+                "severity": "critical",
+                "message": f"CPU usage critical: {metrics.cpu_percent:.1f}%",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+        elif metrics.cpu_percent > self.cpu_threshold * 0.8:
+            alerts.append({
+                "id": "cpu_warning",
+                "severity": "warning",
+                "message": f"CPU usage high: {metrics.cpu_percent:.1f}%",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+
+        # Check Memory
+        if metrics.memory_percent > self.memory_threshold:
+            alerts.append({
+                "id": "memory_critical",
+                "severity": "critical",
+                "message": f"Memory usage critical: {metrics.memory_percent:.1f}%",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+        elif metrics.memory_percent > self.memory_threshold * 0.8:
+            alerts.append({
+                "id": "memory_warning",
+                "severity": "warning",
+                "message": f"Memory usage high: {metrics.memory_percent:.1f}%",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+
+        # Check Disk
+        if metrics.disk_usage_percent > self.disk_threshold:
+            alerts.append({
+                "id": "disk_critical",
+                "severity": "critical",
+                "message": f"Disk usage critical: {metrics.disk_usage_percent:.1f}%",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+        elif metrics.disk_usage_percent > self.disk_threshold * 0.8:
+            alerts.append({
+                "id": "disk_warning",
+                "severity": "warning",
+                "message": f"Disk usage high: {metrics.disk_usage_percent:.1f}%",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+
+        # Check GPU (if available)
+        if metrics.gpu_utilization is not None:
+            if metrics.gpu_utilization > self.gpu_threshold:
+                alerts.append({
+                    "id": "gpu_critical",
+                    "severity": "critical",
+                    "message": f"GPU usage critical: {metrics.gpu_utilization:.1f}%",
+                    "timestamp": iso_now,
+                    "resolved": False
+                })
+            elif metrics.gpu_utilization > self.gpu_threshold * 0.8:
+                alerts.append({
+                    "id": "gpu_warning",
+                    "severity": "warning",
+                    "message": f"GPU usage high: {metrics.gpu_utilization:.1f}%",
+                    "timestamp": iso_now,
+                    "resolved": False
+                })
+
+        # Check Ollama
+        ollama = self.check_ollama_health()
+        if not ollama.is_healthy:
+            alerts.append({
+                "id": "ollama_down",
+                "severity": "critical",
+                "message": f"Ollama service unhealthy: {ollama.error}",
+                "timestamp": iso_now,
+                "resolved": False
+            })
+
+        return alerts
 
     # ========================================================================
     # Utilities

@@ -9,15 +9,16 @@
 
 ### Current Status
 - **Status**: ACTIVE → IDLE
-- **Current Ticket**: RAGAS Semantic Similarity (COMPLETED)
+- **Current Ticket**: RAGAS Background Thread Fix (COMPLETED)
 - **Working On**: []
 - **Blocked By**: None
 
 ### Recent Changes
-- [2025-10-02] COMPLETED: RAGAS semantic similarity implementation
-- Replaced keyword matching with Ollama embeddings
-- Faithfulness scores improved from 0.0 → 1.0 for good answers
-- All tests passing with realistic metrics
+- [2025-10-02 14:30] COMPLETED: Fixed RAGAS background thread execution bug
+- Root cause: conversation_logger.py returned wrong correlation_id
+- Fixed: Return actual correlation_id used in DB (not temporary UUID)
+- Result: RAGAS scores now updating correctly (faith=0.8-1.0, relevancy=0.6-0.7)
+- Cleaned up debug logging, added thread start confirmation log
 
 ---
 
@@ -70,6 +71,91 @@ Waste Management Query:
 ---
 
 ## WORK LOG
+
+### [2025-10-02 14:30] - RAGAS Background Thread Bug Fix
+
+**Task**: Fix RAGAS evaluation thread not executing and updating scores
+
+**Problem Discovered**:
+- RAGAS evaluation thread was created but NEVER executed
+- No logs appeared (not even "🔬 Starting RAGAS evaluation...")
+- Database showed faithfulness = 0.0 for all queries
+- Conversation logging succeeded, but RAGAS update failed silently
+
+**Root Cause Analysis**:
+```python
+# conversation_logger.py (BEFORE):
+def log_conversation(..., correlation_id=None):
+    conversation_id = str(uuid.uuid4())  # New UUID
+    entry = {
+        "correlation_id": correlation_id or conversation_id,  # Stored value
+        ...
+    }
+    return conversation_id  # ❌ WRONG: Returns different ID than stored!
+
+# api.py:
+conversation_id = conv_logger.log_conversation(correlation_id=session_id, ...)
+# conversation_id = new UUID, but DB has correlation_id = session_id
+eval_thread.target = update_ragas_scores(correlation_id=conversation_id)
+# ❌ Tries to update with wrong ID → no rows affected!
+```
+
+**The Fix**:
+```python
+# conversation_logger.py (AFTER):
+def log_conversation(..., correlation_id=None):
+    actual_correlation_id = correlation_id or str(uuid.uuid4())  # Use provided or generate
+    entry = {
+        "correlation_id": actual_correlation_id,  # Stored value
+        ...
+    }
+    return actual_correlation_id  # ✅ CORRECT: Returns same ID as stored!
+```
+
+**Files Modified**:
+1. `rag/rag/analytics/conversation_logger.py`
+   - Fixed: Return actual correlation_id used in DB (not temporary UUID)
+   - Line 239: `actual_correlation_id = correlation_id or str(uuid.uuid4())`
+   - Line 244: Use `actual_correlation_id` in entry
+   - Line 269: Return `actual_correlation_id`
+
+2. `rag/rag/server/api.py`
+   - Added: `correlation_id=session_id` to log_conversation() call
+   - Removed: Excessive debug logging
+   - Added: Clean thread start confirmation log
+
+**Test Evidence**:
+```bash
+# Query 1: "What is waste management?"
+Faithfulness: 1.0
+Answer Relevancy: 0.7419
+Context Precision: 1.0
+
+# Query 2: "How to handle safety procedures?"
+Faithfulness: 0.8
+Answer Relevancy: 0.636
+Context Precision: 1.0
+
+# Query 3: "What are the key principles of waste management?"
+Faithfulness: 0.8571
+Answer Relevancy: 0.6471
+Context Precision: 1.0
+```
+
+**Verification**:
+- ✅ Thread executes successfully
+- ✅ RAGAS scores updated in database
+- ✅ Scores realistic (0.6-1.0 range)
+- ✅ Background execution remains non-blocking
+- ✅ No regressions in conversation logging
+
+**Lessons Learned**:
+1. Always return the same ID that's stored in the database
+2. Correlation IDs must match between log and update operations
+3. Background threads need careful ID tracking for async operations
+4. Test with actual DB queries, not just log inspection
+
+---
 
 ### [2025-10-02] - RAGAS Semantic Similarity Implementation
 

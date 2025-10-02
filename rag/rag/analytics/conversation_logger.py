@@ -234,12 +234,14 @@ class ConversationLogger:
             Conversation ID (correlation_id)
         """
         import uuid
-        conversation_id = str(uuid.uuid4())
+
+        # Use provided correlation_id or generate new UUID
+        actual_correlation_id = correlation_id or str(uuid.uuid4())
 
         entry = {
             "session_id": session_id,
             "user_id": user_id,
-            "correlation_id": correlation_id or conversation_id,
+            "correlation_id": actual_correlation_id,
             "timestamp": datetime.utcnow().isoformat() + "Z",
             "question": question,
             "answer": answer,
@@ -262,9 +264,9 @@ class ConversationLogger:
         if force_flush or self._queue.qsize() >= self.batch_size:
             flushed = self.flush()
             if force_flush and flushed == 0:
-                logger.error(f"Force flush requested but failed to flush conversation {conversation_id}")
+                logger.error(f"Force flush requested but failed to flush conversation {actual_correlation_id}")
 
-        return conversation_id
+        return actual_correlation_id
 
     def add_feedback(
         self,

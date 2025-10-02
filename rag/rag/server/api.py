@@ -443,6 +443,7 @@ async def query_rag(request: QueryRequest):
             conversation_id = conv_logger.log_conversation(
                 session_id=session_id,
                 user_id=user_id,
+                correlation_id=session_id,  # Use session_id as correlation_id for consistent tracking
                 question=request.question,
                 answer=result["answer"],
                 contexts=contexts_json,
@@ -461,12 +462,14 @@ async def query_rag(request: QueryRequest):
 
                     def evaluate_and_update():
                         """Background task to evaluate and update RAGAS scores."""
+                        logger.info(f"🔬 Starting RAGAS evaluation for conversation {conversation_id}")
                         try:
-                            # Extract context strings
+                            # Extract context strings (try "content" first, fallback to "text")
                             context_strings = [
-                                ctx.get("content", "")
+                                ctx.get("content", ctx.get("text", ""))
                                 for ctx in result.get("contexts", [])
                             ]
+                            logger.info(f"📝 Extracted {len(context_strings)} contexts for RAGAS (lengths: {[len(c) for c in context_strings[:3]]})")
 
                             # Evaluate with simple heuristics
                             scores = evaluate_single_query_simple(
@@ -474,6 +477,7 @@ async def query_rag(request: QueryRequest):
                                 answer=result["answer"],
                                 contexts=context_strings
                             )
+                            logger.info(f"📊 RAGAS evaluation completed: {scores}")
 
                             # Update database with scores
                             conv_logger.update_ragas_scores(
@@ -484,17 +488,22 @@ async def query_rag(request: QueryRequest):
                                 context_recall=scores.get("context_recall")
                             )
 
-                            logger.info(f"RAGAS scores updated for conversation {conversation_id}: {scores}")
+                            logger.info(f"✅ RAGAS scores updated for conversation {conversation_id}: {scores}")
 
                         except Exception as eval_error:
-                            logger.warning(f"Background RAGAS evaluation failed: {eval_error}")
+                            logger.error(f"❌ Background RAGAS evaluation failed: {eval_error}", exc_info=True)
 
                     # Run in background thread (daemon so it doesn't block shutdown)
-                    eval_thread = threading.Thread(target=evaluate_and_update, daemon=True)
+                    eval_thread = threading.Thread(
+                        target=evaluate_and_update,
+                        name=f"ragas-eval-{conversation_id}",
+                        daemon=True
+                    )
                     eval_thread.start()
+                    logger.info(f"🧵 RAGAS evaluation thread started for conversation {conversation_id}")
 
                 except Exception as thread_error:
-                    logger.warning(f"Failed to start RAGAS evaluation thread: {thread_error}")
+                    logger.error(f"Failed to start RAGAS evaluation thread: {thread_error}", exc_info=True)
 
         except Exception as log_error:
             logger.error(
@@ -513,7 +522,7 @@ async def query_rag(request: QueryRequest):
         if request.include_contexts and result.get("contexts"):
             contexts = [
                 DocumentContext(
-                    content=ctx.get("content", ""),
+                    content=ctx.get("content", ctx.get("text", "")),
                     score=ctx.get("score", 0.0),
                     metadata=ctx.get("metadata", {}),
                 )

@@ -28,11 +28,16 @@ export async function POST(request: NextRequest) {
     })
 
     if (!response.ok) {
-      const error = await response.text()
-      return NextResponse.json(
-        { error: `Backend error: ${error}` },
-        { status: response.status }
-      )
+      try {
+        const errorData = await response.json()
+        return NextResponse.json(errorData, { status: response.status })
+      } catch {
+        const errorText = await response.text()
+        return NextResponse.json(
+          { error: errorText },
+          { status: response.status }
+        )
+      }
     }
 
     const data = await response.json()

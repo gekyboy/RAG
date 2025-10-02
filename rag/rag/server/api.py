@@ -108,8 +108,19 @@ async def startup_event():
                 from ..monitoring.dashboard_api import init_dashboard_api
 
                 metrics = MetricsCollector(_config.monitoring.metrics_collector)
-                system_mon = SystemMonitor(_config.monitoring.system_monitor)
-                perf_tracker = PerformanceTracker(_config.monitoring.performance_tracker)
+                system_mon = SystemMonitor(
+                    metrics_collector=metrics,
+                    ollama_host=_config.ollama.host,
+                    cpu_threshold=_config.monitoring.system_monitor.cpu_threshold,
+                    memory_threshold=_config.monitoring.system_monitor.memory_threshold,
+                    gpu_threshold=_config.monitoring.system_monitor.gpu_threshold,
+                    disk_threshold=_config.monitoring.system_monitor.disk_threshold,
+                    ollama_timeout=_config.monitoring.system_monitor.ollama_timeout,
+                )
+                perf_tracker = PerformanceTracker(
+                    metrics_collector=metrics,
+                    max_queries_tracked=_config.monitoring.performance_tracker.max_queries_tracked,
+                )
 
                 init_dashboard_api(metrics, system_mon, perf_tracker)
                 logger.info("✅ Monitoring system initialized")

@@ -130,14 +130,14 @@ export async function getTopQueries(limit: number = 10): Promise<TopQuery[]> {
   const response = await api.get('/api/analytics/top-queries', {
     params: { limit },
   })
-  return response.data
+  return response.data.queries || []
 }
 
 export async function getFailedQueries(limit: number = 20): Promise<FailedQuery[]> {
   const response = await api.get('/api/analytics/failed-queries', {
     params: { limit },
   })
-  return response.data
+  return response.data.queries || []
 }
 
 // System Health
@@ -157,7 +157,7 @@ export async function getSystemAlerts(
   const response = await api.get('/api/dashboard/alerts', {
     params: { include_resolved: includeResolved },
   })
-  return response.data
+  return response.data.alerts || []
 }
 
 // Visualizations

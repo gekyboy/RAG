@@ -92,11 +92,11 @@ export default function AnalyticsPage() {
       }))
     : []
 
-  // Calculate summary metrics
-  const totalQueries = analyticsMetrics?.query_volume.values.reduce((a, b) => a + b, 0) || 0
-  const avgLatency = analyticsMetrics?.avg_latency.values.reduce((a, b) => a + b, 0) / (analyticsMetrics?.avg_latency.values.length || 1) || 0
-  const successRate = analyticsMetrics?.success_rate.values[analyticsMetrics.success_rate.values.length - 1] || 0
-  const avgFaithfulness = analyticsMetrics?.ragas_scores.faithfulness.values.reduce((a, b) => a + b, 0) / (analyticsMetrics?.ragas_scores.faithfulness.values.length || 1) || 0
+  // Calculate summary metrics (with safe navigation)
+  const totalQueries = analyticsMetrics?.query_volume?.values?.reduce((a, b) => a + b, 0) || 0
+  const avgLatency = (analyticsMetrics?.avg_latency?.values?.reduce((a, b) => a + b, 0) || 0) / (analyticsMetrics?.avg_latency?.values?.length || 1)
+  const successRate = analyticsMetrics?.success_rate?.values?.[analyticsMetrics.success_rate.values.length - 1] || 0
+  const avgFaithfulness = (analyticsMetrics?.ragas_scores?.faithfulness?.values?.reduce((a, b) => a + b, 0) || 0) / (analyticsMetrics?.ragas_scores?.faithfulness?.values?.length || 1)
 
   return (
     <div className="space-y-6">

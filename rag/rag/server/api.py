@@ -25,6 +25,7 @@ from ..pipeline.query_pipeline import QueryPipeline
 from ..analytics.analytics_api import router as analytics_router
 from .improvement_api import router as improvement_router
 from .visualization_api import router as visualization_router
+from ..monitoring.dashboard_api import router as monitoring_router
 
 logger = get_logger(__name__)
 
@@ -52,6 +53,9 @@ app.include_router(improvement_router)
 # Include visualization router
 app.include_router(visualization_router)
 
+# Include monitoring router
+app.include_router(monitoring_router)
+
 # Global state
 _pipeline: Optional[QueryPipeline] = None
 _config: Optional[PipelineConfig] = None
@@ -70,8 +74,8 @@ async def startup_event():
     try:
         logger.info("Initializing RAG system...")
 
-        # Load configuration
-        config_path = Path("configs/default.yaml")
+        # Load configuration (use absolute path from this file)
+        config_path = Path(__file__).parent.parent.parent / "configs" / "default.yaml"
         if not config_path.exists():
             logger.warning(f"Config not found at {config_path}, using defaults")
             _config = PipelineConfig()
@@ -94,6 +98,23 @@ async def startup_event():
         else:
             logger.warning(f"Default corpus not found at {default_corpus}")
             logger.info("Pipeline initialized but not indexed. Use /api/initialize endpoint.")
+
+        # Initialize monitoring if config has monitoring section
+        if hasattr(_config, 'monitoring') and _config.monitoring:
+            try:
+                from ..monitoring.metrics_collector import MetricsCollector
+                from ..monitoring.system_monitor import SystemMonitor
+                from ..monitoring.performance_tracker import PerformanceTracker
+                from ..monitoring.dashboard_api import init_dashboard_api
+
+                metrics = MetricsCollector(_config.monitoring.metrics_collector)
+                system_mon = SystemMonitor(_config.monitoring.system_monitor)
+                perf_tracker = PerformanceTracker(_config.monitoring.performance_tracker)
+
+                init_dashboard_api(metrics, system_mon, perf_tracker)
+                logger.info("✅ Monitoring system initialized")
+            except Exception as e:
+                logger.warning(f"Failed to initialize monitoring: {e}")
 
         logger.info("RAG system initialized successfully")
     except Exception as e:

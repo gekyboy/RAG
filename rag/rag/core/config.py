@@ -144,12 +144,68 @@ class ValidationConfig(BaseModel):
     max_regenerations: int = Field(default=2, description="Max rigenerazioni", ge=0)
 
 
+class ReflectionConfig(BaseModel):
+    """Configurazione self-reflection."""
+
+    enable_reflection: bool = Field(default=True, description="Abilita self-reflection")
+    max_reflection_iterations: int = Field(default=2, description="Max iterazioni reflection", ge=0)
+    reflection_threshold: float = Field(default=0.7, description="Soglia qualità reflection", ge=0, le=1)
+    check_hallucinations: bool = Field(default=True, description="Controlla allucinazioni")
+    check_unsupported_claims: bool = Field(default=True, description="Controlla claim non supportati")
+    check_missing_context: bool = Field(default=True, description="Controlla contesto mancante")
+
+
+class CitationConfig(BaseModel):
+    """Configurazione citation verification."""
+
+    enable_citation_check: bool = Field(default=True, description="Abilita verifica citazioni")
+    min_citation_accuracy: float = Field(default=0.8, description="Accuratezza minima citazioni", ge=0, le=1)
+    extract_claims_with_llm: bool = Field(default=True, description="Estrai claim con LLM")
+    require_explicit_citations: bool = Field(default=True, description="Richiedi citazioni esplicite")
+    citation_pattern: str = Field(default=r'\[([^\]]+)\]', description="Pattern regex citazioni")
+
+
+class SourceQualityConfig(BaseModel):
+    """Configurazione source quality scoring."""
+
+    use_source_quality: bool = Field(default=True, description="Usa quality scoring")
+    quality_weight: float = Field(default=0.3, description="Peso qualità", ge=0, le=1)
+    min_relevance_score: float = Field(default=0.3, description="Score rilevanza minimo", ge=0, le=1)
+    density_weight: float = Field(default=0.4, description="Peso densità info", ge=0, le=1)
+    trust_weight: float = Field(default=0.3, description="Peso affidabilità", ge=0, le=1)
+    relevance_weight: float = Field(default=0.3, description="Peso rilevanza", ge=0, le=1)
+
+
+class ConversationConfig(BaseModel):
+    """Configurazione conversation handler."""
+
+    max_context_turns: int = Field(default=5, description="Max turni in contesto", gt=0)
+    summarize_after_n_turns: int = Field(default=10, description="Riassumi dopo N turni", gt=0)
+    max_tokens_per_turn: int = Field(default=500, description="Max token per turno", gt=0)
+    track_conversation_state: bool = Field(default=True, description="Traccia stato conversazione")
+    enable_auto_summarization: bool = Field(default=True, description="Abilita auto-riassunto")
+
+
+class StreamingConfig(BaseModel):
+    """Configurazione streaming."""
+
+    track_metrics: bool = Field(default=True, description="Traccia metriche streaming")
+    emit_metadata_chunks: bool = Field(default=True, description="Emetti chunk metadata")
+    include_citations_inline: bool = Field(default=True, description="Includi citazioni inline")
+    buffer_size: int = Field(default=1, description="Dimensione buffer", gt=0)
+
+
 class GenerationConfig(BaseModel):
     """Configurazione completa generation."""
 
     prompt: PromptConfig = Field(default_factory=PromptConfig)
     llm: LLMConfig = Field(default_factory=LLMConfig)
     validation: ValidationConfig = Field(default_factory=ValidationConfig)
+    reflection: ReflectionConfig = Field(default_factory=ReflectionConfig)
+    citation: CitationConfig = Field(default_factory=CitationConfig)
+    source_quality: SourceQualityConfig = Field(default_factory=SourceQualityConfig)
+    conversation: ConversationConfig = Field(default_factory=ConversationConfig)
+    streaming: StreamingConfig = Field(default_factory=StreamingConfig)
 
 
 # ============================================================================

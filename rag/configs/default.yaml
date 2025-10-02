@@ -126,3 +126,33 @@ vectorstore:
   hnsw_m: 32
   hnsw_ef_construction: 200
   hnsw_ef_search: 64
+
+# Monitoring & Dashboard
+monitoring:
+  metrics_collector:
+    retention_hours: 24
+    max_points_in_memory: 100000
+    persist_to_disk: true
+    db_path: logs/metrics/metrics.db
+
+  system_monitor:
+    cpu_threshold: 90.0
+    memory_threshold: 80.0
+    gpu_threshold: 95.0
+    disk_threshold: 90.0
+    ollama_timeout: 5.0
+
+  performance_tracker:
+    max_queries_tracked: 1000
+
+  background_tasks:
+    metrics_interval: 30.0
+    health_check_interval: 30.0
+    cleanup_interval: 3600.0
+    export_interval: 86400.0
+    export_dir: logs/metrics
+
+  dashboard:
+    enable_websocket_streaming: true
+    websocket_update_interval: 1.0
+    max_websocket_connections: 10

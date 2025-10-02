@@ -203,6 +203,115 @@ curl http://localhost:8000/health
 
 ---
 
+## 🗄️ Database & Conversation History
+
+### Database Location
+
+Le conversazioni e le metriche RAGAS sono salvate in SQLite:
+
+```bash
+# Database file location
+logs/analytics.db
+```
+
+### Interactive Query Tool
+
+Usa lo strumento interattivo per interrogare il database:
+
+```bash
+python rag/scripts/query_conversations.py
+```
+
+**Menu Options**:
+1. **Recent Conversations**: Visualizza le ultime N conversazioni
+2. **Search by Session**: Trova tutte le conversazioni per session_id
+3. **Statistics**: Metriche aggregate (RAGAS, latency, error counts)
+4. **Keyword Search**: Cerca parole chiave in domande/risposte
+5. **Export to JSON**: Esporta conversazioni in formato JSON
+6. **Custom SQL**: Esegui query SQL personalizzate
+
+**Example Usage**:
+```bash
+$ python rag/scripts/query_conversations.py
+
+=== Conversation Database Query Tool ===
+1. Recent conversations
+2. Search by session ID
+3. Statistics
+4. Keyword search
+5. Export to JSON
+6. Custom SQL query
+0. Exit
+
+Choice: 1
+How many recent conversations? 5
+
+[Shows last 5 conversations with RAGAS metrics, latency, errors]
+```
+
+### API Access to Conversations
+
+Accesso programmatico via REST API:
+
+```bash
+# List all conversations (paginated)
+curl http://localhost:8000/api/analytics/conversations?limit=10
+
+# Get specific conversation
+curl http://localhost:8000/api/analytics/conversations/session_abc123
+
+# Filter by date range
+curl "http://localhost:8000/api/analytics/conversations?startDate=2025-01-01&endDate=2025-01-31"
+
+# Filter by rating presence
+curl http://localhost:8000/api/analytics/conversations?hasRating=true
+```
+
+### Database Schema
+
+**Table**: `conversations`
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `id` | INTEGER PRIMARY KEY | Auto-increment ID |
+| `session_id` | TEXT | Conversation session identifier |
+| `user_id` | TEXT | User identifier (if available) |
+| `timestamp` | TEXT | ISO 8601 timestamp |
+| `question` | TEXT | User question |
+| `answer` | TEXT | RAG system answer |
+| `contexts` | TEXT | JSON array of retrieved contexts |
+| `metadata` | TEXT | JSON metadata (model, config, etc.) |
+| `faithfulness` | REAL | RAGAS faithfulness score (0-1) |
+| `answer_relevancy` | REAL | RAGAS answer relevancy score (0-1) |
+| `context_precision` | REAL | RAGAS context precision score (0-1) |
+| `context_recall` | REAL | RAGAS context recall score (0-1) |
+| `latency_ms` | INTEGER | Query latency in milliseconds |
+| `error` | TEXT | Error message (if query failed) |
+| `feedback_type` | TEXT | User feedback type (thumbs_up/down, rating) |
+| `feedback_rating` | INTEGER | User rating (1-5 if applicable) |
+| `feedback_comment` | TEXT | User comment text |
+
+### Direct SQLite Access
+
+```bash
+# Open database in SQLite CLI
+sqlite3 logs/analytics.db
+
+# Example queries
+sqlite> SELECT COUNT(*) FROM conversations;
+sqlite> SELECT AVG(faithfulness), AVG(answer_relevancy) FROM conversations WHERE faithfulness IS NOT NULL;
+sqlite> SELECT session_id, COUNT(*) as msg_count FROM conversations GROUP BY session_id ORDER BY msg_count DESC LIMIT 10;
+sqlite> .exit
+```
+
+### Alternative Access Methods
+
+1. **DB Browser for SQLite** (GUI): https://sqlitebrowser.org/
+2. **Python script**: Use `sqlite3` module directly
+3. **Dashboard UI**: http://localhost:3000/dashboard/conversations (when frontend running)
+
+---
+
 ## 🔍 Log e Debugging
 
 I log sono visibili direttamente nel terminal dove esegui `python start.py`:

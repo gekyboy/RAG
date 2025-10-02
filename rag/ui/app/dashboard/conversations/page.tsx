@@ -83,9 +83,9 @@ export default function ConversationsPage() {
 
   const filteredConversations = conversations.filter((conv) =>
     searchQuery
-      ? conv.messages.some((msg) =>
+      ? conv.messages?.some((msg) =>
           msg.content.toLowerCase().includes(searchQuery.toLowerCase())
-        )
+        ) || false
       : true
   )
 
@@ -209,13 +209,20 @@ export default function ConversationsPage() {
               </div>
             ) : filteredConversations.length > 0 ? (
               filteredConversations.map((conv) => {
-                const hasRating = conv.messages.some(
+                // Safety check: ensure messages array exists
+                if (!conv.messages || !Array.isArray(conv.messages)) {
+                  return null
+                }
+
+                const messages = conv.messages
+                const hasRating = messages.some(
                   (msg) => msg.feedback?.rating || msg.feedback?.thumbs
                 )
-                const avgRating =
-                  conv.messages
-                    .map((msg) => msg.feedback?.rating || 0)
-                    .reduce((a, b) => a + b, 0) / conv.messages.length
+                const avgRating = messages.length > 0
+                  ? messages
+                      .map((msg) => msg.feedback?.rating || 0)
+                      .reduce((a, b) => a + b, 0) / messages.length
+                  : 0
 
                 return (
                   <div
@@ -243,7 +250,7 @@ export default function ConversationsPage() {
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground line-clamp-2">
-                      {conv.messages[0]?.content || 'No messages'}
+                      {conv.messages?.[0]?.content || 'No messages'}
                     </p>
                     <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
                       <Clock className="w-3 h-3" />
@@ -251,7 +258,7 @@ export default function ConversationsPage() {
                     </div>
                   </div>
                 )
-              })
+              }).filter(Boolean)
             ) : (
               <div className="text-center py-12 text-muted-foreground">
                 No conversations found
@@ -300,7 +307,7 @@ export default function ConversationsPage() {
               </div>
 
               <div className="space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar">
-                {selectedConversation.messages.map((msg) => (
+                {selectedConversation.messages?.map((msg) => (
                   <div
                     key={msg.id}
                     className={cn(

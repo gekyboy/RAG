@@ -218,6 +218,24 @@ print(f"Answer: {result['answer']}")
 print(f"Sources: {len(result['contexts'])} documents")
 ```
 
+### 🗄️ Database Query Tool
+
+Interactively query conversation history stored in SQLite:
+
+```bash
+python rag/scripts/query_conversations.py
+```
+
+**Features**:
+- View recent conversations with RAGAS metrics
+- Search by session ID
+- Get statistics (avg faithfulness, latency, error rates)
+- Keyword search across questions/answers
+- Export conversations to JSON
+- Execute custom SQL queries
+
+**Database Location**: `logs/analytics.db`
+
 ### REST API
 
 ```bash
@@ -228,7 +246,24 @@ curl http://localhost:8000/health
 curl -X POST http://localhost:8000/api/query \
   -H "Content-Type: application/json" \
   -d '{"question": "What is the luminosity limit?", "top_k": 5}'
+
+# Get conversations history
+curl http://localhost:8000/api/analytics/conversations?limit=10&hasRating=true
+
+# Get specific conversation by session ID
+curl http://localhost:8000/api/analytics/conversations/abc123
+
+# Filter conversations by date range
+curl "http://localhost:8000/api/analytics/conversations?startDate=2025-01-01&endDate=2025-01-31"
 ```
+
+**API Parameters**:
+- `limit` (int, default 50): Max conversations to return
+- `offset` (int, default 0): Pagination offset
+- `startDate` (ISO string): Filter by start date
+- `endDate` (ISO string): Filter by end date
+- `hasRating` (bool): Filter by feedback presence
+- `sessionId` (string): Filter by specific session
 
 ### WebSocket Streaming
 

@@ -115,97 +115,256 @@ class FeedbackStatsResponse(BaseModel):
 
 @router.get(
     "/conversations",
-    summary="Search conversations",
-    description="Search and filter conversation history",
+    summary="Get conversations grouped by session",
+    description="Get conversations grouped by session_id with messages array",
 )
 async def get_conversations(
-    session_id: Optional[str] = Query(None, description="Filter by session ID"),
-    user_id: Optional[str] = Query(None, description="Filter by user ID"),
-    start_time: Optional[str] = Query(None, description="Start timestamp (ISO format)"),
-    end_time: Optional[str] = Query(None, description="End timestamp (ISO format)"),
-    limit: int = Query(100, ge=1, le=1000, description="Maximum results"),
+    limit: int = Query(50, ge=1, le=500, description="Maximum sessions to return"),
     offset: int = Query(0, ge=0, description="Offset for pagination"),
+    start_date: Optional[str] = Query(None, alias="startDate", description="Start date filter (ISO format)"),
+    end_date: Optional[str] = Query(None, alias="endDate", description="End date filter (ISO format)"),
+    has_rating: Optional[bool] = Query(None, alias="hasRating", description="Filter by feedback rating presence"),
+    session_id: Optional[str] = Query(None, alias="sessionId", description="Filter by specific session ID"),
 ):
     """
-    Search conversations with filters.
+    Get conversations grouped by session_id.
 
-    Supports filtering by:
-    - session_id: Find all conversations in a session
-    - user_id: Find all conversations for a user
-    - start_time/end_time: Time range filter
-    - Pagination via limit/offset
+    Returns conversations in format expected by frontend:
+    {
+      "conversations": [
+        {
+          "session_id": "abc123",
+          "messages": [
+            {"role": "user", "content": "...", "timestamp": "...", "feedback": null},
+            {"role": "assistant", "content": "...", "timestamp": "...", "metadata": {...}}
+          ],
+          "created_at": "2025-01-01T...",
+          "updated_at": "2025-01-01T...",
+          "metadata": {}
+        }
+      ],
+      "total": 100
+    }
 
     Example:
-        GET /api/analytics/conversations?session_id=abc123&limit=10
+        GET /api/analytics/conversations?limit=10&hasRating=true
     """
     try:
-        # Use conversation logger to query database
         conv_logger = get_conversation_logger()
 
-        # Query conversations with filters
-        conversations, total = conv_logger.query_conversations(
-            session_id=session_id,
-            user_id=user_id,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            offset=offset,
-        )
+        # Query database
+        with conv_logger._get_connection() as conn:
+            cursor = conn.cursor()
 
-        return {
-            "conversations": conversations,
-            "total": total,
-            "limit": limit,
-            "offset": offset,
-            "filters": {
-                "session_id": session_id,
-                "user_id": user_id,
-                "start_time": start_time,
-                "end_time": end_time,
+            # Build query
+            query = """
+                SELECT
+                    session_id,
+                    question,
+                    answer,
+                    timestamp,
+                    metadata,
+                    contexts,
+                    faithfulness,
+                    answer_relevancy,
+                    context_precision,
+                    context_recall,
+                    latency_ms,
+                    error,
+                    feedback_type,
+                    feedback_rating,
+                    feedback_comment
+                FROM conversations
+                WHERE 1=1
+            """
+            params = []
+
+            if session_id:
+                query += " AND session_id = ?"
+                params.append(session_id)
+            if start_date:
+                query += " AND datetime(timestamp) >= datetime(?)"
+                params.append(start_date)
+            if end_date:
+                query += " AND datetime(timestamp) <= datetime(?)"
+                params.append(end_date)
+            if has_rating is not None:
+                if has_rating:
+                    query += " AND feedback_rating IS NOT NULL"
+                else:
+                    query += " AND feedback_rating IS NULL"
+
+            # Get total count of unique sessions
+            count_query = f"SELECT COUNT(DISTINCT session_id) FROM ({query})"
+            cursor.execute(count_query, params)
+            total = cursor.fetchone()[0]
+
+            # Order by timestamp descending
+            query += " ORDER BY timestamp DESC"
+
+            cursor.execute(query, params)
+            rows = cursor.fetchall()
+
+            # Group conversations by session_id
+            sessions_dict = {}
+            for row in rows:
+                row_dict = dict(row)
+                sid = row_dict["session_id"]
+
+                if sid not in sessions_dict:
+                    sessions_dict[sid] = {
+                        "session_id": sid,
+                        "messages": [],
+                        "created_at": row_dict["timestamp"],
+                        "updated_at": row_dict["timestamp"],
+                        "metadata": {}
+                    }
+
+                # Add user message
+                sessions_dict[sid]["messages"].append({
+                    "role": "user",
+                    "content": row_dict["question"],
+                    "timestamp": row_dict["timestamp"],
+                    "feedback": None
+                })
+
+                # Add assistant message
+                feedback = None
+                if row_dict.get("feedback_type"):
+                    feedback = {
+                        "type": row_dict["feedback_type"],
+                        "rating": row_dict.get("feedback_rating"),
+                        "thumbs": row_dict["feedback_type"] in ["thumbs_up", "thumbs_down"],
+                        "comment": row_dict.get("feedback_comment")
+                    }
+
+                sessions_dict[sid]["messages"].append({
+                    "role": "assistant",
+                    "content": row_dict["answer"],
+                    "timestamp": row_dict["timestamp"],
+                    "feedback": feedback,
+                    "metadata": {
+                        "faithfulness": row_dict.get("faithfulness"),
+                        "answer_relevancy": row_dict.get("answer_relevancy"),
+                        "context_precision": row_dict.get("context_precision"),
+                        "latency_ms": row_dict.get("latency_ms"),
+                        "error": row_dict.get("error")
+                    }
+                })
+
+                # Update timestamps
+                if row_dict["timestamp"] < sessions_dict[sid]["created_at"]:
+                    sessions_dict[sid]["created_at"] = row_dict["timestamp"]
+                if row_dict["timestamp"] > sessions_dict[sid]["updated_at"]:
+                    sessions_dict[sid]["updated_at"] = row_dict["timestamp"]
+
+            # Convert to list and apply pagination
+            conversations_list = list(sessions_dict.values())
+            # Sort by updated_at descending
+            conversations_list.sort(key=lambda x: x["updated_at"], reverse=True)
+            paginated = conversations_list[offset:offset+limit]
+
+            return {
+                "conversations": paginated,
+                "total": total
             }
-        }
 
     except Exception as e:
-        logger.error(f"Failed to get conversations: {e}")
+        logger.error(f"Failed to get conversations: {e}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to retrieve conversations: {str(e)}"
+            detail=str(e)
         )
 
 
 @router.get(
-    "/conversations/{conversation_id}",
-    summary="Get single conversation",
-    description="Get conversation details by ID",
+    "/conversations/{session_id}",
+    summary="Get single conversation by session ID",
+    description="Get conversation details by session_id",
 )
 async def get_conversation(
-    conversation_id: int,
+    session_id: str,
 ):
     """
-    Get single conversation by ID.
+    Get single conversation by session_id.
+
+    Returns messages array with user/assistant exchanges.
 
     Example:
-        GET /api/analytics/conversations/123
+        GET /api/analytics/conversations/abc123
     """
     try:
         conv_logger = get_conversation_logger()
-        conversation = conv_logger.get_conversation(conversation_id)
 
-        if conversation is None:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"Conversation {conversation_id} not found"
-            )
+        with conv_logger._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT * FROM conversations
+                WHERE session_id = ?
+                ORDER BY timestamp ASC
+            """, (session_id,))
 
-        return conversation
+            rows = cursor.fetchall()
+            if not rows:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail=f"Conversation {session_id} not found"
+                )
+
+            messages = []
+            for row in rows:
+                row_dict = dict(row)
+
+                # User message
+                messages.append({
+                    "role": "user",
+                    "content": row_dict["question"],
+                    "timestamp": row_dict["timestamp"],
+                    "feedback": None
+                })
+
+                # Assistant message with feedback
+                feedback = None
+                if row_dict.get("feedback_type"):
+                    feedback = {
+                        "type": row_dict["feedback_type"],
+                        "rating": row_dict.get("feedback_rating"),
+                        "thumbs": row_dict["feedback_type"] in ["thumbs_up", "thumbs_down"],
+                        "comment": row_dict.get("feedback_comment")
+                    }
+
+                messages.append({
+                    "role": "assistant",
+                    "content": row_dict["answer"],
+                    "timestamp": row_dict["timestamp"],
+                    "feedback": feedback,
+                    "metadata": {
+                        "faithfulness": row_dict.get("faithfulness"),
+                        "answer_relevancy": row_dict.get("answer_relevancy"),
+                        "context_precision": row_dict.get("context_precision"),
+                        "latency_ms": row_dict.get("latency_ms"),
+                        "error": row_dict.get("error")
+                    }
+                })
+
+            first_row = dict(rows[0])
+            last_row = dict(rows[-1])
+
+            return {
+                "session_id": session_id,
+                "messages": messages,
+                "created_at": first_row["timestamp"],
+                "updated_at": last_row["timestamp"],
+                "metadata": {}
+            }
 
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Failed to get conversation: {e}")
+        logger.error(f"Failed to get conversation {session_id}: {e}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to retrieve conversation: {str(e)}"
+            detail=str(e)
         )
 
 

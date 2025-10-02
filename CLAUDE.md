@@ -231,7 +231,7 @@ A task is complete ONLY when:
 
 #### Definition of "Done"
 
-A task is complete ONLY when:
+A task is complete ONLY when ALL of these are TRUE:
 
 1. ✅ **Code written** (implementation)
 2. ✅ **Tests passing** (verification)
@@ -241,12 +241,17 @@ A task is complete ONLY when:
 6. ✅ **Logs clean** (no errors/warnings)
 7. ✅ **Agent verified** (verification-agent approval)
 8. ✅ **Evidence provided** (logs, output, screenshots)
+9. ✅ **Documentation updated** (README, QUICKSTART, code comments)
+10. ✅ **Repository cleaned** (no temp files, organized structure)
 
 **What "Done" is NOT:**
 - ❌ "Code looks good" → NOT done
 - ❌ "Tests should pass" → NOT done
 - ❌ "I fixed the issue" → NOT done
 - ❌ "No errors in my code" → NOT done
+- ❌ "Code works but docs outdated" → NOT done
+- ❌ "Feature complete but test files in root" → NOT done
+- ❌ "Tested but no usage example in docs" → NOT done
 
 
 **No evidence = No delivery**
@@ -390,15 +395,32 @@ embedding_model = config.ollama.embedding_model
    - **docs/**: Architecture, features, deployment
    - **Component**: Technical details (rag/*/README.md)
 
+### Rule: "Document While You Build"
+
+**NEVER defer documentation to later. Update immediately:**
+
+- New endpoint? → Update README API section BEFORE marking complete
+- New script? → Update QUICKSTART with usage BEFORE marking complete
+- Config change? → Document rationale in comments + CLAUDE.md
+- Design decision? → Add comment explaining WHY (not just WHAT)
+
+**Implementation is NOT complete until docs are updated.**
+
 ### When to Update Documentation
 
-**ALWAYS update docs when:**
-- Adding new features
-- Changing existing functionality
-- Deprecating components
-- Fixing bugs that affect user experience
-- Changing configuration options
-- Adding new scripts or tools
+**✅ Always document when:**
+- Adding API endpoint → Update README API section
+- Creating utility script → Update QUICKSTART with usage example
+- Changing config schema → Update config docs + migration notes
+- Making design decision → Comment explaining rationale
+- Fixing non-obvious bug → Add comment explaining root cause
+- Adding feature → Update user-facing docs (README/QUICKSTART)
+- Changing model/prompt → Document in best practices or config comments
+
+**❌ Never:**
+- "I'll document later" → NO, document NOW
+- "Code is self-documenting" → NO, add usage examples
+- "User can read code" → NO, user needs high-level guide
 
 ### Documentation Cleanup Protocol
 
@@ -432,6 +454,51 @@ embedding_model = config.ollama.embedding_model
 - Duplicate quickstarts → Consolidate into one
 - Redundant feature docs → Merge into comprehensive guide
 
+## Post-Implementation Cleanup Protocol (MANDATORY)
+
+**BEFORE marking ANY task as complete, verify ALL of these:**
+
+### Code Organization
+- [ ] Test files in `tests/` (not root)
+- [ ] Scripts in `rag/scripts/` or `tools/` (not root)
+- [ ] Temp files deleted (`test_*.json`, `verify_*.py`, etc.)
+- [ ] Config files in correct location (no duplicates in root)
+- [ ] No orphaned implementation docs in root
+
+### Documentation
+- [ ] README.md updated with new features/APIs
+- [ ] QUICKSTART.md updated with usage examples
+- [ ] CLAUDE.md updated if development workflow changed
+- [ ] Code comments added for non-obvious logic
+- [ ] Design decisions documented (why, not just what)
+
+### Verification
+- [ ] Tests passing (pytest output shown)
+- [ ] System running end-to-end (startup logs clean)
+- [ ] verification-agent approved (VETO passed)
+- [ ] Logs clean (no errors/warnings in production logs)
+- [ ] No regressions (related features still work)
+
+**NO DELIVERY without completing ALL checkboxes** ✋
+
+**Example Cleanup Actions**:
+```bash
+# Move test files to proper location
+mv test_*.json tests/fixtures/
+mv verify_*.py tests/integration/
+
+# Move utility scripts
+mv query_*.py rag/scripts/
+
+# Archive implementation docs
+mv *_IMPLEMENTATION.md docs/reports/YYYY-MM-DD-*.md
+
+# Delete temporary files
+rm -f test_response.json viz_test.json nul
+
+# Verify root is clean
+ls -1 | grep -E '^(test|verify)' || echo "✓ Root clean"
+```
 
 ## Multi-Agent System (Optional Context)
 
@@ -500,31 +567,100 @@ Status: OPEN|IN_PROGRESS|BLOCKED|TESTING|CLOSED
 
 #### Parallel Agent Execution
 
-**ALWAYS use parallel agents when:**
-- Tasks are independent
-- Multiple components need changes
-- Testing + fixing simultaneously
-- Research + implementation
+**Philosophy**: Maximize throughput by running independent tasks concurrently.
 
-**Example - Correct Approach (Parallel Agents):**
+**ALWAYS use parallel agents when:**
+- Tasks are independent (no data dependencies)
+- Multiple components need changes (different files/modules)
+- Implementation + Documentation can happen together
+- Implementation + Tests can be prepared simultaneously
+- Research + Implementation can run concurrently
+
+**Decision Matrix**:
+
+| Scenario | Parallelize? | Why | Example |
+|----------|-------------|-----|---------|
+| 2+ independent files | **YES** | Zero dependencies | Fix bug in file A + file B |
+| Implementation + Docs | **YES** | Docs don't need code to start | Feature + README update |
+| Implementation + Tests | **YES** | Test structure known upfront | Add endpoint + test suite |
+| Fix + Verification | **NO** | Must fix before verify | Fix bug → then verify works |
+| Multiple API endpoints | **YES** | Each endpoint independent | 3 CRUD endpoints in parallel |
+| Research + Complex impl | **YES** | Research informs impl async | Research patterns + draft code |
+| Sequential pipeline | **NO** | Steps depend on previous | Ingest → Enrich → Index (order matters) |
+
+**Execution Patterns**:
+
+**PATTERN 1: Investigation + Implementation**
+```
+Problem with unknown root cause? →
+- Agent A: Analyze root cause (logs, code inspection)
+- Agent B: Prepare Fix #1 (hypothesis A)
+- Agent C: Prepare Fix #2 (hypothesis B)
+→ Choose best fix based on analysis A
+```
+
+**PATTERN 2: Code + Docs + Tests in Parallel**
+```
+New feature request? →
+- Agent A: Implement feature code
+- Agent B: Draft documentation (README, QUICKSTART)
+- Agent C: Prepare test structure/fixtures
+→ Integrate all three when complete
+```
+
+**PATTERN 3: Multi-Component Fix**
+```
+Bug affects multiple components? →
+- Agent A: Fix retriever component
+- Agent B: Fix generation component
+- Agent C: Update integration tests
+→ Integrate + final E2E verification
+```
+
+**PATTERN 4: Research-Driven Implementation**
+```
+Implementation approach unclear? →
+- Agent A: Research best practices/examples
+- Agent B: Draft initial implementation
+→ Refine implementation with insights from research
+```
+
+**Parallelization Metrics (Target)**:
+- **Parallelization Rate**: >80% of parallelizable tasks executed in parallel
+- **Wait Time**: <10% of total time spent waiting for dependencies
+- **Integration Overhead**: <20% of time spent integrating parallel work
+- **Rework Rate**: <5% of tasks requiring rework due to poor coordination
+
+**Example - Correct Approach (3 Parallel Agents):**
 ```
 Master: "We have a cache persistence bug"
 
 Action: Launch 3 agents in PARALLEL:
 1. rag-retrieval-agent: "Fix save/load for ALL retrievers"
 2. rag-qa-agent: "Create test suite for cache persistence"
-3. verification-agent: "Prepare verification checklist"
+3. rag-backend-agent: "Document cache behavior in README"
 
-Wait for all 3, then integrate and final verification.
+Wait for all 3, then:
+- Integrate fixes
+- Run tests from agent 2
+- Verify with verification-agent
+- Deliver with updated docs
 ```
 
-**Example - Wrong Approach (No Agents):**
+**Example - Wrong Approach (Sequential, No Agents):**
 ```
-Master: Does fix himself, no agents
-Master: Doesn't test
-Master: Delivers broken code
-User: Finds bug ❌
+Master: Does fix himself (no agents)        ← Wrong: Not delegating
+Master: Doesn't write tests                  ← Wrong: No testing
+Master: Forgets to update docs               ← Wrong: No docs
+Master: Delivers broken code                 ← Wrong: No verification
+User: Finds bug ❌                           ← FAILURE
 ```
+
+**When NOT to Parallelize**:
+- Tasks have strict dependencies (A must complete before B starts)
+- Integration cost > time saved (very tightly coupled changes)
+- Single atomic change (one-line fix in one file)
+- Already at optimal throughput (diminishing returns)
 
 #### Agent Handoff Protocol
 
@@ -694,4 +830,4 @@ For detailed information:
 
 **Philosophy**: "The smartest solution is often the simplest one. Before adding ANY new code, ask: 'Can I just use an existing component?' If yes, DO THAT AND STOP. Over-engineering simple problems is not intelligence, it's complexity disguised as sophistication."
 
-**Version**: 5.0 | **Updated**: 2025-09-30 | **Focus**: Clean RAG architecture with KISS principles
+**Version**: 5.1 | **Updated**: 2025-10-02 | **Focus**: Enhanced parallelization, documentation discipline, mandatory cleanup protocols

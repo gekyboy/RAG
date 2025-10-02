@@ -103,6 +103,30 @@ def check_pip() -> bool:
     print_error("pip not available")
     return False
 
+def detect_cuda() -> bool:
+    """Detect if CUDA is available on the system"""
+    print_step("Detecting GPU/CUDA...")
+
+    # Method 1: Check nvidia-smi
+    code, stdout, _ = run_command(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"])
+    if code == 0 and stdout.strip():
+        gpu_name = stdout.strip().split('\n')[0]
+        print_success(f"CUDA GPU detected: {gpu_name}")
+        return True
+
+    # Method 2: Check if torch is already installed and has CUDA
+    try:
+        import torch
+        if torch.cuda.is_available():
+            gpu_name = torch.cuda.get_device_name(0)
+            print_success(f"CUDA available via PyTorch: {gpu_name}")
+            return True
+    except ImportError:
+        pass
+
+    print_warning("No CUDA GPU detected - will install CPU-only dependencies")
+    return False
+
 def create_directories():
     """Create necessary directories"""
     print_step("Creating directory structure...")
@@ -156,18 +180,33 @@ def install_dependencies():
         print_error("rag/ directory not found!")
         return False
 
-    # Install in editable mode
-    print("Installing RAG package...")
+    # Detect CUDA and choose appropriate extras
+    has_cuda = detect_cuda()
+    extras = "[gpu]" if has_cuda else ""
+
+    # Install in editable mode with appropriate extras
+    install_target = f"{rag_dir}{extras}"
+    print(f"Installing RAG package{' with GPU support' if has_cuda else ' (CPU-only)'}...")
+
     code, stdout, stderr = run_command(
-        [sys.executable, "-m", "pip", "install", "-e", str(rag_dir)],
+        [sys.executable, "-m", "pip", "install", "-e", install_target],
         capture_output=False
     )
 
     if code != 0:
         print_error("Failed to install dependencies")
+        if has_cuda:
+            print_warning("GPU installation failed, trying CPU-only fallback...")
+            code, _, _ = run_command(
+                [sys.executable, "-m", "pip", "install", "-e", str(rag_dir)],
+                capture_output=False
+            )
+            if code == 0:
+                print_success("CPU-only dependencies installed (GPU support skipped)")
+                return True
         return False
 
-    print_success("Dependencies installed")
+    print_success(f"Dependencies installed {'with GPU support' if has_cuda else '(CPU-only)'}")
     return True
 
 def check_ollama_installed() -> bool:
@@ -281,7 +320,7 @@ def setup_ollama_models() -> bool:
 
     required_models = [
         "bge-m3:latest",
-        "llama3:8b"
+        "llama3.2:3b-instruct-q4_K_M"
     ]
 
     installed_models = list_ollama_models()
@@ -339,36 +378,61 @@ def verify_installation() -> bool:
 
     return True
 
+def check_nodejs() -> bool:
+    """Check if Node.js is installed"""
+    code, stdout, _ = run_command(["node", "--version"])
+    return code == 0 and stdout.strip()
+
+def check_npm() -> bool:
+    """Check if npm is installed"""
+    code, stdout, _ = run_command(["npm", "--version"])
+    return code == 0 and stdout.strip()
+
 def print_next_steps():
     """Print next steps for the user"""
     print(f"\n{Colors.BOLD}{Colors.GREEN}{'='*60}")
     print("Setup Complete!")
     print(f"{'='*60}{Colors.END}\n")
 
+    # Print environment info
+    has_cuda = detect_cuda()
+    has_node = check_nodejs()
+    has_npm = check_npm()
+
+    print(f"{Colors.BOLD}Environment:{Colors.END}")
+    print(f"  Python: {sys.version.split()[0]}")
+    print(f"  CUDA/GPU: {'Yes' if has_cuda else 'No (CPU-only)'}")
+    print(f"  Node.js: {'Yes' if has_node else 'No (frontend unavailable)'}\n")
+
     print(f"{Colors.BOLD}Next Steps:{Colors.END}\n")
 
-    print("1. Query the RAG system:")
-    print(f"   {Colors.BLUE}cd rag{Colors.END}")
-    print(f"   {Colors.BLUE}python -m rag.scripts.query_rag --corpus ../data/corpus.jsonl --question \"Your question\"{Colors.END}\n")
+    print("1. Start FastAPI Backend:")
+    print(f"   {Colors.BLUE}python start.py --backend-only{Colors.END}")
+    print(f"   API docs: {Colors.BLUE}http://localhost:8000/docs{Colors.END}\n")
 
-    print("2. Use interactive menu:")
-    print(f"   {Colors.BLUE}cd rag{Colors.END}")
-    print(f"   {Colors.BLUE}python -m rag.scripts.interactive_menu{Colors.END}\n")
+    if has_node and has_npm:
+        print("2. Start Full Stack (Backend + Frontend):")
+        print(f"   {Colors.BLUE}python start.py{Colors.END}")
+        print(f"   Frontend: {Colors.BLUE}http://localhost:3000{Colors.END}")
+        print(f"   Backend: {Colors.BLUE}http://localhost:8000{Colors.END}\n")
+    else:
+        print("2. Start Frontend (Node.js required):")
+        print(f"   {Colors.YELLOW}Install Node.js from: https://nodejs.org/{Colors.END}")
+        print(f"   Then run: {Colors.BLUE}python start.py{Colors.END}\n")
 
-    print("3. Start FastAPI server:")
+    print("3. Query RAG Directly:")
     print(f"   {Colors.BLUE}cd rag{Colors.END}")
-    print(f"   {Colors.BLUE}python server_start.py{Colors.END}")
-    print(f"   API: {Colors.BLUE}http://localhost:8000/docs{Colors.END}\n")
-
-    print("4. Start UI (optional):")
-    print(f"   {Colors.BLUE}cd rag/ui{Colors.END}")
-    print(f"   {Colors.BLUE}npm install && npm run dev{Colors.END}")
-    print(f"   UI: {Colors.BLUE}http://localhost:3000{Colors.END}\n")
+    print(f"   {Colors.BLUE}python -m rag.scripts.query_rag --question \"Your question\"{Colors.END}\n")
 
     print(f"{Colors.BOLD}Documentation:{Colors.END}")
     print(f"  - README.md - Project overview")
-    print(f"  - CLAUDE.md - Development guide")
-    print(f"  - rag/QUICKSTART.md - Quick start tutorial\n")
+    print(f"  - QUICKSTART.md - Detailed setup guide")
+    print(f"  - CLAUDE.md - Development guide\n")
+
+    if has_cuda:
+        print(f"{Colors.GREEN}GPU acceleration enabled!{Colors.END} FAISS will use CUDA for faster vector search.\n")
+    else:
+        print(f"{Colors.YELLOW}Running in CPU mode.{Colors.END} For GPU acceleration, ensure CUDA is installed and re-run setup.py\n")
 
 def main():
     """Main setup orchestration"""

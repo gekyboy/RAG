@@ -102,12 +102,13 @@ python setup.py
 
 **What it does:**
 - ✅ Checks Python 3.11+
+- ✅ Detects CUDA/GPU and installs appropriate dependencies
 - ✅ Creates directory structure
-- ✅ Installs all Python dependencies
+- ✅ Installs all Python dependencies (CPU or GPU optimized)
 - ✅ Checks/guides Ollama installation
-- ✅ Pulls required models (bge-m3, llama3)
+- ✅ Pulls required models (bge-m3, llama3.2:3b)
 - ✅ Verifies installation
-- ✅ Shows next steps
+- ✅ Shows next steps with environment info
 
 ### Prerequisites
 
@@ -118,6 +119,32 @@ The setup script will check and guide you, but you need:
   - Windows: Download installer
   - macOS: Download .dmg
   - Linux: `curl -fsSL https://ollama.com/install.sh | sh`
+
+### 🎮 GPU/CUDA Support
+
+**setup.py automatically detects your environment** and installs the correct dependencies:
+
+#### ✅ CUDA GPU Detected
+- Installs `faiss-gpu` for hardware-accelerated vector search
+- **Up to 10x faster** retrieval on large corpora
+- Requires NVIDIA GPU with CUDA 11.x or 12.x
+
+#### 💻 CPU-Only Mode (Default)
+- Installs `faiss-cpu` (works everywhere)
+- No GPU required
+- Slightly slower but fully functional
+
+**To verify GPU support after setup:**
+```bash
+nvidia-smi  # Should show your GPU
+python -c "import faiss; print('GPU support:', faiss.get_num_gpus() > 0)"
+```
+
+**Re-run setup.py after installing CUDA** to get GPU acceleration:
+```bash
+# Install CUDA, then:
+python setup.py
+```
 
 ### Manual Installation (Alternative)
 
@@ -132,8 +159,8 @@ cd rag
 pip install -e .
 
 # 2. Pull Ollama models
-ollama pull bge-m3:latest          # Embedding model (1.2 GB)
-ollama pull llama3:8b              # Generation model (4.7 GB)
+ollama pull bge-m3:latest                    # Embedding model (1.2 GB)
+ollama pull llama3.2:3b-instruct-q4_K_M     # Generation model (2 GB)
 
 # 3. Install UI dependencies
 cd ui

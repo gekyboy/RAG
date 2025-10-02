@@ -11,11 +11,16 @@ setup(
         "pydantic>=2.6.0",
         "pyyaml>=6.0",
         "httpx>=0.27.0",
+        "requests>=2.31.0",
 
-        # Retrieval
+        # Retrieval & Vector Stores
         "scikit-learn>=1.3.0",
         "rank-bm25>=0.2.0",
         "numpy>=1.26.0",
+        "scipy>=1.11.0",
+        "faiss-cpu>=1.7.4",  # CPU-only by default, use extras for GPU
+        "chromadb>=0.4.0",
+        "qdrant-client>=1.7.0",
 
         # Enrichment
         "networkx>=3.0",
@@ -25,9 +30,12 @@ setup(
         "uvicorn[standard]>=0.23.0",
         "python-multipart>=0.0.9",
 
+        # PDF Processing
+        "pymupdf>=1.23.0",
+
         # Utilities
         "tqdm>=4.66.0",
-        "requests>=2.31.0",
+        "rich>=13.0.0",
     ],
     extras_require={
         "dev": [
@@ -39,11 +47,16 @@ setup(
             "flake8>=7.0.0",
             "mypy>=1.8.0",
         ],
-        "full": [
+        "gpu": [
+            "faiss-gpu>=1.7.4",  # Replaces faiss-cpu for GPU support
+        ],
+        "ml": [
             "torch>=2.3.0",
             "sentence-transformers>=3.0.0",
-            "chromadb>=0.5.0",
-            "pymupdf>=1.24.0",
+        ],
+        "monitoring": [
+            "psutil>=5.9.0",
+            "pynvml>=11.5.0",  # GPU monitoring
         ],
     },
     python_requires=">=3.11",

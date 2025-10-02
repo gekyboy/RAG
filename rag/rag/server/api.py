@@ -823,12 +823,25 @@ async def run_regression_test(
 
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request, exc):
-    """Handle HTTP exceptions."""
+    """Handle HTTP exceptions with support for both string and dict detail."""
+    # Handle both string and dict detail
+    if isinstance(exc.detail, dict):
+        # Extract error message from dict
+        error_msg = exc.detail.get("error") or exc.detail.get("message") or "Unknown error"
+        # Use remaining fields as details
+        details = {k: v for k, v in exc.detail.items() if k not in ["error", "message"]}
+        if not details:
+            details = None
+    else:
+        # String detail
+        error_msg = str(exc.detail)
+        details = None
+
     return JSONResponse(
         status_code=exc.status_code,
         content=ErrorResponse(
-            error=exc.detail,
-            details=None,
+            error=error_msg,
+            details=details,
             status_code=exc.status_code,
         ).model_dump(),
     )

@@ -96,12 +96,20 @@ class QueryPipeline:
             logger.error(f"❌ Errore durante l'indicizzazione: {e}")
             raise RAGException(f"Failed to index documents: {e}")
 
-    def load_corpus(self, corpus_path: str) -> None:
+    def load_corpus(
+        self,
+        corpus_path: str,
+        use_cache: bool = True,
+        force_rebuild: bool = False
+    ) -> None:
         """
         Carica e indicizza un corpus da file JSONL.
+        Supporta caching per evitare ricalcolo embeddings.
 
         Args:
             corpus_path: Path al file .jsonl
+            use_cache: Se True, prova a caricare da cache
+            force_rebuild: Se True, ignora cache e ricostruisce
 
         Raises:
             RAGException: Se il caricamento fallisce
@@ -114,8 +122,44 @@ class QueryPipeline:
         if not path.suffix == '.jsonl':
             raise RAGException(f"Expected .jsonl file, got: {path.suffix}")
 
+        # Determina path della cache
+        indices_dir = path.parent.parent / "indices"
+        index_name = path.stem  # es: "corpus.quality"
+        index_path = indices_dir / f"{index_name}.index"
+
+        # Calcola checksum del corpus
+        from ..retrieval.hybrid_retriever import HybridRetriever
+        current_checksum = HybridRetriever.compute_corpus_checksum(str(path))
+
+        # Tenta di caricare da cache (se abilitato e non force rebuild)
+        if use_cache and not force_rebuild and index_path.exists():
+            logger.info(f"Checking for cached index at {index_path}...")
+
+            # Verifica checksum
+            metadata_path = index_path / "metadata.json"
+            if metadata_path.exists():
+                try:
+                    with open(metadata_path, 'r') as f:
+                        metadata = json.load(f)
+
+                    cached_checksum = metadata.get("corpus_checksum")
+
+                    if cached_checksum == current_checksum:
+                        logger.info("✅ Cache valid, loading from disk...")
+                        if self.retriever.load_index(str(index_path)):
+                            self._indexed = True
+                            logger.info(f"✅ Loaded from cache in < 5s ({self.retriever.num_documents} documents)")
+                            return
+                        else:
+                            logger.warning("Cache load failed, rebuilding...")
+                    else:
+                        logger.info("⚠️  Corpus changed (checksum mismatch), rebuilding...")
+                except Exception as e:
+                    logger.warning(f"Cache validation failed: {e}, rebuilding...")
+
+        # Cache non disponibile o invalida → rebuild from scratch
         try:
-            logger.info(f"Caricamento corpus da {corpus_path}...")
+            logger.info(f"Building index from corpus: {corpus_path}...")
             documents = []
 
             with open(path, 'r', encoding='utf-8') as f:
@@ -134,8 +178,27 @@ class QueryPipeline:
             if not documents:
                 raise RAGException(f"No valid documents found in {corpus_path}")
 
-            logger.info(f"Caricati {len(documents)} documenti da {corpus_path}")
+            logger.info(f"Loaded {len(documents)} documents, building indices...")
             self.add_documents(documents)
+
+            # Salva cache per la prossima volta
+            if use_cache:
+                try:
+                    logger.info(f"Saving index cache to {index_path}...")
+                    self.retriever.save_index(str(index_path))
+
+                    # Aggiorna metadata con checksum
+                    metadata_path = index_path / "metadata.json"
+                    with open(metadata_path, 'r') as f:
+                        metadata = json.load(f)
+                    metadata["corpus_checksum"] = current_checksum
+                    metadata["corpus_path"] = str(path)
+                    with open(metadata_path, 'w') as f:
+                        json.dump(metadata, f, indent=2)
+
+                    logger.info("✅ Index cache saved for next startup")
+                except Exception as e:
+                    logger.warning(f"Failed to save cache (will rebuild next time): {e}")
 
         except Exception as e:
             if isinstance(e, RAGException):

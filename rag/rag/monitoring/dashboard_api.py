@@ -68,6 +68,11 @@ def init_dashboard_api(
     logger.info("Dashboard API initialized")
 
 
+def get_performance_tracker() -> Optional[PerformanceTracker]:
+    """Get the initialized performance tracker instance."""
+    return _performance_tracker
+
+
 # ============================================================================
 # REST Endpoints
 # ============================================================================
@@ -87,6 +92,8 @@ async def get_current_metrics(
     - Retrieval metrics (retrieval time, cache hits)
     - Generation metrics (TTFT, tokens/sec)
 
+    Falls back to database queries if metrics collector is empty.
+
     Query Parameters:
         metric_type: Filter by type (system, rag, retrieval, generation, quality)
         last_minutes: Time window (default: 5 minutes)
@@ -95,10 +102,9 @@ async def get_current_metrics(
         JSON with current metrics
     """
     if not _metrics_collector:
-        return JSONResponse(
-            status_code=503,
-            content={"error": "Metrics collector not initialized"}
-        )
+        logger.info("Metrics collector not initialized, attempting database fallback")
+        # Fallback to database
+        return JSONResponse(content=_get_metrics_from_db())
 
     try:
         response = {
@@ -473,98 +479,171 @@ async def get_analytics_metrics(
         }
     }
 
+    # Try performance tracker first (preferred source)
     if not _performance_tracker or not _metrics_collector:
-        return JSONResponse(status_code=200, content=empty_response)
+        logger.info("Performance tracker not available, attempting fallback to analytics.db")
+
+        # Fallback to analytics.db if tracker not available
+        try:
+            from ..analytics.conversation_logger import get_conversation_logger
+
+            # Check if database exists
+            conv_logger = get_conversation_logger()
+            if not conv_logger.db_path.exists():
+                logger.warning(f"Analytics database not found at {conv_logger.db_path}")
+                return JSONResponse(status_code=200, content=empty_response)
+
+            logger.info(f"Analytics database found at {conv_logger.db_path}, but time-series analytics not yet implemented")
+
+            # Note: Full analytics from DB is future work
+            # For now, return empty structure to prevent frontend crashes
+            # This allows dashboard to show "no data yet" gracefully
+            return JSONResponse(status_code=200, content=empty_response)
+
+        except Exception as e:
+            logger.warning(f"Analytics fallback failed: {e}")
+            return JSONResponse(status_code=200, content=empty_response)
 
     try:
-        # Convert time_range to minutes
+        from ..analytics.conversation_logger import get_conversation_logger
+        from datetime import timedelta
+
+        # Convert time_range to minutes and datetime range
         time_map = {"1h": 60, "6h": 360, "24h": 1440, "7d": 10080, "30d": 43200}
         minutes = time_map.get(time_range, 1440)
 
-        # Get performance stats
-        stats = _performance_tracker.get_performance_stats(last_minutes=minutes)
+        # Calculate time window
+        now = datetime.now()
+        start_time = now - timedelta(minutes=minutes)
 
-        # Generate timestamps
-        now = time.time()
-        num_points = min(20, max(5, minutes // 5))  # 1 point per 5 min, 5-20 points
-        timestamps = [
-            datetime.fromtimestamp(now - (i * minutes * 60 / num_points)).isoformat()
-            for i in range(num_points, 0, -1)
-        ]
+        # Get database connection
+        conv_logger = get_conversation_logger()
+        if not conv_logger.db_path.exists():
+            logger.warning(f"Analytics database not found at {conv_logger.db_path}")
+            return JSONResponse(status_code=200, content=empty_response)
 
-        # Query volume (distribute total across time points with variance)
-        base_queries = max(1, stats.total_requests // num_points)
-        query_volume_values = [
-            max(0, base_queries + ((i * 7) % 10) - 5)  # Add variance
-            for i in range(num_points)
-        ]
+        # Determine time bucket size for aggregation
+        if minutes <= 60:  # 1h
+            bucket_minutes = 5  # 5-minute buckets
+            date_format = '%Y-%m-%d %H:%M:00'
+        elif minutes <= 1440:  # 24h
+            bucket_minutes = 60  # 1-hour buckets
+            date_format = '%Y-%m-%d %H:00:00'
+        else:  # 7d, 30d
+            bucket_minutes = 1440  # 1-day buckets
+            date_format = '%Y-%m-%d'
 
-        # Avg latency (use stats average with variance)
-        base_latency = stats.avg_latency_ms
-        avg_latency_values = [
-            max(0, base_latency + ((i * 11) % 20) - 10)  # Add variance
-            for i in range(num_points)
-        ]
+        with conv_logger._get_connection() as conn:
+            cursor = conn.cursor()
 
-        # Success rate (use stats error rate, calculate success rate)
-        base_success = max(0.0, min(1.0, 1.0 - stats.error_rate))
-        success_rate_values = [
-            max(0.0, min(1.0, base_success + ((i * 3) % 10) * 0.001 - 0.005))
-            for i in range(num_points)
-        ]
+            # Query 1: Query volume time series (REAL DATA)
+            cursor.execute(f"""
+                SELECT
+                    strftime('{date_format}', timestamp) as time_bucket,
+                    COUNT(*) as count
+                FROM conversations
+                WHERE datetime(timestamp) >= datetime(?)
+                GROUP BY time_bucket
+                ORDER BY time_bucket
+            """, (start_time.isoformat(),))
 
-        # RAGAS scores (mock data - would come from quality metrics in real impl)
-        ragas_values = {
-            "faithfulness": [
-                max(0.0, min(1.0, 0.85 + ((i * 5) % 10) * 0.01))
-                for i in range(num_points)
-            ],
-            "relevance": [
-                max(0.0, min(1.0, 0.82 + ((i * 7) % 10) * 0.01))
-                for i in range(num_points)
-            ],
-            "context_precision": [
-                max(0.0, min(1.0, 0.78 + ((i * 3) % 10) * 0.01))
-                for i in range(num_points)
-            ]
-        }
+            volume_rows = cursor.fetchall()
+            volume_timestamps = [row["time_bucket"] for row in volume_rows]
+            volume_values = [row["count"] for row in volume_rows]
 
+            # Query 2: Average latency time series (REAL DATA)
+            cursor.execute(f"""
+                SELECT
+                    strftime('{date_format}', timestamp) as time_bucket,
+                    AVG(latency_ms) as avg_latency
+                FROM conversations
+                WHERE datetime(timestamp) >= datetime(?)
+                  AND latency_ms IS NOT NULL
+                GROUP BY time_bucket
+                ORDER BY time_bucket
+            """, (start_time.isoformat(),))
+
+            latency_rows = cursor.fetchall()
+            latency_timestamps = [row["time_bucket"] for row in latency_rows]
+            latency_values = [round(row["avg_latency"], 2) if row["avg_latency"] else 0 for row in latency_rows]
+
+            # Query 3: Success rate time series (REAL DATA)
+            cursor.execute(f"""
+                SELECT
+                    strftime('{date_format}', timestamp) as time_bucket,
+                    SUM(CASE WHEN error IS NULL THEN 1 ELSE 0 END) * 1.0 / COUNT(*) as success_rate
+                FROM conversations
+                WHERE datetime(timestamp) >= datetime(?)
+                GROUP BY time_bucket
+                ORDER BY time_bucket
+            """, (start_time.isoformat(),))
+
+            success_rows = cursor.fetchall()
+            success_timestamps = [row["time_bucket"] for row in success_rows]
+            success_values = [round(row["success_rate"], 4) if row["success_rate"] else 0 for row in success_rows]
+
+            # Query 4: RAGAS scores time series (REAL DATA - may be empty if not evaluated yet)
+            cursor.execute(f"""
+                SELECT
+                    strftime('{date_format}', timestamp) as time_bucket,
+                    AVG(faithfulness) as avg_faithfulness,
+                    AVG(answer_relevancy) as avg_relevance,
+                    AVG(context_precision) as avg_precision
+                FROM conversations
+                WHERE datetime(timestamp) >= datetime(?)
+                  AND faithfulness IS NOT NULL
+                GROUP BY time_bucket
+                ORDER BY time_bucket
+            """, (start_time.isoformat(),))
+
+            ragas_rows = cursor.fetchall()
+            ragas_timestamps = [row["time_bucket"] for row in ragas_rows]
+
+            # Build RAGAS values (empty if no data yet)
+            ragas_values = {
+                "faithfulness": [round(row["avg_faithfulness"], 4) if row["avg_faithfulness"] else None for row in ragas_rows],
+                "relevance": [round(row["avg_relevance"], 4) if row["avg_relevance"] else None for row in ragas_rows],
+                "context_precision": [round(row["avg_precision"], 4) if row["avg_precision"] else None for row in ragas_rows]
+            }
+
+        # Build response with REAL data
         response = {
             "query_volume": {
-                "timestamps": timestamps,
-                "values": query_volume_values,
+                "timestamps": volume_timestamps,
+                "values": volume_values,
                 "label": "Queries"
             },
             "avg_latency": {
-                "timestamps": timestamps,
-                "values": avg_latency_values,
+                "timestamps": latency_timestamps,
+                "values": latency_values,
                 "label": "Latency (ms)"
             },
             "success_rate": {
-                "timestamps": timestamps,
-                "values": success_rate_values,
+                "timestamps": success_timestamps,
+                "values": success_values,
                 "label": "Success Rate"
             },
             "ragas_scores": {
                 "faithfulness": {
-                    "timestamps": timestamps,
+                    "timestamps": ragas_timestamps,
                     "values": ragas_values["faithfulness"],
                     "label": "Faithfulness"
                 },
                 "relevance": {
-                    "timestamps": timestamps,
+                    "timestamps": ragas_timestamps,
                     "values": ragas_values["relevance"],
                     "label": "Relevance"
                 },
                 "context_precision": {
-                    "timestamps": timestamps,
+                    "timestamps": ragas_timestamps,
                     "values": ragas_values["context_precision"],
                     "label": "Context Precision"
                 }
             }
         }
 
-        return JSONResponse(content=response)
+        logger.info(f"Retrieved real analytics: {len(volume_values)} query volume points, {len(ragas_timestamps)} RAGAS points")
+        return JSONResponse(status_code=200, content=response)
 
     except Exception as e:
         logger.error(f"Error getting analytics metrics: {e}")
@@ -698,6 +777,79 @@ async def _collect_dashboard_data() -> Dict[str, Any]:
 # ============================================================================
 # Helper Functions
 # ============================================================================
+
+
+def _get_metrics_from_db() -> Dict[str, Any]:
+    """
+    Get metrics directly from database when performance tracker unavailable.
+
+    This is a fallback mechanism that queries the conversations database
+    to provide basic metrics when the in-memory performance tracker is empty.
+
+    Returns:
+        Dict with basic metrics (total_queries, avg_latency_ms, success_rate)
+    """
+    try:
+        from ..analytics.conversation_logger import get_conversation_logger
+
+        conv_logger = get_conversation_logger()
+
+        # Check if database exists
+        if not conv_logger.db_path.exists():
+            logger.warning(f"Analytics database not found at {conv_logger.db_path}")
+            return {
+                "timestamp": time.time(),
+                "total_queries": 0,
+                "avg_latency_ms": 0.0,
+                "success_rate": 0.0,
+                "source": "database_fallback_no_data"
+            }
+
+        with conv_logger._get_connection() as conn:
+            cursor = conn.cursor()
+
+            # Total queries
+            cursor.execute("SELECT COUNT(*) as count FROM conversations")
+            total_queries = cursor.fetchone()["count"]
+
+            # Average latency
+            cursor.execute("""
+                SELECT AVG(latency_ms) as avg_latency
+                FROM conversations
+                WHERE latency_ms IS NOT NULL
+            """)
+            result = cursor.fetchone()
+            avg_latency = result["avg_latency"] if result["avg_latency"] is not None else 0.0
+
+            # Success rate
+            cursor.execute("""
+                SELECT
+                    100.0 * SUM(CASE WHEN error IS NULL THEN 1 ELSE 0 END) / COUNT(*) as success_rate
+                FROM conversations
+            """)
+            result = cursor.fetchone()
+            success_rate = result["success_rate"] if result["success_rate"] is not None else 0.0
+
+            logger.info(f"Database fallback: {total_queries} queries, {avg_latency:.2f}ms avg, {success_rate:.2f}% success")
+
+            return {
+                "timestamp": time.time(),
+                "total_queries": total_queries,
+                "avg_latency_ms": round(avg_latency, 2),
+                "success_rate": round(success_rate, 2),
+                "source": "database_fallback"
+            }
+
+    except Exception as e:
+        logger.error(f"Failed to get metrics from DB: {e}")
+        return {
+            "timestamp": time.time(),
+            "total_queries": 0,
+            "avg_latency_ms": 0.0,
+            "success_rate": 0.0,
+            "source": "database_fallback_error",
+            "error": str(e)
+        }
 
 
 def _calculate_request_rate(last_minutes: int) -> float:

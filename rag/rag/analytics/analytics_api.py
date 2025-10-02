@@ -142,11 +142,19 @@ async def get_conversations(
         # Use conversation logger to query database
         conv_logger = get_conversation_logger()
 
-        # Build query (simplified - would need to extend conversation_logger)
-        # For now, return placeholder
+        # Query conversations with filters
+        conversations, total = conv_logger.query_conversations(
+            session_id=session_id,
+            user_id=user_id,
+            start_time=start_time,
+            end_time=end_time,
+            limit=limit,
+            offset=offset,
+        )
+
         return {
-            "conversations": [],
-            "total": 0,
+            "conversations": conversations,
+            "total": total,
             "limit": limit,
             "offset": offset,
             "filters": {
@@ -162,6 +170,42 @@ async def get_conversations(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to retrieve conversations: {str(e)}"
+        )
+
+
+@router.get(
+    "/conversations/{conversation_id}",
+    summary="Get single conversation",
+    description="Get conversation details by ID",
+)
+async def get_conversation(
+    conversation_id: int,
+):
+    """
+    Get single conversation by ID.
+
+    Example:
+        GET /api/analytics/conversations/123
+    """
+    try:
+        conv_logger = get_conversation_logger()
+        conversation = conv_logger.get_conversation(conversation_id)
+
+        if conversation is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Conversation {conversation_id} not found"
+            )
+
+        return conversation
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Failed to get conversation: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to retrieve conversation: {str(e)}"
         )
 
 

@@ -168,6 +168,89 @@ pytest tests/unit/test_config.py -v
 4. Show output to user
 5. Maintain 80%+ test coverage
 
+### Verification Protocol (MANDATORY)
+
+**NEVER mark work as complete without verification.**
+
+#### Before ANY Delivery
+
+A task is complete ONLY when:
+
+1. ✅ **Completeness Check**
+   - All affected files modified? (not just the one with the error)
+   - All related components updated? (if you fix retriever A, check B and C)
+   - All edge cases covered?
+
+2. ✅ **Testing Protocol**
+   - Start the system (backend + frontend if applicable)
+   - Execute the specific feature/fix
+   - Run smoke tests on related functionality
+   - Check logs for errors/warnings
+   - Verify NO regressions
+
+3. ✅ **Agent Handoff**
+   - ALWAYS use verification-agent before delivery
+   - verification-agent must test end-to-end
+   - NO delivery without verification-agent approval
+   - If verification fails, fix and re-verify
+
+#### Testing Checklist for Fixes
+
+```bash
+# For retrieval/index fixes:
+1. Clear cache: python clear_cache.py
+2. Start backend: python start.py
+3. Wait for embedding completion (100%)
+4. Check logs for "✅ Index saved successfully"
+5. Restart backend
+6. Check logs for "✅ Loaded from cache in < 5s"
+7. Make test query via API/UI
+8. Verify results returned (no errors)
+9. Check logs for NO "Index not built" errors
+
+# For UI fixes:
+1. Start full stack: python start.py
+2. Open browser to http://localhost:3000
+3. Test the specific feature/fix
+4. Check browser console for errors
+5. Test related features (regression check)
+6. Verify NO console errors
+```
+
+#### When to Test
+- **ALWAYS** after any code change
+- **BEFORE** marking task as complete
+- **BEFORE** delivering to user
+- **AFTER** any fix (to verify the fix works)
+
+#### When NOT to Deliver
+- ❌ "I think this should work" → NOT ACCEPTABLE
+- ❌ "The code looks correct" → NOT ACCEPTABLE
+- ❌ "I fixed the error message" → NOT ACCEPTABLE
+- ✅ "I tested it and here's the output" → ACCEPTABLE
+
+#### Definition of "Done"
+
+A task is complete ONLY when:
+
+1. ✅ **Code written** (implementation)
+2. ✅ **Tests passing** (verification)
+3. ✅ **System running** (integration)
+4. ✅ **Feature working** (acceptance)
+5. ✅ **No regressions** (regression testing)
+6. ✅ **Logs clean** (no errors/warnings)
+7. ✅ **Agent verified** (verification-agent approval)
+8. ✅ **Evidence provided** (logs, output, screenshots)
+
+**What "Done" is NOT:**
+- ❌ "Code looks good" → NOT done
+- ❌ "Tests should pass" → NOT done
+- ❌ "I fixed the issue" → NOT done
+- ❌ "No errors in my code" → NOT done
+
+
+**No evidence = No delivery**
+
 ### Using Core Configuration
 
 **Config System** - All settings via YAML:
@@ -277,7 +360,78 @@ embedding_model = config.ollama.embedding_model
 
 ❌ Modifying files without reading first
 ✅ Always read files before editing
+
+❌ Delivering untested code
+✅ Test before delivery, provide evidence
+
+❌ Not using agents for parallel work
+✅ Use agents as orchestrator, delegate tasks
 ```
+
+## Documentation Maintenance (MANDATORY)
+
+**Documentation is a First-Class Citizen**
+
+### Principles
+
+1. **Keep Documentation Updated**
+   - Update docs IMMEDIATELY when changing functionality
+   - Delete obsolete documentation files
+   - Consolidate redundant documentation
+   - Never let docs become stale
+
+2. **One Source of Truth**
+   - Avoid duplicate information across multiple files
+   - Consolidate overlapping docs into comprehensive guides
+   - Use references instead of duplication
+
+3. **Clear Hierarchy**
+   - **Root**: User-facing (README, QUICKSTART, CLAUDE)
+   - **docs/**: Architecture, features, deployment
+   - **Component**: Technical details (rag/*/README.md)
+
+### When to Update Documentation
+
+**ALWAYS update docs when:**
+- Adding new features
+- Changing existing functionality
+- Deprecating components
+- Fixing bugs that affect user experience
+- Changing configuration options
+- Adding new scripts or tools
+
+### Documentation Cleanup Protocol
+
+**Regularly check for:**
+- ❌ Duplicate files (multiple READMEs covering same topic)
+- ❌ Historical reports (move to docs/reports/ or delete)
+- ❌ Obsolete implementation docs (delete if superseded)
+- ❌ Outdated instructions (update or delete)
+- ❌ Redundant quickstart guides (consolidate)
+
+**When in doubt:**
+- Is this still accurate? → Update or delete
+- Is this duplicated elsewhere? → Consolidate
+- Is this historical? → Archive to docs/reports/
+- Is this user-facing? → Keep in root or update
+
+### Documentation Files to Maintain
+
+**Always keep updated:**
+- `README.md` - Main project overview with Quick Start
+- `QUICKSTART.md` - Detailed setup and usage guide
+- `CLAUDE.md` - Development instructions for AI agents
+- `rag/README.md` - Package overview
+- `rag/ui/README.md` - UI comprehensive guide
+- `docs/architecture.md` - System architecture
+
+**Archive or delete:**
+- Implementation reports → `docs/reports/`
+- Historical completion reports → `docs/reports/`
+- Obsolete deployment docs → `docs/deployment/[platform]/`
+- Duplicate quickstarts → Consolidate into one
+- Redundant feature docs → Merge into comprehensive guide
+
 
 ## Multi-Agent System (Optional Context)
 
@@ -316,6 +470,105 @@ Status: OPEN|IN_PROGRESS|BLOCKED|TESTING|CLOSED
 - **Generation**: Prompt engineering, LLM response improvements
 - **QA**: Test execution, validation, continuous monitoring
 - **DevOps**: Environment setup, Ollama configuration, deployment
+
+### Agent Orchestration Protocol (MANDATORY)
+
+**Your Role: Master Orchestrator (NOT Executor)**
+
+#### Default Mode: Orchestrator
+
+- Analyze the task
+- Delegate to specialized agents
+- Verify results
+- Coordinate handoffs
+
+**Exception**: Only execute directly if:
+- User explicitly says "YOU do X" (not "do X")
+- Task is trivial (< 30 seconds, single file, no testing needed)
+- No agent available for the task
+
+#### Agent Usage Matrix
+
+| Task Type | Agent(s) to Use | Why |
+|-----------|-----------------|-----|
+| **Any code change** | Specialist → verification-agent | Separation of concerns + quality gate |
+| **Retrieval fix/optimization** | rag-retrieval-agent → verification-agent | Retrieval expert, then verify |
+| **Backend/pipeline work** | rag-backend-agent → verification-agent | Backend expert, then verify |
+| **Testing/QA** | rag-qa-agent | Testing specialist |
+| **Bug discovery** | rag-qa-agent (proactive) | Continuous monitoring |
+| **Multiple parallel tasks** | Multiple agents in parallel | Maximize throughput |
+
+#### Parallel Agent Execution
+
+**ALWAYS use parallel agents when:**
+- Tasks are independent
+- Multiple components need changes
+- Testing + fixing simultaneously
+- Research + implementation
+
+**Example - Correct Approach (Parallel Agents):**
+```
+Master: "We have a cache persistence bug"
+
+Action: Launch 3 agents in PARALLEL:
+1. rag-retrieval-agent: "Fix save/load for ALL retrievers"
+2. rag-qa-agent: "Create test suite for cache persistence"
+3. verification-agent: "Prepare verification checklist"
+
+Wait for all 3, then integrate and final verification.
+```
+
+**Example - Wrong Approach (No Agents):**
+```
+Master: Does fix himself, no agents
+Master: Doesn't test
+Master: Delivers broken code
+User: Finds bug ❌
+```
+
+#### Agent Handoff Protocol
+
+1. **Task Assignment**
+   - Clear task description
+   - Success criteria
+   - Expected deliverables
+   - Testing requirements
+
+2. **Agent Execution**
+   - Agent implements
+   - Agent self-tests
+   - Agent reports back with evidence
+
+3. **Verification Gate**
+   - verification-agent receives deliverable
+   - Runs independent tests
+   - VETO power if quality issues
+   - Approves or sends back for fixes
+
+4. **Delivery**
+   - Master receives approved work
+   - Master does final integration check
+   - Master delivers to user with test evidence
+
+**NEVER skip verification-agent for ANY code change.**
+
+#### Proactive Bug Discovery
+
+**Trigger**: After ANY implementation work
+**Agent**: rag-qa-agent
+**Task**: "Perform smoke test on [component] and report any issues"
+
+**ALWAYS after a fix:**
+1. Test the specific fix (did it work?)
+2. Test related components (did I break something else?)
+3. Test integration points (does it work end-to-end?)
+
+**Bug Discovery Mindset**: Assume code is broken until proven working.
+- New code? → Test it
+- Fixed code? → Test the fix + related code
+- Unchanged code? → Test it anyway (regressions happen)
+
+**Don't wait for errors to appear. Go find them.**
 
 ### Verification Protocol
 **CRITICAL**: Nothing is complete without `verification-agent` approval

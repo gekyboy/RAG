@@ -134,9 +134,20 @@ class ConversationLogger:
                     query_category TEXT,
                     query_difficulty TEXT,
 
+                    -- Error tracking
+                    error TEXT,
+
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
             """)
+
+            # Add error column to existing tables (migration)
+            try:
+                cursor.execute("SELECT error FROM conversations LIMIT 1")
+            except sqlite3.OperationalError:
+                # Column doesn't exist, add it
+                logger.info("Adding 'error' column to conversations table")
+                cursor.execute("ALTER TABLE conversations ADD COLUMN error TEXT")
 
             # Create indices for fast analytics queries
             indices = [
@@ -179,11 +190,11 @@ class ConversationLogger:
         self,
         question: str,
         answer: str,
-        contexts: List[Dict[str, Any]],
+        contexts: Optional[str] = None,
         session_id: Optional[str] = None,
         user_id: Optional[str] = None,
         correlation_id: Optional[str] = None,
-        metadata: Optional[Dict[str, Any]] = None,
+        metadata: Optional[str] = None,
         faithfulness: Optional[float] = None,
         answer_relevancy: Optional[float] = None,
         context_precision: Optional[float] = None,
@@ -192,7 +203,9 @@ class ConversationLogger:
         tokens_used: Optional[int] = None,
         query_category: Optional[str] = None,
         query_difficulty: Optional[str] = None,
-    ) -> None:
+        error: Optional[str] = None,
+        force_flush: bool = False,
+    ) -> str:
         """
         Log conversation with metrics.
 
@@ -201,11 +214,11 @@ class ConversationLogger:
         Args:
             question: User question
             answer: Generated answer
-            contexts: Retrieved contexts
+            contexts: Retrieved contexts (JSON string or None)
             session_id: Optional session ID
             user_id: Optional user ID
             correlation_id: Optional correlation ID
-            metadata: Query metadata
+            metadata: Query metadata (JSON string or None)
             faithfulness: RAGAS faithfulness score (0-1)
             answer_relevancy: RAGAS answer relevancy score (0-1)
             context_precision: RAGAS context precision score (0-1)
@@ -214,16 +227,24 @@ class ConversationLogger:
             tokens_used: Number of tokens used
             query_category: Query category (e.g., "factual", "reasoning")
             query_difficulty: Query difficulty (e.g., "easy", "hard")
+            error: Optional error message for failed queries
+            force_flush: If True, immediately flush to database (bypasses batching)
+
+        Returns:
+            Conversation ID (correlation_id)
         """
+        import uuid
+        conversation_id = str(uuid.uuid4())
+
         entry = {
             "session_id": session_id,
             "user_id": user_id,
-            "correlation_id": correlation_id,
+            "correlation_id": correlation_id or conversation_id,
             "timestamp": datetime.utcnow().isoformat() + "Z",
             "question": question,
             "answer": answer,
-            "contexts": json.dumps(contexts),
-            "metadata": json.dumps(metadata or {}),
+            "contexts": contexts,
+            "metadata": metadata,
             "faithfulness": faithfulness,
             "answer_relevancy": answer_relevancy,
             "context_precision": context_precision,
@@ -232,13 +253,18 @@ class ConversationLogger:
             "tokens_used": tokens_used,
             "query_category": query_category,
             "query_difficulty": query_difficulty,
+            "error": error,
         }
 
         self._queue.put(entry)
 
-        # Flush if batch size reached
-        if self._queue.qsize() >= self.batch_size:
-            self.flush()
+        # Flush immediately if requested, or if batch size reached
+        if force_flush or self._queue.qsize() >= self.batch_size:
+            flushed = self.flush()
+            if force_flush and flushed == 0:
+                logger.error(f"Force flush requested but failed to flush conversation {conversation_id}")
+
+        return conversation_id
 
     def add_feedback(
         self,
@@ -274,6 +300,63 @@ class ConversationLogger:
             else:
                 logger.warning(f"Conversation {conversation_id} not found")
 
+    def update_ragas_scores(
+        self,
+        correlation_id: str,
+        faithfulness: Optional[float] = None,
+        answer_relevancy: Optional[float] = None,
+        context_precision: Optional[float] = None,
+        context_recall: Optional[float] = None
+    ) -> bool:
+        """
+        Update RAGAS scores for a conversation by correlation_id.
+
+        Args:
+            correlation_id: Correlation ID to update
+            faithfulness: Faithfulness score (0-1)
+            answer_relevancy: Answer relevancy score (0-1)
+            context_precision: Context precision score (0-1)
+            context_recall: Context recall score (0-1)
+
+        Returns:
+            True if update successful
+        """
+        try:
+            # Wait a bit for the entry to be flushed to DB
+            time.sleep(0.5)
+
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+
+                cursor.execute("""
+                    UPDATE conversations
+                    SET
+                        faithfulness = ?,
+                        answer_relevancy = ?,
+                        context_precision = ?,
+                        context_recall = ?
+                    WHERE correlation_id = ?
+                """, (
+                    faithfulness,
+                    answer_relevancy,
+                    context_precision,
+                    context_recall,
+                    correlation_id
+                ))
+
+                conn.commit()
+
+                if cursor.rowcount > 0:
+                    logger.debug(f"Updated RAGAS scores for correlation_id {correlation_id}")
+                    return True
+                else:
+                    logger.warning(f"Conversation with correlation_id {correlation_id} not found")
+                    return False
+
+        except Exception as e:
+            logger.error(f"Failed to update RAGAS scores: {e}")
+            return False
+
     def flush(self) -> int:
         """
         Flush queued conversations to database.
@@ -301,12 +384,12 @@ class ConversationLogger:
                         session_id, user_id, correlation_id, timestamp,
                         question, answer, contexts, metadata,
                         faithfulness, answer_relevancy, context_precision, context_recall,
-                        latency_ms, tokens_used, query_category, query_difficulty
+                        latency_ms, tokens_used, query_category, query_difficulty, error
                     ) VALUES (
                         :session_id, :user_id, :correlation_id, :timestamp,
                         :question, :answer, :contexts, :metadata,
                         :faithfulness, :answer_relevancy, :context_precision, :context_recall,
-                        :latency_ms, :tokens_used, :query_category, :query_difficulty
+                        :latency_ms, :tokens_used, :query_category, :query_difficulty, :error
                     )
                 """, entries)
 
@@ -361,6 +444,90 @@ class ConversationLogger:
                     conv["metadata"] = {}
 
             return conv
+
+    def query_conversations(
+        self,
+        session_id: Optional[str] = None,
+        user_id: Optional[str] = None,
+        start_time: Optional[str] = None,
+        end_time: Optional[str] = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> tuple[List[Dict[str, Any]], int]:
+        """
+        Query conversations with filters.
+
+        Args:
+            session_id: Filter by session ID
+            user_id: Filter by user ID
+            start_time: Start timestamp (ISO format)
+            end_time: End timestamp (ISO format)
+            limit: Maximum results
+            offset: Offset for pagination
+
+        Returns:
+            Tuple of (conversations list, total count)
+        """
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+
+            # Build WHERE clause
+            conditions = []
+            params = []
+
+            if session_id:
+                conditions.append("session_id = ?")
+                params.append(session_id)
+
+            if user_id:
+                conditions.append("user_id = ?")
+                params.append(user_id)
+
+            if start_time:
+                conditions.append("timestamp >= ?")
+                params.append(start_time)
+
+            if end_time:
+                conditions.append("timestamp <= ?")
+                params.append(end_time)
+
+            where_clause = "WHERE " + " AND ".join(conditions) if conditions else ""
+
+            # Get total count
+            cursor.execute(
+                f"SELECT COUNT(*) FROM conversations {where_clause}",
+                params
+            )
+            total = cursor.fetchone()[0]
+
+            # Get conversations
+            cursor.execute(
+                f"""
+                SELECT * FROM conversations {where_clause}
+                ORDER BY timestamp DESC
+                LIMIT ? OFFSET ?
+                """,
+                params + [limit, offset]
+            )
+
+            conversations = []
+            for row in cursor.fetchall():
+                conv = dict(row)
+                # Parse JSON fields
+                if conv.get("contexts"):
+                    try:
+                        conv["contexts"] = json.loads(conv["contexts"])
+                    except json.JSONDecodeError:
+                        conv["contexts"] = []
+                if conv.get("metadata"):
+                    try:
+                        conv["metadata"] = json.loads(conv["metadata"])
+                    except json.JSONDecodeError:
+                        conv["metadata"] = {}
+
+                conversations.append(conv)
+
+            return conversations, total
 
     def close(self) -> None:
         """Close logger and flush remaining entries."""

@@ -36,6 +36,14 @@ class QueryRequest(BaseModel):
         default=True,
         description="Include retrieved contexts in response"
     )
+    session_id: Optional[str] = Field(
+        default=None,
+        description="Optional session ID for analytics tracking"
+    )
+    user_id: Optional[str] = Field(
+        default=None,
+        description="Optional user ID for analytics tracking"
+    )
 
     class Config:
         json_schema_extra = {
@@ -43,7 +51,9 @@ class QueryRequest(BaseModel):
                 "question": "What is the luminosity limit?",
                 "top_k": 5,
                 "temperature": 0.1,
-                "include_contexts": True
+                "include_contexts": True,
+                "session_id": "session_123",
+                "user_id": "user_456"
             }
         }
 

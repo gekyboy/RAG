@@ -257,7 +257,35 @@ async def get_projection(
             metadata_fields=["doc_id", "filename", "chapter"],
         )
 
-        return scatter_data
+        # Transform to frontend format
+        frontend_response = {
+            "documents": [
+                {
+                    "id": str(point["id"]),
+                    "coords": [point["x"], point["y"]] + ([point["z"]] if "z" in point else []),
+                    "text": point.get("preview", point.get("text", "")),
+                    "metadata": {k: v for k, v in point.items()
+                                if k not in ["id", "x", "y", "z", "preview", "cluster", "text"]},
+                    "cluster": point.get("cluster", 0)
+                }
+                for point in scatter_data.get("points", [])
+            ],
+            "clusters": len(set(p.get("cluster", 0) for p in scatter_data.get("points", []))),
+            "method": request.method
+        }
+
+        # Add query_point if exists
+        if "query_point" in scatter_data:
+            qp = scatter_data["query_point"]
+            frontend_response["query_point"] = {
+                "id": str(qp.get("id", "query")),
+                "coords": [qp["x"], qp["y"]] + ([qp["z"]] if "z" in qp else []),
+                "text": qp.get("query_text", qp.get("text", "")),
+                "cluster": qp.get("cluster"),
+                "metadata": {}
+            }
+
+        return frontend_response
 
     except Exception as e:
         logger.error(f"Projection failed: {e}")

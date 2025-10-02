@@ -1,0 +1,12 @@
+{
+  "num_documents": 712,
+  "config": {
+    "weights": {
+      "tfidf": 0.3,
+      "bm25": 0.3,
+      "embedding": 0.4
+    }
+  },
+  "corpus_checksum": "776175433c8881db6cec15c72086f8fc",
+  "corpus_path": "C:\\eu\\ragprojectovv\\data\\corpus.quality.jsonl"
+}

@@ -10,6 +10,10 @@ Enhanced version with optional advanced features:
 
 from typing import List, Dict, Any, Optional
 from collections import defaultdict
+from pathlib import Path
+import pickle
+import json
+import hashlib
 
 from ..core.logger import get_logger
 from ..core.config import RetrievalConfig, OllamaConfig
@@ -342,3 +346,168 @@ Hypothetical Answer:"""
         self.embedding.clear()
         self.documents = []
         logger.info("All retriever indices cleared")
+
+    def save_index(self, index_dir: str) -> None:
+        """
+        Salva tutti gli indici su disco per evitare ricalcolo embeddings.
+
+        Args:
+            index_dir: Directory dove salvare gli indici
+
+        Raises:
+            RetrievalError: Se il salvataggio fallisce
+        """
+        try:
+            index_path = Path(index_dir)
+            index_path.mkdir(parents=True, exist_ok=True)
+
+            logger.info(f"Saving index to {index_path}...")
+
+            # Salva documenti
+            with open(index_path / "documents.pkl", "wb") as f:
+                pickle.dump(self.documents, f)
+
+            # Salva indici TF-IDF e BM25
+            with open(index_path / "tfidf.pkl", "wb") as f:
+                pickle.dump({
+                    "documents": self.tfidf.documents,
+                    "doc_freqs": self.tfidf.doc_freqs,
+                    "term_freqs": self.tfidf.term_freqs,
+                    "idf": self.tfidf.idf,
+                    "doc_norms": self.tfidf.doc_norms,
+                    "_index_built": self.tfidf._index_built,
+                }, f)
+
+            with open(index_path / "bm25.pkl", "wb") as f:
+                pickle.dump({
+                    "k1": self.bm25.k1,
+                    "b": self.bm25.b,
+                    "documents": self.bm25.documents,
+                    "doc_freqs": self.bm25.doc_freqs,
+                    "term_freqs": self.bm25.term_freqs,
+                    "doc_lens": self.bm25.doc_lens,
+                    "avgdl": self.bm25.avgdl,
+                    "idf": self.bm25.idf,
+                    "_index_built": self.bm25._index_built,
+                }, f)
+
+            # Salva embeddings (questo è il più pesante)
+            with open(index_path / "embeddings.pkl", "wb") as f:
+                pickle.dump({
+                    "embeddings": self.embedding.embeddings,
+                    "documents": self.embedding.documents,
+                    "_index_built": self.embedding._index_built,
+                }, f)
+
+            # Salva metadata
+            metadata = {
+                "num_documents": len(self.documents),
+                "config": {
+                    "weights": {
+                        "tfidf": self.config.weights.tfidf,
+                        "bm25": self.config.weights.bm25,
+                        "embedding": self.config.weights.embedding,
+                    }
+                }
+            }
+            with open(index_path / "metadata.json", "w") as f:
+                json.dump(metadata, f, indent=2)
+
+            logger.info(f"✅ Index saved successfully ({len(self.documents)} documents)")
+
+        except Exception as e:
+            logger.error(f"Failed to save index: {e}")
+            raise RetrievalError(f"Index save failed: {e}")
+
+    def load_index(self, index_dir: str) -> bool:
+        """
+        Carica indici salvati da disco (molto più veloce del rebuild).
+
+        Args:
+            index_dir: Directory contenente gli indici
+
+        Returns:
+            True se caricamento riuscito, False altrimenti
+
+        Raises:
+            RetrievalError: Se il caricamento fallisce in modo critico
+        """
+        try:
+            index_path = Path(index_dir)
+
+            if not index_path.exists():
+                logger.info(f"No index found at {index_path}")
+                return False
+
+            # Verifica che tutti i file necessari esistano
+            required_files = ["documents.pkl", "tfidf.pkl", "bm25.pkl", "embeddings.pkl", "metadata.json"]
+            for filename in required_files:
+                if not (index_path / filename).exists():
+                    logger.warning(f"Missing index file: {filename}")
+                    return False
+
+            logger.info(f"Loading index from {index_path}...")
+
+            # Carica documenti
+            with open(index_path / "documents.pkl", "rb") as f:
+                self.documents = pickle.load(f)
+
+            # Carica TF-IDF
+            with open(index_path / "tfidf.pkl", "rb") as f:
+                tfidf_data = pickle.load(f)
+                self.tfidf.documents = tfidf_data["documents"]
+                self.tfidf.doc_freqs = tfidf_data["doc_freqs"]
+                self.tfidf.term_freqs = tfidf_data["term_freqs"]
+                self.tfidf.idf = tfidf_data["idf"]
+                self.tfidf.doc_norms = tfidf_data["doc_norms"]
+                self.tfidf._index_built = tfidf_data["_index_built"]
+
+            # Carica BM25
+            with open(index_path / "bm25.pkl", "rb") as f:
+                bm25_data = pickle.load(f)
+                self.bm25.k1 = bm25_data["k1"]
+                self.bm25.b = bm25_data["b"]
+                self.bm25.documents = bm25_data["documents"]
+                self.bm25.doc_freqs = bm25_data["doc_freqs"]
+                self.bm25.term_freqs = bm25_data["term_freqs"]
+                self.bm25.doc_lens = bm25_data["doc_lens"]
+                self.bm25.avgdl = bm25_data["avgdl"]
+                self.bm25.idf = bm25_data["idf"]
+                self.bm25._index_built = bm25_data["_index_built"]
+
+            # Carica embeddings (questo richiede più tempo ma molto meno del rebuild)
+            with open(index_path / "embeddings.pkl", "rb") as f:
+                embedding_data = pickle.load(f)
+                self.embedding.embeddings = embedding_data["embeddings"]
+                self.embedding.documents = embedding_data["documents"]
+                self.embedding._index_built = embedding_data.get("_index_built", True)
+
+            # Carica metadata
+            with open(index_path / "metadata.json", "r") as f:
+                metadata = json.load(f)
+
+            logger.info(f"✅ Index loaded successfully ({metadata['num_documents']} documents)")
+            return True
+
+        except Exception as e:
+            logger.error(f"Failed to load index: {e}")
+            logger.info("Will rebuild index from scratch")
+            return False
+
+    @staticmethod
+    def compute_corpus_checksum(corpus_path: str) -> str:
+        """
+        Calcola checksum MD5 del file corpus per detectare cambiamenti.
+
+        Args:
+            corpus_path: Path al file corpus
+
+        Returns:
+            Checksum MD5 hex string
+        """
+        md5_hash = hashlib.md5()
+        with open(corpus_path, "rb") as f:
+            # Leggi in chunks per file grandi
+            for chunk in iter(lambda: f.read(4096), b""):
+                md5_hash.update(chunk)
+        return md5_hash.hexdigest()

@@ -69,21 +69,21 @@ export default function AnalyticsPage() {
   }
 
   // Transform data for charts
-  const queryVolumeData = analyticsMetrics?.query_volume
+  const queryVolumeData = analyticsMetrics?.query_volume?.timestamps?.length
     ? analyticsMetrics.query_volume.timestamps.map((timestamp, i) => ({
         time: new Date(timestamp).toLocaleTimeString(),
         queries: analyticsMetrics.query_volume.values[i],
       }))
     : []
 
-  const latencyData = analyticsMetrics?.avg_latency
+  const latencyData = analyticsMetrics?.avg_latency?.timestamps?.length
     ? analyticsMetrics.avg_latency.timestamps.map((timestamp, i) => ({
         time: new Date(timestamp).toLocaleTimeString(),
         latency: analyticsMetrics.avg_latency.values[i],
       }))
     : []
 
-  const ragasData = analyticsMetrics?.ragas_scores
+  const ragasData = analyticsMetrics?.ragas_scores?.faithfulness?.timestamps?.length
     ? analyticsMetrics.ragas_scores.faithfulness.timestamps.map((timestamp, i) => ({
         time: new Date(timestamp).toLocaleTimeString(),
         faithfulness: analyticsMetrics.ragas_scores.faithfulness.values[i],
@@ -224,7 +224,9 @@ export default function AnalyticsPage() {
               sortable: true,
               width: 'w-32',
               render: (row) => (
-                <span className="text-muted-foreground">{row.avg_latency.toFixed(0)}ms</span>
+                <span className="text-muted-foreground">
+                  {row.avg_latency != null ? `${row.avg_latency.toFixed(0)}ms` : 'N/A'}
+                </span>
               ),
             },
             {
@@ -233,8 +235,8 @@ export default function AnalyticsPage() {
               sortable: true,
               width: 'w-32',
               render: (row) => (
-                <span className={row.success_rate > 0.95 ? 'text-green-500' : 'text-yellow-500'}>
-                  {(row.success_rate * 100).toFixed(1)}%
+                <span className={(row.success_rate ?? 0) > 0.95 ? 'text-green-500' : 'text-yellow-500'}>
+                  {row.success_rate != null ? `${(row.success_rate * 100).toFixed(1)}%` : 'N/A'}
                 </span>
               ),
             },

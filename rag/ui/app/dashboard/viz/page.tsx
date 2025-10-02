@@ -41,18 +41,18 @@ export default function VisualizationPage() {
     fetchVisualization()
   }
 
-  const prepareData = () => {
-    if (!data) return []
+  const prepareData = (): any[] => {
+    if (!data || !data.documents || !Array.isArray(data.documents)) return []
 
     const is3d = dimension === '3d'
-    const clusters = new Set(data.documents.map((d: any) => d.cluster || 0))
+    const clusters = new Set(data.documents.map((d: any) => d.cluster ?? 0))
     const colors = [
       '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
       '#ec4899', '#14b8a6', '#f97316', '#06b6d4', '#84cc16'
     ]
 
-    const traces = Array.from(clusters).map((cluster: any) => {
-      const docs = data.documents.filter((d: any) => (d.cluster || 0) === cluster)
+    const traces: any[] = Array.from(clusters).map((cluster: any) => {
+      const docs = data.documents.filter((d: any) => (d.cluster ?? 0) === cluster)
 
       return {
         x: docs.map((d: any) => d.coords[0]),
@@ -89,12 +89,11 @@ export default function VisualizationPage() {
         marker: {
           size: 15,
           color: '#ef4444',
-          symbol: 'diamond',
           line: {
             color: 'white',
             width: 2,
           },
-        },
+        } as any,
       })
     }
 
@@ -251,11 +250,11 @@ export default function VisualizationPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground mb-1">Total Documents</p>
-          <p className="text-2xl font-bold">{data?.documents.length || 0}</p>
+          <p className="text-2xl font-bold">{data?.documents?.length ?? 0}</p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground mb-1">Clusters</p>
-          <p className="text-2xl font-bold">{data?.clusters || 0}</p>
+          <p className="text-2xl font-bold">{data?.clusters ?? 0}</p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground mb-1">Method</p>

@@ -7,6 +7,8 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, status, WebSocket
 from fastapi.responses import JSONResponse
 import uuid
+import time
+import json
 
 from .models import (
     QueryRequest,
@@ -26,6 +28,7 @@ from ..analytics.analytics_api import router as analytics_router
 from .improvement_api import router as improvement_router
 from .visualization_api import router as visualization_router
 from ..monitoring.dashboard_api import router as monitoring_router
+from ..analytics.conversation_logger import get_conversation_logger
 
 logger = get_logger(__name__)
 
@@ -89,8 +92,19 @@ async def startup_event():
         default_corpus = Path(__file__).parent.parent.parent.parent / "data" / "corpus.quality.jsonl"
         if default_corpus.exists():
             try:
+                # Check for force rebuild flag from environment
+                import os
+                force_rebuild = os.getenv("FORCE_REBUILD_INDEX", "0") == "1"
+
+                if force_rebuild:
+                    logger.info("⚙️  Force rebuild enabled via FORCE_REBUILD_INDEX")
+
                 logger.info(f"Loading default corpus from {default_corpus}...")
-                _pipeline.load_corpus(str(default_corpus))
+                _pipeline.load_corpus(
+                    str(default_corpus),
+                    use_cache=True,
+                    force_rebuild=force_rebuild
+                )
                 logger.info(f"✅ Pipeline initialized with {_pipeline.num_documents} documents")
             except Exception as e:
                 logger.warning(f"Failed to load default corpus: {e}")
@@ -126,6 +140,70 @@ async def startup_event():
                 logger.info("✅ Monitoring system initialized")
             except Exception as e:
                 logger.warning(f"Failed to initialize monitoring: {e}")
+
+        # Initialize conversation logger (triggers schema migration if needed)
+        try:
+            from ..analytics.conversation_logger import get_conversation_logger
+            get_conversation_logger()
+            logger.info("✅ Conversation logger initialized with schema migration")
+        except Exception as e:
+            logger.warning(f"Failed to initialize conversation logger: {e}")
+
+        # Initialize visualization if pipeline is indexed
+        if _pipeline and _pipeline.is_indexed:
+            try:
+                from .visualization_api import viz_state
+                from ..visualization.embedding_projector import EmbeddingProjector
+                from ..visualization.cluster_analyzer import ClusterAnalyzer
+                from ..visualization.similarity_mapper import SimilarityMapper
+                from ..visualization.viz_data_generator import VizDataGenerator
+
+                # Initialize viz components
+                viz_config = viz_state.config
+
+                viz_state.projector = EmbeddingProjector(
+                    cache_dir=viz_config.projection.cache_dir if viz_config.projection.cache_enabled else None,
+                    cache_ttl_hours=viz_config.projection.cache_ttl_hours,
+                    random_state=viz_config.projection.random_state,
+                )
+
+                viz_state.cluster_analyzer = ClusterAnalyzer(
+                    random_state=viz_config.clustering.random_state,
+                )
+
+                viz_state.similarity_mapper = SimilarityMapper(
+                    metric=viz_config.similarity.metric,
+                )
+
+                viz_state.viz_generator = VizDataGenerator(
+                    max_documents=viz_config.max_documents,
+                    include_text_preview=viz_config.include_text_preview,
+                    preview_length=viz_config.preview_length,
+                )
+
+                # Get embeddings and documents from pipeline
+                if hasattr(_pipeline.retriever, 'embedding') and _pipeline.retriever.embedding:
+                    embedding_retriever = _pipeline.retriever.embedding
+
+                    # Verify embeddings and documents exist
+                    if hasattr(embedding_retriever, 'embeddings') and hasattr(embedding_retriever, 'documents'):
+                        embeddings = embedding_retriever.embeddings
+                        documents = embedding_retriever.documents
+
+                        # Verify they're not empty
+                        if embeddings is not None and len(embeddings) > 0 and documents is not None and len(documents) > 0:
+                            viz_state.embeddings = embeddings
+                            viz_state.documents = documents
+                            logger.info(f"✅ Visualization initialized with {len(documents)} documents and embeddings shape {embeddings.shape}")
+                        else:
+                            logger.warning(f"⚠️ Embeddings or documents are empty: embeddings={len(embeddings) if embeddings is not None else 'None'}, documents={len(documents) if documents is not None else 'None'}")
+                    else:
+                        logger.warning(f"⚠️ EmbeddingRetriever missing embeddings or documents attributes. Has embeddings: {hasattr(embedding_retriever, 'embeddings')}, Has documents: {hasattr(embedding_retriever, 'documents')}")
+                else:
+                    logger.warning("⚠️ Pipeline retriever has no 'embedding' attribute or it's None")
+
+            except Exception as e:
+                logger.warning(f"Failed to initialize visualization: {e}")
 
         logger.info("RAG system initialized successfully")
     except Exception as e:
@@ -298,6 +376,25 @@ async def query_rag(request: QueryRequest):
             },
         )
 
+    # Generate unique conversation ID and extract analytics fields
+    conversation_id = None
+    session_id = request.session_id or str(uuid.uuid4())
+    user_id = request.user_id or "anonymous"
+
+    # Track timing
+    start_time = time.time()
+    error_message = None
+
+    # Start performance tracking
+    query_id = str(uuid.uuid4())
+    try:
+        from ..monitoring.dashboard_api import get_performance_tracker
+        perf_tracker = get_performance_tracker()
+        if perf_tracker:
+            perf_tracker.start_query(query_id=query_id, endpoint="/api/query")
+    except Exception as perf_error:
+        logger.warning(f"Failed to start performance tracking: {perf_error}")
+
     try:
         logger.info(f"Processing query: {request.question[:100]}...")
 
@@ -311,6 +408,105 @@ async def query_rag(request: QueryRequest):
 
         # Execute pipeline
         result = pipeline.run(request.question)
+
+        # Calculate latency
+        latency_ms = int((time.time() - start_time) * 1000)
+
+        # Log successful conversation to database
+        try:
+            conv_logger = get_conversation_logger()
+
+            # Serialize contexts with proper type handling
+            contexts_json = None
+            if result.get("contexts"):
+                try:
+                    contexts_json = json.dumps([
+                        {
+                            "content": ctx.get("content", ""),
+                            "score": float(ctx.get("score", 0.0)),  # Ensure float
+                            "metadata": ctx.get("metadata", {})
+                        }
+                        for ctx in result.get("contexts", [])
+                    ], default=str)  # Fallback to str for non-serializable types
+                except Exception as json_err:
+                    logger.error(f"Failed to serialize contexts: {json_err}", exc_info=True)
+                    contexts_json = None
+
+            # Serialize metadata with proper type handling
+            metadata_json = None
+            try:
+                metadata_json = json.dumps(result.get("metadata", {}), default=str)
+            except Exception as json_err:
+                logger.error(f"Failed to serialize metadata: {json_err}", exc_info=True)
+                metadata_json = "{}"
+
+            conversation_id = conv_logger.log_conversation(
+                session_id=session_id,
+                user_id=user_id,
+                question=request.question,
+                answer=result["answer"],
+                contexts=contexts_json,
+                metadata=metadata_json,
+                latency_ms=latency_ms,
+                error=None,  # No error for successful query
+                force_flush=True  # Immediately write to DB for reliability
+            )
+            logger.info(f"Successfully logged conversation {conversation_id} to analytics database")
+
+            # Start background RAGAS evaluation (non-blocking)
+            if conversation_id:
+                try:
+                    import threading
+                    from ..evaluation.ragas_single_query import evaluate_single_query_simple
+
+                    def evaluate_and_update():
+                        """Background task to evaluate and update RAGAS scores."""
+                        try:
+                            # Extract context strings
+                            context_strings = [
+                                ctx.get("content", "")
+                                for ctx in result.get("contexts", [])
+                            ]
+
+                            # Evaluate with simple heuristics
+                            scores = evaluate_single_query_simple(
+                                question=request.question,
+                                answer=result["answer"],
+                                contexts=context_strings
+                            )
+
+                            # Update database with scores
+                            conv_logger.update_ragas_scores(
+                                correlation_id=conversation_id,
+                                faithfulness=scores.get("faithfulness"),
+                                answer_relevancy=scores.get("answer_relevancy"),
+                                context_precision=scores.get("context_precision"),
+                                context_recall=scores.get("context_recall")
+                            )
+
+                            logger.info(f"RAGAS scores updated for conversation {conversation_id}: {scores}")
+
+                        except Exception as eval_error:
+                            logger.warning(f"Background RAGAS evaluation failed: {eval_error}")
+
+                    # Run in background thread (daemon so it doesn't block shutdown)
+                    eval_thread = threading.Thread(target=evaluate_and_update, daemon=True)
+                    eval_thread.start()
+
+                except Exception as thread_error:
+                    logger.warning(f"Failed to start RAGAS evaluation thread: {thread_error}")
+
+        except Exception as log_error:
+            logger.error(
+                f"CRITICAL: Failed to log conversation to analytics database: {log_error}",
+                exc_info=True,
+                extra={
+                    "session_id": session_id,
+                    "user_id": user_id,
+                    "question_preview": request.question[:100],
+                }
+            )
+            # Don't fail the query if logging fails, but make it very visible
 
         # Transform contexts to response model
         contexts = None
@@ -339,26 +535,138 @@ async def query_rag(request: QueryRequest):
             metadata=metadata,
         )
 
+        # Record successful query to performance tracker
+        try:
+            from ..monitoring.dashboard_api import get_performance_tracker
+            perf_tracker = get_performance_tracker()
+            if perf_tracker:
+                perf_tracker.end_query(
+                    query_id=query_id,
+                    status="success",
+                    error=None
+                )
+        except Exception as perf_error:
+            logger.warning(f"Failed to record successful query to performance tracker: {perf_error}")
+
         logger.info(f"Query completed successfully")
         return response
 
     except OllamaError as e:
+        error_message = f"Ollama service error: {str(e)}"
+        latency_ms = int((time.time() - start_time) * 1000)
+
+        # Log failed query
+        try:
+            conv_logger = get_conversation_logger()
+            conv_logger.log_conversation(
+                session_id=session_id,
+                user_id=user_id,
+                question=request.question,
+                answer="",  # No answer due to error
+                contexts=None,
+                metadata=json.dumps({"error_type": "OllamaError"}),
+                latency_ms=latency_ms,
+                error=error_message,
+                force_flush=True  # Immediately write error to DB
+            )
+        except Exception as log_error:
+            logger.error(f"Failed to log failed query: {log_error}", exc_info=True)
+
+        # Record failed query to performance tracker
+        try:
+            from ..monitoring.dashboard_api import get_performance_tracker
+            perf_tracker = get_performance_tracker()
+            if perf_tracker:
+                perf_tracker.end_query(
+                    query_id=query_id,
+                    status="error",
+                    error=error_message
+                )
+        except Exception as perf_error:
+            logger.warning(f"Failed to record failed query to performance tracker: {perf_error}")
+
         logger.error(f"Ollama error: {e}")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"Ollama service error: {str(e)}",
+            detail=error_message,
         )
     except RAGException as e:
+        error_message = f"RAG pipeline error: {str(e)}"
+        latency_ms = int((time.time() - start_time) * 1000)
+
+        # Log failed query
+        try:
+            conv_logger = get_conversation_logger()
+            conv_logger.log_conversation(
+                session_id=session_id,
+                user_id=user_id,
+                question=request.question,
+                answer="",
+                contexts=None,
+                metadata=json.dumps({"error_type": "RAGException"}),
+                latency_ms=latency_ms,
+                error=error_message,
+                force_flush=True  # Immediately write error to DB
+            )
+        except Exception as log_error:
+            logger.error(f"Failed to log failed query: {log_error}", exc_info=True)
+
+        # Record failed query to performance tracker
+        try:
+            from ..monitoring.dashboard_api import get_performance_tracker
+            perf_tracker = get_performance_tracker()
+            if perf_tracker:
+                perf_tracker.end_query(
+                    query_id=query_id,
+                    status="error",
+                    error=error_message
+                )
+        except Exception as perf_error:
+            logger.warning(f"Failed to record failed query to performance tracker: {perf_error}")
+
         logger.error(f"RAG error: {e}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"RAG pipeline error: {str(e)}",
+            detail=error_message,
         )
     except Exception as e:
+        error_message = f"Internal server error: {str(e)}"
+        latency_ms = int((time.time() - start_time) * 1000)
+
+        # Log failed query
+        try:
+            conv_logger = get_conversation_logger()
+            conv_logger.log_conversation(
+                session_id=session_id,
+                user_id=user_id,
+                question=request.question,
+                answer="",
+                contexts=None,
+                metadata=json.dumps({"error_type": "UnexpectedError"}),
+                latency_ms=latency_ms,
+                error=error_message,
+                force_flush=True  # Immediately write error to DB
+            )
+        except Exception as log_error:
+            logger.error(f"Failed to log failed query: {log_error}", exc_info=True)
+
+        # Record failed query to performance tracker
+        try:
+            from ..monitoring.dashboard_api import get_performance_tracker
+            perf_tracker = get_performance_tracker()
+            if perf_tracker:
+                perf_tracker.end_query(
+                    query_id=query_id,
+                    status="error",
+                    error=error_message
+                )
+        except Exception as perf_error:
+            logger.warning(f"Failed to record failed query to performance tracker: {perf_error}")
+
         logger.error(f"Unexpected error: {e}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Internal server error: {str(e)}",
+            detail=error_message,
         )
 
 

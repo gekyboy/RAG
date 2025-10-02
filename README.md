@@ -59,8 +59,10 @@ ragprojectovv/
 │   └── migration/              # Migration guides
 │
 ├── .claude/                     # Agent configurations
+├── start.py                     # Unified service manager (start backend + frontend)
+├── clear_cache.py               # Cache management utility
 ├── CLAUDE.md                    # Development guide for Claude Code
-├── MIGRATION.md                 # Migration notes
+├── QUICKSTART.md                # Quick reference guide
 └── README.md                    # This file
 ```
 
@@ -68,13 +70,32 @@ ragprojectovv/
 
 ## ⚡ Quick Start
 
-### One-Command Setup (Recommended)
+### 🚀 Fastest Way: One-Command Launch
 
 ```bash
 # Clone the repository
 git clone <repository-url>
 cd ragprojectovv
 
+# Start everything (backend + frontend)
+python start.py
+```
+
+**First run:** Builds embeddings cache (~90s for 712 documents)
+**Subsequent runs:** Loads from cache in 2-5 seconds! ⚡
+
+**Access:**
+- 💬 **Chat UI**: http://localhost:3000
+- 📊 **Dashboard**: http://localhost:3000/dashboard/analytics
+- 🔌 **API Docs**: http://localhost:8000/docs
+
+**Stop:** Press `Ctrl+C` - kills all processes automatically (no zombies!)
+
+---
+
+### One-Time Setup (First Time Only)
+
+```bash
 # Run automated setup (does everything!)
 python setup.py
 ```
@@ -114,20 +135,23 @@ pip install -e .
 ollama pull bge-m3:latest          # Embedding model (1.2 GB)
 ollama pull llama3:8b              # Generation model (4.7 GB)
 
-# 3. Start backend
-python server_start.py
-
-# 4. Install UI dependencies (optional)
+# 3. Install UI dependencies
 cd ui
 npm install
-npm run dev
+cd ../..
+
+# 4. Start everything from project root
+python start.py
 ```
 
 **Access**:
+- Chat UI: http://localhost:3000
+- Dashboard: http://localhost:3000/dashboard/analytics
 - Backend API: http://localhost:8000/docs
-- UI: http://localhost:3000
 
-#### Option 2: Docker Deployment
+**See** `QUICKSTART.md` for advanced options (--rebuild, --clear-cache, etc.)
+
+#### Option 2: Docker Deployment (Production)
 
 ```bash
 cd rag
@@ -145,6 +169,8 @@ docker-compose logs -f
 **Access**:
 - Backend API: http://localhost:8000/docs
 - Ollama: http://localhost:11434
+
+**Documentation**: See `docs/deployment/docker/` for detailed Docker guides.
 
 </details>
 
